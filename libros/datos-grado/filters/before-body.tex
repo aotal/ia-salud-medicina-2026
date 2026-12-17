@@ -1,0 +1,78 @@
+$if(has-frontmatter)$
+\frontmatter
+$endif$
+\IfFileExists{images/cover.png}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \definecolor{coverbg}{RGB}{13,37,56}
+    \pagecolor{coverbg}
+    \newgeometry{margin=0pt}
+    \noindent\parbox[c][\paperheight][c]{\paperwidth}{%
+      \centering
+      \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{images/cover.png}%
+    }
+  \end{titlepage}
+  \nopagecolor
+  \restoregeometry
+  \clearpage
+  $if(title)$
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{1.4cm}
+    \IfFileExists{MUdL.png}{%
+      \includegraphics[width=3.8cm,keepaspectratio]{MUdL.png}\par
+      \vspace{1.5cm}
+    }{}
+    {\Huge\bfseries $title$\par}
+    $if(subtitle)$
+      \vspace{0.7cm}
+      {\large $subtitle$\par}
+    $endif$
+    \vspace{1.2cm}
+    \rule{0.32\textwidth}{0.5pt}\par
+    \vspace{1.0cm}
+    {\large $for(author)$$author$$sep$ \and $endfor$\par}
+    $if(date)$
+      \vspace{0.4cm}
+      {\normalsize $date$\par}
+    $endif$
+    \vfill
+  \end{titlepage}
+  $endif$
+}{%
+  \IfFileExists{MUdL.png}{%
+    \begin{titlepage}
+      \thispagestyle{empty}
+      \centering
+      \vspace*{1.5cm}
+      \includegraphics[width=0.45\textwidth,keepaspectratio]{MUdL.png}\par
+      \vspace{1.8cm}
+      $if(title)$
+        {\Huge\bfseries $title$\par}
+      $endif$
+      $if(subtitle)$
+        \vspace{0.75cm}
+        {\Large\color{darkgray} $subtitle$\par}
+      $endif$
+      \vspace{1.2cm}
+      \rule{0.35\textwidth}{0.6pt}\par
+      \vspace{1.0cm}
+      {\large $for(author)$$author$$sep$ \and $endfor$\par}
+      $if(date)$
+        \vspace{0.4cm}
+        {\normalsize $date$\par}
+      $endif$
+      \vfill
+    \end{titlepage}
+  }{%
+    $if(title)$
+      \maketitle
+    $endif$
+  }
+}
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+$endif$

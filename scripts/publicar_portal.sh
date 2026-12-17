@@ -10,7 +10,7 @@ for slug in "${BOOKS[@]}"; do
   mkdir -p "$PORTAL_DIR/libros/$slug" "$PORTAL_DIR/practicas/$slug"
   rsync -a --delete \
     --exclude='_book/' --exclude='.quarto/' --exclude='__pycache__/' \
-    --exclude='*.pdf' --exclude='*.log' --exclude='*.tex' \
+    --exclude='/*.pdf' --exclude='/*.log' --exclude='/*.tex' \
     "$PROJECTS_DIR/$slug/quarto_book/" "$PORTAL_DIR/libros/$slug/"
   rsync -a --delete \
     --exclude='__pycache__/' --exclude='*.html' --exclude='*.pdf' --exclude='*_files/' \
