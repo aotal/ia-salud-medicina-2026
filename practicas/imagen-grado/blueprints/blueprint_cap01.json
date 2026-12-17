@@ -1,0 +1,194 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/01-fundamentos-visuales-vision-discriminativa.qmd",
+  "title": "Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido",
+  "language": "es",
+  "word_count": 2886,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido",
+      "id": "sec-c02-01-fundamentos-fundamentos-visuales-vision-discrimi"
+    },
+    {
+      "level": 2,
+      "title": "De la imagen médica al tensor matemático: píxeles, vóxeles y anisotropía",
+      "id": "sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: comprensión de matrices y tensores",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de distorsión geométrica en imágenes médicas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Consideraciones sobre métodos de interpolación",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Preprocesamiento físico de intensidades y aumento de datos coherente",
+      "id": "sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: comprensión de escalas físicas en imágenes médicas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de invalidación de etiquetas con aumento de datos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Redes Neuronales Convolucionales (CNNs) y jerarquía visual",
+      "id": "sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: comprensión de redes neuronales convolucionales",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "*Vision Transformers* (ViT) y Patología Digital (*Whole Slide Imaging*)",
+      "id": "sec-c02-01-fundamentos-vision-transformers-vit-patologia-di"
+    },
+    {
+      "level": 2,
+      "title": "Ventajas de los Vision Transformers en imágenes médicas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Tareas discriminativas clínicas: triaje y detección de lesiones",
+      "id": "sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria"
+    },
+    {
+      "level": 2,
+      "title": "Aplicaciones clínicas de la visión discriminativa",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "*Transfer Learning* frente a aprendizaje auto-supervisado (SSL)",
+      "id": "sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza"
+    },
+    {
+      "level": 2,
+      "title": "Estrategias de entrenamiento en visión médica",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: comprensión de matrices y tensores",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de distorsión geométrica en imágenes médicas",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Consideraciones sobre métodos de interpolación",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: comprensión de escalas físicas en imágenes médicas",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de invalidación de etiquetas con aumento de datos",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: comprensión de redes neuronales convolucionales",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Ventajas de los Vision Transformers en imágenes médicas",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Aplicaciones clínicas de la visión discriminativa",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Estrategias de entrenamiento en visión médica",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "N'_k = \\left\\lfloor N_k \\cdot \\frac{s_k}{s_0} \\right\\rfloor",
+    "\\text{HU}(x) = 1000 \\cdot \\frac{\\mu(x) - \\mu_{\\text{agua}}}{\\mu_{\\text{agua}} - \\mu_{\\text{aire}}}",
+    "\\mathcal{I}_{\\text{norm}}(x) = \\frac{\\operatorname{clip}\\left(\\text{HU}(x),\\, WL - \\frac{WW}{2},\\, WL + \\frac{WW}{2}\\right) - \\left(WL - \\frac{WW}{2}\\right)}{WW}",
+    "\\mathcal{Y}(y, x) = \\sigma \\left( b + \\sum_{\\delta_y, \\delta_x} \\mathcal{K}(\\delta_y, \\delta_x) \\cdot \\mathcal{X}(y + \\delta_y, x + \\delta_x) \\right)"
+  ],
+  "visual_and_table_ids": [
+    "fig-redes-neuronales-convolucionales",
+    "fig-tensores-imagen-medica",
+    "fig-ventaneo-tc",
+    "fig-vid-machine-learning-for-medical-image-a",
+    "fig-vid-what-are-convolutional-neural-networ",
+    "fig-vision-transformers",
+    "tbl-preprocesamiento-modalidades"
+  ],
+  "citation_keys": [
+    "Caron2021",
+    "Dosovitskiy2020",
+    "GhaffariLaleh2022",
+    "He2016",
+    "He2022",
+    "Lu2021"
+  ],
+  "key_concepts": [
+    "tabla gigante de números",
+    "matriz",
+    "píxel",
+    "tensor",
+    "Radiografía y mamografía (2D)",
+    "vóxel",
+    "Imagen funcional o dinámica (4D)",
+    "anisotropía espacial",
+    "interpolación",
+    "tomografía computarizada (TC)",
+    "Unidades Hounsfield (HU)",
+    "resonancia magnética (RM)",
+    "normalización relativa",
+    "Sin embargo, en medicina este aumento debe ser",
+    "RM convencional",
+    "Radiografía (RX)",
+    "Patología Digital",
+    "Redes Neuronales Convolucionales (CNNs)",
+    "convolución",
+    "filtro",
+    "kernel",
+    "mapa de características",
+    "conexiones residuales",
+    "jerarquía visual",
+    "fisiología general del sistema nervioso"
+  ]
+}

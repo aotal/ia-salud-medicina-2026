@@ -1,0 +1,115 @@
+# Despliegue Clínico, Infraestructura y Validación Avanzada de LLMs {#sec-c04-04-despliegue-despliegue-clinico-infraestructura-valid}
+
+Saber cómo calcula palabras un modelo o cómo consulta guías médicas no basta para llevarlo con seguridad a un hospital. Antes de usar cualquier herramienta lingüística en el entorno sanitario, hay que responder a dos preguntas prácticas: **dónde se ejecuta el programa** para que los datos de los pacientes no salgan de la red asistencial, y **cómo se demuestra científicamente que funciona bien** sin dejarse engañar por puntuaciones superficiales de exámenes o métricas automáticas antiguas.
+
+## Modelos propietarios en la nube frente a modelos abiertos locales {#sec-c04-04-despliegue-modelos-propietarios-nube-frente-modelo}
+
+::: {#wrn-privacidad-datos-nube .callout-warning}
+## Advertencia: Riesgo de fuga de datos en servicios externos
+
+Evitar enviar notas clínicas reales a modelos comerciales alojados en la nube sin contrato institucional y autorización de privacidad vigente. Cualquier texto enviado fuera de la red del hospital puede quedar registrado en servidores externos y vulnerar el RGPD.
+:::
+
+Cuando una persona utiliza un asistente comercial desde el navegador web, el texto que escribe viaja por internet hasta centros de datos externos gestionados por empresas tecnológicas (**modelos propietarios en la nube**). Aunque estos modelos suelen ofrecer capacidades generales elevadas y no requieren comprar servidores propios, presentan tres obstáculos importantes en medicina: pérdida de control directo sobre dónde y cuánto tiempo residen los textos clínicos, cambios silenciosos de versión que modifican las respuestas de un día para otro y costes recurrentes por cada consulta (véase @fig-vid-should-you-use-open-source-large-lan).
+
+::: {#fig-vid-should-you-use-open-source-large-lan .column-body-outset}
+{{< video https://www.youtube.com/watch?v=y9k-U9AuDeM >}}
+
+Ventajas y desventajas de los modelos de lenguaje abiertos frente a los modelos propietarios en la nube en entornos con requisitos estrictos de control.
+:::
+
+Frente a esa opción existen los **modelos abiertos desplegados localmente (*On-Premise / Edge*)**, cuyos pesos matemáticos pueden descargarse e instalarse dentro de los ordenadores seguros del propio hospital o universidad —incluyendo variantes abiertas adaptadas al ámbito sanitario derivadas de familias como Llama, Qwen o modelos médicos abiertos como *MedGemma* [@Sellergren2026; @Omiye2024]—. Mantener el cálculo dentro del centro garantiza la **soberanía del dato**, latencia predecible y trazabilidad completa de qué versión exacta del modelo se utilizó en cada informe (véase @fig-modelos-nube-locales).
+
+::: {#fig-modelos-nube-locales .column-body-outset}
+```{mermaid}
+flowchart LR
+    A["Texto clínico en consulta"] --> B["Envío por internet a proveedor externo"]
+    B --> C["Centro de datos externo (Nube propietaria)"]
+    C --> D["Menor control sobre retención y cambios de versión"]
+
+    E["Texto clínico en consulta"] --> F["Red local aislada del hospital"]
+    F --> G["Modelo abierto instalado localmente (On-Premise)"]
+    G --> H["Soberanía del dato y trazabilidad RGPD"]
+```
+
+Arquitectura comparativa entre modelos propietarios en la nube y modelos abiertos desplegados localmente en el ámbito sanitario.
+:::
+
+## Optimización de inferencia, memoria de trabajo y privacidad RGPD/HIPAA {#sec-c04-04-despliegue-optimizacion-inferencia-memoria-trabaj}
+
+Para que un modelo abierto de gran tamaño quepa y responda rápido en el hardware de un hospital sin exigir presupuestos inasumibles, la ingeniería de inferencia emplea dos mecanismos clave (véase @fig-optimizacion-inferencia).
+
+![Técnicas habituales de compresión de redes neuronales, incluyendo poda, cuantización y reducción dimensional. (Fuente: J6ancmvs, CC BY-SA 4.0)](images/fig-optimizacion-inferencia.png){#fig-optimizacion-inferencia .column-body-outset}
+
+::: {#cau-precision-cuantizacion .callout-caution}
+## Precaución: Validar siempre tras cuantizar
+
+Comprimir los pesos a precisión de $4$ bits (INT4) reduce drásticamente el consumo de memoria, pero puede deteriorar respuestas delicadas si se aplica sin pruebas previas. Validar siempre el modelo cuantizado sobre casos clínicos controlados antes de usarlo.
+:::
+
+1. **Cuantización (FP16, INT8, INT4):** los pesos internos de un LLM se almacenan originalmente como números decimales de alta precisión (por ejemplo, $16$ bits o **FP16**, donde cada parámetro ocupa $2$ bytes). Si un modelo tiene $32\,000$ millones de parámetros —es decir, $32\text{B}$—, solo cargar sus pesos en FP16 requiere unos $64\text{ GB}$ de memoria rápida de tarjeta gráfica (**VRAM**). La **cuantización** redondea cada peso a formatos más compactos de $8$ bits (**INT8**, $1$ byte por parámetro $\rightarrow \approx 32\text{ GB}$) o de $4$ bits (**INT4**, $0{,}5$ bytes $\rightarrow \approx 16\text{ GB}$). Como analogía cotidiana, es como pesar harina en una receta redondeando al gramo entero en lugar de usar cuatro decimales: el resultado del bizcocho sigue siendo prácticamente indistinguible, pero necesitáis cuadernos y básculas mucho más pequeñas. El límite de la analogía aparece en cuantizaciones extremas: comprimir demasiado puede deteriorar tareas delicadas de razonamiento o cálculo si no se valida después.
+2. **Gestión de *KV-cache* y motores dedicados como `vLLM`:** al generar palabra por palabra una historia larga, el modelo no vuelve a calcular desde cero las claves $\mathbf{K}$ y los valores $\mathbf{V}$ de todas las palabras anteriores; los guarda en una memoria temporal de trabajo llamada ***KV-cache***. Si muchos médicos consultan el servidor a la vez, esa memoria temporal crece rápidamente y puede agotar la VRAM. Motores de despliegue dedicados como **`vLLM`** incorporan la técnica ***PagedAttention*** [@Kwon2023], que reparte la *KV-cache* en bloques ordenados (igual que un sistema operativo organiza páginas de memoria RAM sin desperdiciar huecos libres), multiplicando el número de consultas simultáneas sin colapsar la tarjeta gráfica.
+
+::: {#tip-optimizacion-vllm .callout-tip .column-margin}
+## Consejo: Disciplina de VRAM en servidores compartidos
+
+Si una tarjeta GPU de $48\text{ GB}$ mantiene un servidor `vLLM` residente ocupando unos $43\text{ GB}$, comprobar siempre la VRAM libre disponible antes de lanzar simulaciones adicionales y no detener el servicio principal sin aviso.
+:::
+
+En infraestructuras reales compartidas —por ejemplo, cuando una misma tarjeta GPU de $48\text{ GB}$ mantiene residente un servidor `vLLM` en producción consumiendo unos $43\text{ GB}$ de VRAM—, la disciplina operativa exige comprobar siempre cuánta VRAM libre queda antes de lanzar cualquier tarea adicional y **nunca detener el servicio principal sin autorización**, para evitar caídas en el soporte asistencial. Todo ello se completa con medidas de **aislamiento de red (*Air-Gap*)** —sin conexión saliente a internet— y cifrado en tránsito para cumplir estrictamente el **Reglamento General de Protección de Datos (RGPD)** europeo y normativas equivalentes como **HIPAA**, garantizando que ninguna historia clínica cruce las fronteras del hospital [@Omiye2024].
+
+## Puente hacia la acción: *Function Calling* y estándar MCP {#sec-c04-04-despliegue-puente-hacia-accion-function-calling}
+
+Aunque un LLM redacta con soltura, ya se comprobó en el primer capítulo que falla fácilmente al realizar cálculos numéricos exactos sobre tokens simbólicos. Por eso, cuando un flujo clínico necesita calcular un índice corporal, convertir unidades de laboratorio o consultar la dosis oficial en una base de datos verificada, el modelo **no debe calcularlo «de cabeza» en texto**, sino invocar una herramienta determinista externa (véase @fig-puente-mcp y @fig-vid-mcp-vs-skills-which-is-right-for-you).
+
+::: {#fig-vid-mcp-vs-skills-which-is-right-for-you .column-body-outset}
+{{< video https://www.youtube.com/watch?v=goU9VIXA8II >}}
+
+Introducción al estándar MCP (Model Context Protocol) y su papel en la conexión segura entre modelos de lenguaje y herramientas externas.
+:::
+
+- ***Function Calling* (llamada a funciones):** mediante salidas estructuradas, el modelo devuelve una petición formal indicando el nombre exacto de la herramienta permitida y sus parámetros numéricos (por ejemplo, `{"funcion": "calcular_aclaramiento", "creatinina": 1.1, "edad": 35}`), mientras que un programa tradicional externo realiza la multiplicación exacta y devuelve el número verificado al texto.
+- **Estándar MCP (*Model Context Protocol*):** protocolo abierto que actúa como un **enchufe universal (comparable a un puerto USB-C)** entre cualquier modelo de lenguaje y las herramientas o fuentes de datos hospitalarias compatibles [@Hasan2026; @Ehtesham2025]. Antes del MCP, cada aplicación médica requería programar conectores distintos para cada modelo y cada base de datos; el estándar MCP unifica cómo se describen permisos, herramientas de solo lectura y consultas estructuradas hacia recursos como HL7 FHIR manteniendo fronteras de seguridad auditables [@Hasan2026; @Ehtesham2025]. La orquestación autónoma completa de múltiples herramientas se desarrolla en profundidad en el bloque de *Agentes* del curso.
+
+::: {#fig-puente-mcp .column-body-outset}
+```{mermaid}
+flowchart LR
+    U["Consulta clínica del usuario"] --> L["LLM local en red hospitalaria"]
+    L -->|"1. Petición JSON (Function Calling)"| M["Interfaz estándar MCP"]
+    M -->|"2. Llamada segura de solo lectura"| C["Calculadora clínica / Base FHIR determinista"]
+    C -->|"3. Resultado exacto verificado"| M
+    M -->|"4. Dato exacto devuelto al contexto"| L
+    L --> R["Respuesta redactada citando cálculo verificado"]
+```
+
+Puente controlado hacia herramientas deterministas mediante *Function Calling* y el protocolo estándar MCP.
+:::
+
+## Validación clínica más allá de métricas léxicas (BLEU/ROUGE) {#sec-c04-04-despliegue-validacion-clinica-mas-alla-metricas}
+
+Antes de autorizar cualquier modelo lingüístico en medicina, debe evaluarse su comportamiento real. Históricamente, la traducción automática y el resumen de textos se medían contando cuántas palabras o secuencias cortas coincidían literalmente entre la respuesta del programa y una referencia escrita por un humano, mediante índices como **BLEU** o **ROUGE**.
+
+En medicina, confiar en BLEU o ROUGE resulta peligroso por dos razones opuestas [@Xu2024; @Kanithi2024]:
+
+1. **Ceguera ante negaciones críticas:** si la frase de referencia dice *"Se descarta fractura costal"* y el modelo genera *"Se observa fractura costal"*, comparten tres de cuatro palabras idénticas (puntuación léxica muy alta), pero el sentido clínico es exactamente el contrario.
+2. **Penalización de sinónimos válidos:** decir *"cefalea intensa"* frente a *"dolor de cabeza fuerte"* expresa el mismo síntoma con palabras distintas y recibe una nota injustamente baja al comparar texto literal.
+
+::: {#imp-validacion-clinica .callout-important}
+## Requisito previo: Evaluación clínica integral antes del despliegue
+
+Evitar autorizar ningún modelo lingüístico basándose únicamente en métricas léxicas (BLEU/ROUGE) ni en aciertos en exámenes tipo test. Exigir validación sobre tareas reales mediante marcos clínicos estructurados como MedHELM, CLEVER y reporte transparente TRIPOD-LLM.
+:::
+
+Por ello, la validación clínica contemporánea ha dado paso a marcos integrales orientados al riesgo y a la utilidad real del paciente [@Bedi2026; @Kocaman2025; @Gallifant2025] (véase @fig-validacion-clinica y @tbl-validacion-clinica).
+
+![Comparación entre las limitaciones de las métricas léxicas clásicas (BLEU/ROUGE) y los tres pilares contemporáneos de validación clínica: MedHELM, CLEVER y TRIPOD-LLM.](images/fig-validacion-clinica.png){#fig-validacion-clinica .column-body-outset}
+
+| Marco o guía de evaluación | Qué evalúa exactamente | Qué problema resuelve frente a exámenes o BLEU/ROUGE |
+| :--- | :--- | :--- |
+| **MedHELM** [@Bedi2026] | Taxonomía amplia de tareas clínicas reales en cinco grandes categorías asistenciales | Supera la ilusión de aprobar exámenes tipo test memorizando preguntas |
+| **CLEVER** [@Kocaman2025] | Revisión estructurada ciega por médicos especialistas con rúbricas validadas | Evita el sesgo de usar otros LLMs como jueces y detecta contaminación de datos |
+| **TRIPOD-LLM** [@Gallifant2025] | Lista estándar de transparencia para publicar estudios médicos con LLMs | Exige detallar versión del modelo, *prompts*, población, sesgos y código reproducible |
+
+: Marcos actuales para evaluar y reportar de forma segura Modelos de Lenguaje en Medicina {#tbl-validacion-clinica}
+
+Comprobar un modelo en medicina no consiste en medir si suena convincente o saca buena nota en un cuestionario aislado, sino en auditar sus fallos reales frente a rúbricas clínicas y documentar con transparencia cada paso de su evaluación [@Bedi2026; @Kocaman2025; @Gallifant2025].

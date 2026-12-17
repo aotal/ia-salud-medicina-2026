@@ -1,0 +1,105 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/agentes-grado/quarto_book/02-memoria-control-grafos-acotados.qmd",
+  "title": "Memoria Operativa, Patrones de Razonamiento y Grafos Acotados",
+  "language": "es",
+  "word_count": 1209,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Memoria Operativa, Patrones de Razonamiento y Grafos Acotados",
+      "id": "sec-c02-memoria-control-grafos-acotados"
+    },
+    {
+      "level": 2,
+      "title": "Memoria a corto plazo, memoria longitudinal y memoria procedimental",
+      "id": "sec-c02-memoria-corto-largo-procedimental"
+    },
+    {
+      "level": 2,
+      "title": "Aislamiento de sesiones y privacidad antes de habilitar memoria persistente",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Patrones de razonamiento: ReAct, *Plan-and-Execute* y *Reflection*",
+      "id": "sec-c02-patrones-razonamiento-react-plan-reflection"
+    },
+    {
+      "level": 2,
+      "title": "Límite de la autocrítica sin herramientas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El peligro de los bucles infinitos frente a los grafos acotados",
+      "id": "sec-c02-bucles-infinitos-grafos-acotados"
+    },
+    {
+      "level": 2,
+      "title": "Bucles infinitos y consumo descontrolado de recursos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Conexión con ciencias básicas de primer curso",
+      "id": "sec-c02-conexion-ciencias-basicas"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Aislamiento de sesiones y privacidad antes de habilitar memoria persistente",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Límite de la autocrítica sin herramientas",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Bucles infinitos y consumo descontrolado de recursos",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "t \\le B_{\\max} \\quad \\text{y} \\quad \\text{si } t = B_{\\max} \\text{ sin verificación, escalar a humano}"
+  ],
+  "visual_and_table_ids": [
+    "eq-presupuesto-pasos",
+    "fig-grafo-estados-acotado",
+    "fig-memoria-grafos-acotados",
+    "tbl-tres-memorias"
+  ],
+  "citation_keys": [
+    "Fenza2027",
+    "Ghayoumizadeh2026",
+    "Hu2025",
+    "Spieser2026",
+    "Vatsal2026",
+    "Xu2026",
+    "Yao2022"
+  ],
+  "key_concepts": [
+    "almacén ordenado de memoria",
+    "mecanismo de control",
+    "pizarra borrable",
+    "archivador cerrado con llave",
+    "manual oficial encuadernado",
+    "Memoria de trabajo (corto plazo)",
+    "Memoria episódica longitudinal (largo plazo)",
+    "Memoria procedimental",
+    "Memoria de trabajo",
+    "Memoria episódica",
+    "bucle libre",
+    "bucle infinito",
+    "máquina de estados o grafo dirigido acotado",
+    "conducir sin mapa por una rotonda en obras",
+    "viajar en un tren sobre vías fijas con semáforos",
+    "Consolidación de memoria y especificidad de compartimentos",
+    "Rutas metabólicas reguladas por enzimas limitantes"
+  ]
+}

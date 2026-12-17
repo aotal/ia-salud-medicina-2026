@@ -1,0 +1,163 @@
+# Arquitectura y Ontología de los Datos Clínicos {#sec-c03-02-arquitectura-arquitectura-ontologia-datos-clinico}
+
+En anatomía e histología de primer curso aprendéis pronto que no es lo mismo observar un tejido epitelial ordenado en capas regulares que examinar un tejido conjuntivo laxo lleno de fibras en múltiples direcciones. En informática médica ocurre algo idéntico: la información de un mismo paciente convive en formatos radicalmente distintos. Antes de analizar o combinar esos datos, debemos conocer su «histología digital», es decir, cómo están estructurados por dentro y qué estándares permiten que un ordenador entienda su significado clínico sin confusiones [@Mollaie2026].
+
+## Datos estructurados frente a narrativa no estructurada: la regla del 80/20 {#sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati}
+
+Al abrir la historia clínica de un paciente encontramos dos grandes familias de información:
+
+- **Datos estructurados (tabulares):** se organizan en casillas fijas con un tipo de dato definido (números enteros, decimales, fechas o categorías cerradas). Ejemplos cotidianos son una tabla de constantes vitales como `frecuencia_cardiaca = 78 lpm`, los resultados numéricos de una bioquímica sanguínea como `glucosa = 94 mg/dL` o la edad y sexo biológico del paciente. Un ordenador puede ordenarlos, promediarlos y filtrarlos al instante.
+- **Datos no estructurados (narrativa clínica y multimedia):** incluyen los informes de alta redactados en texto libre, las notas evolutivas de urgencias, los comentarios dictados por voz o las grabaciones de exploraciones. En medicina se cumple de forma aproximada la **regla del 80/20**: alrededor del $80\%$ del valor clínico más rico y matizado —como la cronología exacta de los síntomas, la duda diagnóstica del médico o el contexto social del paciente— reside en texto narrativo y registros no estructurados, mientras que solo cerca del $20\%$ nace en tablas numéricas limpias [@Mollaie2026].
+
+Imaginad la diferencia entre rellenar una casilla que dice `Dolor torácico: Sí/No` y leer una nota que explica: *«Dolor opresivo retroesternal que aparece al subir dos pisos de escaleras desde hace tres semanas y cede tras cinco minutos de reposo; niega disnea»*. La primera forma es fácil de contar en una hoja de cálculo, pero pierde los matices fisiopatológicos que el clínico necesita para orientar el estudio.
+
+## El estándar DICOM: anatomía de un archivo médico semiestructurado {#sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m}
+
+Existe una tercera categoría intermedia muy importante en medicina: los **datos semiestructurados**, que combinan un bloque de contenido complejo (por ejemplo, una imagen o una señal) con una cabecera ordenada de etiquetas descriptivas. El ejemplo universal en hospitales es el estándar **DICOM (*Digital Imaging and Communications in Medicine*)** [@Kondylakis2023] (véase @fig-vid-dicom-explained-for-beginners-how-me).
+
+::: {#fig-vid-dicom-explained-for-beginners-how-me .column-body-outset}
+{{< video https://www.youtube.com/watch?v=B5F0zTbN_fk >}}
+
+Explicación clara del estándar DICOM, enfocada en la estructura de archivos médicos semiestructurados y su importancia en la imagenología clínica.
+:::
+
+Un archivo DICOM **no es una simple fotografía** como un `.jpg` del teléfono móvil. Es como un sobre clínico sellado que lleva en su interior dos componentes inseparables:
+
+1. **La cabecera de metadatos:** un diccionario ordenado de etiquetas identificadas por pares de números hexadecimales `(Grupo, Elemento)`. Por ejemplo, `(0010,0010)` guarda el nombre del paciente, `(0010,0020)` su identificador, `(0008,0060)` la modalidad (`CT`, `MR`, `CR`), `(0028,0010)` el número de filas y `(0028,0030)` el tamaño físico real de cada píxel en milímetros.
+2. **La matriz de píxeles:** los valores numéricos de intensidad que representan la exploración adquirida (véase @fig-estructura-dicom).
+
+![Estructura interna de un archivo DICOM: cabecera de metadatos y matriz de píxeles.](images/fig-dicom-file-structure.png){#fig-estructura-dicom .column-body-outset}
+
+Además, DICOM organiza toda la actividad del servicio de radiología siguiendo una **jerarquía estricta en cuatro niveles**, muy parecida a la de un archivador clínico bien ordenado:
+
+1. **Paciente (*Patient*):** la carpeta raíz de la persona identificada mediante `PatientID`.
+2. **Estudio (*Study*):** cada acto o petición clínica completa en una fecha concreta (por ejemplo, una TC toracoabdominal solicitada desde urgencias).
+3. **Serie (*Series*):** cada conjunto homogéneo de adquisiciones dentro de ese estudio (por ejemplo, la serie sin contraste, la serie en fase arterial o una reconstrucción coronal).
+4. **Instancia (*Instance*):** cada corte individual o archivo `.dcm` concreto dentro de una serie.
+
+::: {.callout-important}
+## Requisito previo: Validación de jerarquía DICOM antes de procesamiento
+
+Verificar que el *pipeline* de procesamiento de imágenes DICOM respete estrictamente la jerarquía Paciente–Estudio–Serie–Instancia. Confundir niveles jerárquicos distintos (por ejemplo, mezclar cortes de distintas series de un mismo estudio) genera cohortes de entrenamiento inválidas y predicciones clínicamente irreproducibles.
+:::
+
+Comprender esta jerarquía es esencial en ingeniería del dato, porque confundir una instancia con un estudio completo o mezclar series distintas del mismo paciente provoca errores graves al construir cohortes de entrenamiento [@Kondylakis2023].
+
+## Señales y series temporales bioeléctricas (ECG, EEG; EDF/BDF y WFDB) {#sec-c03-02-arquitectura-senales-series-temporales-bioelectri}
+
+Mientras una radiografía captura un instante fijo en el espacio, otras pruebas médicas registran cómo evoluciona una variable fisiológica a lo largo del tiempo: son las **series temporales** y **señales bioeléctricas**, como el electrocardiograma (ECG), el electroencefalograma (EEG), la electromiografía o la onda de presión arterial en una unidad de cuidados intensivos (véase @fig-senales-bioelectricas).
+
+![Ejemplo de onda ECG con anotaciones de las fases del ciclo cardíaco (ondas P, complejo QRS y onda T). (Fuente: A7N8X, CC BY-SA 4.0)](images/fig-senales-bioelectricas.png){#fig-senales-bioelectricas .column-body-outset}
+
+Una señal continua del organismo (por ejemplo, el voltaje del miocardio medido en milivoltios) debe convertirse en una lista discreta de números para guardarse en un ordenador. El parámetro básico que define esa conversión es la **frecuencia de muestreo ($f_s$)**, medida en hercios ($\text{Hz}$), es decir, cuántas fotografías numéricas por segundo toma el aparato:
+
+$$
+\Delta t = \frac{1}{f_s}, \qquad N_{\text{muestras}} = f_s \cdot T_{\text{duración}}
+$$
+
+::: {.callout-caution}
+## Riesgo de aliasing en señales bioeléctricas
+
+Una frecuencia de muestreo insuficiente ($f_s < 2 \times f_{\text{max}}$) provoca aliasing, distorsionando la señal original y generando artefactos falsos. Para ECG clínico, se recomienda $f_{s,\text{mínima}} = 250\text{ Hz}$, preferentemente $500\text{ Hz}$ para preservar detalles arrítmicos críticos.
+:::
+
+Aquí $\Delta t$ es el intervalo de tiempo entre dos medidas consecutivas y $T_{\text{duración}}$ es la duración total del registro en segundos. Por ejemplo, un ECG estándar muestreado a $f_s = 500\text{ Hz}$ captura un dato cada $\Delta t = 0{,}002\text{ s}$ ($2\text{ ms}$), generando $500 \times 60 = 30\,000$ puntos por minuto y derivación. Si la frecuencia de muestreo es demasiado baja, se pierden detalles rápidos como espículas finas o complejos QRS estrechos.
+
+Para almacenar y compartir estas señales sin perder sus unidades físicas, canales ni anotaciones temporales, se utilizan formatos estándar específicos:
+
+- **EDF y BDF (*European Data Format* / *BioSemi Data Format*):** formatos binarios abiertos muy extendidos en sueño (polisomnografía) y neurología (EEG). Guardan una cabecera de texto con la identificación del registro, fecha de inicio, lista de canales (`Fp1-F7`, `ECG II`), calibración física ($\mu\text{V}$ o $\text{mV}$) y frecuencia de muestreo de cada canal, seguida de bloques consecutivos de muestras de 16 bits (EDF) o 24 bits (BDF) para mayor resolución dinámica.
+- **WFDB (*WaveForm DataBase*):** formato clásico del ecosistema **PhysioNet** [@Goldberger2000], estándar de facto en cardiología computacional y cuidados intensivos (por ejemplo, en bases públicas de investigación como MIT-BIH o MIMIC). Separa limpiamente la información en tres archivos complementarios: una cabecera legible `.hea` (frecuencia de muestreo, ganancias, nombres de derivaciones), un archivo binario compacto `.dat` con las muestras y un archivo `.atr` o de anotaciones con la posición exacta de cada latido o evento arrítmico marcado por especialistas [@Goldberger2000].
+
+## Interoperabilidad semántica y modelos comunes: HL7 FHIR y OMOP CDM {#sec-c03-02-arquitectura-interoperabilidad-semantica-modelos}
+
+Aunque cada hospital guarde sus datos en programas distintos, la medicina moderna exige que la información viaje entre centros de atención primaria, urgencias y redes de investigación conservando exactamente el mismo significado. Esa capacidad se denomina **interoperabilidad semántica**, y se apoya hoy en dos estándares complementarios: **HL7 FHIR** para el intercambio operativo ágil y **OMOP CDM** para la investigación observacional a gran escala [@Bossenko2024; @Jayathissa2025] (véase @fig-vid-healthcare-data-standards-explained).
+
+::: {#fig-vid-healthcare-data-standards-explained .column-body-outset}
+{{< video https://www.youtube.com/watch?v=0Mz5Xa1cUvI >}}
+
+Explicación general sobre estándares de datos en salud, incluyendo HL7 y FHIR, relevantes para la interoperabilidad semántica.
+:::
+
+### HL7 FHIR: recursos modulares y APIs REST {#sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res}
+
+**HL7 FHIR (*Fast Healthcare Interoperability Resources*)** modernizó la mensajería sanitaria inspirándose en la arquitectura web actual [@Bossenko2024]. En lugar de enviar documentos gigantes y monolíticos donde cuesta encontrar un dato concreto, FHIR divide la realidad clínica en piezas modulares llamadas **recursos (*Resources*)**, equivalentes a fichas estandarizadas (véase @fig-hl7-fhir-architecture):
+
+::: {#fig-hl7-fhir-architecture .column-body-outset}
+```{mermaid}
+flowchart LR
+    A["Cliente (Aplicación)"] -->|GET /Observation?patient=1234| B[Servidor FHIR]
+    B --> C[Resource: Observation]
+    C --> D[JSON/XML]
+    D --> A
+
+    B --> E[Resource: Patient]
+    B --> F[Resource: Encounter]
+    B --> G[Resource: Condition]
+    B --> H[Resource: MedicationRequest]
+```
+
+Arquitectura modular de HL7 FHIR con recursos y APIs REST para intercambio clínico ágil.
+:::
+
+- `Patient`: datos demográficos básicos e identificadores.
+- `Encounter`: un episodio asistencial (una visita ambulatoria o un ingreso).
+- `Observation`: una medida clínica puntual, como una tensión arterial, un valor de creatinina sérica o una saturación de oxígeno.
+- `Condition`: un diagnóstico o problema de salud activo.
+- `MedicationRequest`: una prescripción farmacológica con dosis y pauta.
+
+::: {.callout-tip .column-margin}
+## Optimización: Uso de filtros en llamadas FHIR
+
+Para reducir el ancho de banda y mejorar la velocidad de respuesta, utilizar filtros específicos en las llamadas FHIR, como `GET /Observation?patient=1234&category=lab&date=gt2023-01-01`. Esto evita transferir datos innecesarios y mejora la eficiencia del sistema.
+:::
+
+Estos recursos se intercambian en formato legible JSON o XML mediante **APIs REST** sobre HTTP (el mismo protocolo con el que vuestro navegador consulta páginas web). De forma intuitiva, funciona como pedir una pieza exacta en una ventanilla estándar: una aplicación autorizada solicita `GET /Observation?patient=1234&code=loinc|2345-7` y recibe exclusivamente las determinaciones de glucosa de ese paciente, listas para mostrarse o procesarse sin ambigüedad [@Bossenko2024].
+
+### OMOP CDM: investigación observacional federada {#sec-c03-02-arquitectura-omop-cdm-investigacion-observacional}
+
+Cuando el objetivo no es atender a un único paciente en tiempo real, sino analizar millones de historias clínicas de decenas de hospitales de distintos países para estudiar efectos adversos de fármacos o evolución de enfermedades, surge el modelo **OMOP CDM (*Observational Medical Outcomes Partnership Common Data Model*)**, impulsado por la red internacional **OHDSI** [@Jayathissa2025; @Cremonesi2023].
+
+La idea de OMOP CDM es sencilla y poderosa: **no se mueven los datos brutos de los pacientes fuera de cada hospital** [@Rinaldi2021]. En su lugar, cada centro traduce internamente sus tablas locales heterogéneas a un mismo esquema relacional común (`PERSON`, `VISIT_OCCURRENCE`, `CONDITION_OCCURRENCE`, `MEASUREMENT`, `DRUG_EXPOSURE`) y mapea sus códigos locales a vocabularios estándar unificados. Así, un investigador puede escribir una única consulta estadística y ejecutarla de forma **federada** en veinte hospitales europeos y americanos: cada hospital calcula sus resultados sobre su propio OMOP CDM y solo se comparten los resúmenes estadísticos agregados, protegiendo la privacidad [@Cremonesi2023].
+
+| Estándar / Formato | Tipo de dato principal | Propósito central | Unidad estructural básica |
+| :--- | :--- | :--- | :--- |
+| **DICOM** | Imagen médica + metadatos | Adquisición, archivo PACS y transmisión | Jerarquía Paciente–Estudio–Serie–Instancia |
+| **EDF / BDF / WFDB** | Señales bioeléctricas (EEG, ECG) | Registro temporal continuo y análisis | Canales calibrados + frecuencia de muestreo ($f_s$) |
+| **HL7 FHIR** | Datos clínicos operativos | Intercambio ágil en tiempo real entre aplicaciones | Recursos modulares JSON/XML vía API REST |
+| **OMOP CDM** | Cohortes clínicas tabulares | Investigación observacional federada multicéntrica | Tablas normalizadas + vocabularios estandarizados |
+
+: Síntesis comparativa de los principales estándares de datos en el ecosistema clínico {#tbl-estandares-clinicos}
+
+## Niveles de granularidad e integración genómica básica {#sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g}
+
+Un error muy común al diseñar tablas clínicas para investigación es mezclar niveles distintos de detalle temporal y jerárquico, lo que en informática se llama **granularidad del dato**:
+
+1. **Nivel de instancia o medición:** una fila por cada toma individual (por ejemplo, una medición de glucemia capilar a las 08:15 h o un corte concreto de TC).
+2. **Nivel de encuentro o episodio (*encounter*):** una fila por cada consulta o ingreso hospitalario, resumiendo motivo de consulta, duración, diagnósticos al alta y procedimientos realizados.
+3. **Nivel de paciente (*patient-level*):** una fila por individuo resumiendo toda su trayectoria longitudinal (antecedentes, edad basal, desenlace global) (véase @fig-niveles-granularidad).
+
+::: {#fig-niveles-granularidad .column-body-outset}
+```{mermaid}
+flowchart TD
+    A[Medición individual] --> B[Encuentro/Episodio clínico]
+    B --> C[Paciente longitudinal]
+    C --> D["Integración genómica (variantes)"]
+
+    A -->|Ejemplo| E[Glucemia a las 08:15 h]
+    B -->|Ejemplo| F[Ingreso hospitalario con diagnóstico al alta]
+    C -->|Ejemplo| G[Historia clínica completa de un individuo]
+    D -->|Ejemplo| H[VCF: variantes genéticas estructuradas]
+```
+
+Niveles de granularidad en datos clínicos: de la medición individual al paciente longitudinal.
+:::
+
+::: {.callout-important}
+## Requisito previo: Definición explícita de la unidad de análisis
+
+Antes de cualquier análisis estadístico o algorítmico, definir formalmente la unidad de análisis (instancia, encuentro o paciente) y asegurar que la base de datos esté normalizada a ese nivel. No hacerlo genera sesgos de recuento y conclusiones clínicamente inválidas.
+:::
+
+Antes de construir cualquier análisis hay que fijar explícitamente cuál es la unidad de análisis (la fila) para no contar diez veces a un paciente que tuvo diez analíticas frente a otro que solo tuvo una.
+
+Finalmente, la medicina de precisión conecta estas capas clínicas con la **integración genómica básica**. En un estudio genético no suele guardarse toda la secuencia bruta de tres mil millones de bases en la historia clínica diaria; en su lugar, se almacenan tablas resumidas de **variantes genéticas** (habitualmente en formato tabular estructurado como **VCF, *Variant Call Format***), que indican en qué cromosoma y posición difiere el ADN del paciente respecto al genoma de referencia y qué impacto clínico conocido tiene esa variante. Uniendo mediante estándares comunes la variante genética (`Observation` genómica) con el fenotipo clínico estructurado y los registros longitudinales, el médico pasa de observar solo el síntoma presente a integrar múltiples escalas biológicas del paciente [@Cremonesi2023].

@@ -1,0 +1,136 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/04-segmentacion-volumetrica-registro-evaluacion.qmd",
+  "title": "Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica",
+  "language": "es",
+  "word_count": 1837,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica",
+      "id": "sec-c05-04-segmentacion-segmentacion-volumetrica-registro-de"
+    },
+    {
+      "level": 2,
+      "title": "De la regla lineal (RECIST 1.1) a la volumetría 3D",
+      "id": "sec-c05-04-segmentacion-regla-lineal-recist-1-1-a-volumetria"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Codificación de etiquetas en segmentación",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Arquitecturas fundamentales: U-Net y Res-UNet",
+      "id": "sec-c05-04-segmentacion-arquitecturas-fundamentales-u-net-re"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Límites de la analogía con la circulación colateral",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El estado del arte: nnU-Net, híbridos Transformer y MedSAM",
+      "id": "sec-c05-04-segmentacion-estado-arte-nnu-net-hibridos-transfo"
+    },
+    {
+      "level": 2,
+      "title": "Métricas de evaluación geométrica: por qué engaña el *Accuracy*",
+      "id": "sec-c05-04-segmentacion-metricas-evaluacion-geometrica-por-q"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Falacia del *Accuracy* en imágenes médicas desbalanceadas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Registro de Imágenes Médicas (*Image Registration*)",
+      "id": "sec-c05-04-segmentacion-registro-imagenes-medicas-image-regi"
+    },
+    {
+      "level": 2,
+      "title": "Cautela: Desalineación anatómica y riesgo de error en diagnóstico",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Codificación de etiquetas en segmentación",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Límites de la analogía con la circulación colateral",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Falacia del *Accuracy* en imágenes médicas desbalanceadas",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Cautela: Desalineación anatómica y riesgo de error en diagnóstico",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "\\text{Dice}(P, G) = \\frac{2 \\, |P \\cap G|}{|P| + |G|}"
+  ],
+  "visual_and_table_ids": [
+    "fig-metricas-segmentacion",
+    "fig-recist-3d-volumetric",
+    "fig-registro-deformable",
+    "fig-u-net-architecture",
+    "fig-vid-machine-learning-for-medical-image-a",
+    "fig-vid-u-net-explained-how-a-network-traine",
+    "tbl-metricas-segmentacion"
+  ],
+  "citation_keys": [
+    "Balakrishnan2019",
+    "Chen2021",
+    "Eisenhauer2009",
+    "Hatamizadeh2022",
+    "He2025",
+    "Isensee2021",
+    "Ma2024",
+    "MaierHein2022",
+    "Raab2025",
+    "Ronneberger2015",
+    "Sabanci2026"
+  ],
+  "key_concepts": [
+    "cada píxel o vóxel individual",
+    "segmentación",
+    "RECIST 1.1",
+    "segmentación volumétrica 3D",
+    "U-Net",
+    "Rama de contracción (codificador, bajada de la U)",
+    "Rama de expansión (decodificador, subida de la U)",
+    "anatomía general",
+    "paralelismo claro con la circulación colateral",
+    "límite de la analogía",
+    "Res-UNet",
+    "nnU-Net",
+    "TransUNet",
+    "Swin-UNETR",
+    "modelos fundacionales interactivos",
+    "SAM",
+    "MedSAM",
+    "Coeficiente de similitud Dice (DSC)",
+    "paralelismo con los márgenes quirúrgicos",
+    "o",
+    "Distancia de Hausdorff al percentil 95 (HD95)",
+    "percentil 95",
+    "HD95",
+    "Coeficiente Dice",
+    "HD95 (mm)"
+  ]
+}

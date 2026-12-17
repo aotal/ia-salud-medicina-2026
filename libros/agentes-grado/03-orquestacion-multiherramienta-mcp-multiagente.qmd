@@ -1,0 +1,83 @@
+# Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente {#sec-c03-orquestacion-multiherramienta-mcp-multiagente}
+
+En el libro de *LLM* conocisteis por primera vez cómo un modelo solicita una función externa (*Function Calling*) y cómo nació el **Protocolo de Contexto de Modelo (MCP)** para evitar conectores artesanales incompatibles. En este capítulo damos el siguiente paso: analizar cómo un agente orquesta **múltiples herramientas distintas en secuencia o en paralelo** sin delegar operaciones críticas al azar, y qué ocurre cuando una tarea exige repartir funciones entre **varios agentes especializados** que cooperan y contrastan sus hallazgos [@Spieser2026; @Ziletti2026; @Yao2026].
+
+## Ampliación de MCP: contratos tipados y orquestación multi-herramienta {#sec-c03-ampliacion-mcp-orquestacion-multiherramienta}
+
+Si alguna vez conectasteis una pantalla, un teclado y una memoria externa a distintos ordenadores mediante el estándar universal **USB-C**, ya comprendéis la utilidad práctica de MCP [@Ziletti2026]. Antes de MCP, cada interfaz hospitalaria exigía escribir adaptadores distintos difíciles de revisar; con MCP, el **cliente agéntico** dialoga mediante un contrato común y tipado con diversos **servidores MCP especializados**, cada uno con permisos mínimos definidos desde fuera del modelo [@Ziletti2026; @shi2026] (véase @fig-orquestacion-mcp-multiagente).
+
+![Orquestador central coordinando mediante adaptadores universales MCP tres herramientas deterministas externas (registro clínico, calculadora exacta y visor de archivos) junto a un equipo de tres agentes especializados (planificador, recuperador y verificador) que intercambian mensajes estructurados.](images/fig-orquestacion-mcp-multiagente.png){#fig-orquestacion-mcp-multiagente .column-body-outset}
+
+La calidad de esa orquestación no depende únicamente de que el servidor exista. Investigaciones recientes muestran que descripciones ambiguas o mal redactadas en las herramientas MCP inducen al agente a elegir la función equivocada o pasar parámetros incompletos, elevando fallos y latencia [@Hasan2026; @Wang2025]. Por ello, un diseño riguroso separa tres familias de servidores deterministas:
+
+1. **Servidores de consulta estructurada (por ejemplo, HL7 FHIR en modo lectura):** permiten recuperar recursos tipados (`Observation`, `MedicationRequest`, `Condition`) con esquemas verificables en lugar de generar consultas improvisadas sobre tablas internas [@Lee2025; @Knorr2026]. En el estándar de evaluación *FHIR-AgentBench*, los agentes deben encadenar búsquedas sucesivas sin confundir identificadores ni unidades [@Lee2025].
+2. **Calculadoras y validadores deterministas:** cuando hace falta transformar unidades, aplicar fórmulas de ajuste o comprobar compatibilidades estrictas, el agente **nunca calcula con su red neuronal**; envía los números exactos a una herramienta matemática verificada que devuelve resultados reproducibles y auditables [@Ziletti2026].
+3. **Servidores de repositorio multimedia acotado:** arquitecturas como *MCP-MedImg* conectan archivos de imagen médica asegurando desidentificación previa de etiquetas personales y registro completo de cada acceso antes de transferir datos al flujo de análisis [@shi2026].
+
+::: {.callout-warning}
+## Prohibición de delegar cálculos deterministas al modelo de lenguaje
+
+Impedir que el modelo estime dosis, conversiones de unidades ni puntuaciones clínicas mediante generación de texto. Enviar siempre los valores exactos a una calculadora determinista conectada por MCP y comprobar los rangos físicos antes de mostrar la propuesta. Una aproximación probabilística errónea en una cifra numérica puede provocar daños graves al paciente.
+:::
+
+La figura @fig-secuencia-orquestacion-mcp muestra una secuencia completa de orquestación segura entre pasarela de permisos, servidor FHIR de solo lectura y calculadora determinista.
+
+::: {#fig-secuencia-orquestacion-mcp .column-body-outset}
+```{mermaid}
+sequenceDiagram
+    autonumber
+    participant Sup as "Supervisor humano"
+    participant Orq as "Orquestador (Cliente MCP)"
+    participant Pol as "Pasarela de permisos"
+    participant FHIR as "Servidor MCP: FHIR lectura"
+    participant Calc as "Servidor MCP: Calculadora"
+
+    Sup->>Orq: "Solicita revisar parámetro y cálculo asociado"
+    Orq->>Pol: "Pide autorización read_observation"
+    Pol-->>Orq: "Concede token de solo lectura"
+    Orq->>FHIR: "Consulta dato reciente con identificador"
+    FHIR-->>Orq: "Devuelve valor numérico y unidad verificada"
+    Orq->>Calc: "Ejecuta cálculo determinista con parámetros exactos"
+    Calc-->>Orq: "Devuelve cifra exacta y rango de validez"
+    Orq-->>Sup: "Presenta borrador trazable y espera confirmación"
+```
+
+Secuencia de orquestación multi-herramienta bajo MCP con pasarela externa de permisos, lectura tipada en FHIR y cálculo determinista separado.
+:::
+
+## Sistemas Multi-Agente (MAS): especialización, protocolo A2A y consenso {#sec-c03-sistemas-multiagente-mas-a2a}
+
+Cuando un encargo combina tareas heterogéneas —por ejemplo, buscar antecedentes dispersos, comprobar dosis en tablas farmacológicas actualizadas y auditar contradicciones—, concentrar todo en un único agente suele saturar su ventana de memoria y mezclar objetivos incompatibles [@Li2024; @Spieser2026; @Yao2026].
+
+Los **Sistemas Multi-Agente (MAS)** dividen el trabajo entre agentes especializados con instrucciones acotadas, de forma semejante a una **orquesta sinfónica** donde cada sección de instrumentos lee su propia partitura bajo la batuta de un director, o a una **cocina organizada en partidas** (entrantes, plancha, repostería y control de pase) donde nadie cocina todos los platos a la vez [@Li2024; @Yao2026]. Entre los roles más habituales destacan:
+
+- **Agente planificador (*Planner*):** descompone el objetivo inicial en subtareas ordenadas y asigna el turno a cada especialista.
+- **Agente recuperador (*Retriever*):** consulta exclusivamente servidores de solo lectura (FHIR o guías de memoria procedimental) y devuelve citas exactas con fecha y origen.
+- **Agente ejecutor de herramientas (*Tool Runner*):** invoca calculadoras o validadores deterministas respetando formatos estrictos.
+- **Agente verificador o crítico (*Verifier*):** comprueba que cada afirmación del borrador esté respaldada por un retorno real de herramienta antes de pasarlo al supervisor humano [@Fenza2027; @Yao2026].
+
+Para que distintos agentes cooperen de forma ordenada sin perder trazabilidad, los diseños actuales emplean mensajes tipados de **comunicación agente a agente (A2A, *Agent-to-Agent*)** con campo de remitente, rol, datos estructurados, citas verificables y estado de resolución [@Li2024; @Yao2026].
+
+::: {.callout-tip .column-margin}
+## Visibilidad de desacuerdos entre agentes
+
+Mostrar explícitamente al supervisor humano los puntos de desacuerdo entre un agente proponente y un agente verificador en lugar de ocultarlos tras un voto automático silencioso. La discrepancia suele señalar datos incompletos o ambigüedad real del caso.
+:::
+
+La tabla @tbl-unico-vs-multiagente compara un agente monolítico frente a un sistema multi-agente coordinado.
+
+| Criterio | Agente único monolítico | Sistema Multi-Agente (MAS) supervisado |
+| :--- | :--- | :--- |
+| **Separación de permisos** | Concentra todas las herramientas en un rol | Cada agente solo ve las herramientas de su función |
+| **Gestión de contexto** | Ventana mezclada y propensa a olvidos | Contexto focalizado por subproblema y mensaje A2A |
+| **Control de calidad** | Depende de una sola pasada o autorrevisión | Verificador independiente contrasta fuentes y cálculos |
+| **Riesgo específico** | Saturación de instrucciones largas | Latencia añadida y desacuerdo circular sin árbitro |
+
+: Comparación arquitectónica entre un agente único y un sistema multi-agente coordinado [@Li2024; @Yao2026] {#tbl-unico-vs-multiagente}
+
+## Conexión con ciencias básicas de primer curso {#sec-c03-conexion-ciencias-basicas}
+
+La transición de un agente único hacia un sistema multi-agente conectado por interfaces estándar refleja dos principios fundamentales de biología celular y fisiología general que estudiáis en primer curso:
+
+1. **Especialización celular y división del trabajo tisular:** en un organismo pluricelular, una única célula no realiza simultáneamente contracción mecánica, conducción eléctrica rápida y defensa fagocítica. Cada tipo celular expresa únicamente los receptores y enzimas necesarios para su función y se coordina mediante mensajeros químicos específicos, exactamente como cada agente de un MAS recibe permisos mínimos y se comunica mediante mensajes A2A tipados [@Li2024].
+2. **Especificidad ligando-receptor frente a contratos MCP:** la unión precisa entre una señal molecular y su receptor específico en la membrana celular impide respuestas cruzadas caóticas; del mismo modo, un esquema tipado en MCP define qué argumentos exactos acepta una herramienta y qué formato devuelve, evitando interpretaciones ambiguas [@Hasan2026].

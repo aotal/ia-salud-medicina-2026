@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "chunks_ciegos_con_dosis_y_contraindicacion_juntas": 0,
+  "secciones_clinicas_preservadas": 2,
+  "interaccion_2_saltos_detectada": true,
+  "parametros_w0": 16777216,
+  "parametros_lora_r16": 131072,
+  "reduccion_parametros_pct": 99.22
+}

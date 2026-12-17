@@ -1,0 +1,166 @@
+# Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo {#sec-c02-01-fundamentos-fundamentos-biologicos-textura-fenot}
+
+Cuando un radiólogo o un anatomopatólogo observa una imagen médica, su cerebro integra en milisegundos bordes, densidades y formas. Sin embargo, la capacidad visual humana distingue apenas unas pocas decenas de tonos de gris de forma simultánea y le resulta imposible cuantificar de memoria la disposición espacial exacta de miles de puntos diminutos dentro de un tumor. La **radiómica** nace precisamente para cerrar esa brecha: parte de la idea de que las imágenes médicas de rutina no son simples fotografías diagnósticas, sino **datos cuantitativos ricos en información biológica** que pueden convertirse en biomarcadores medibles [@Gillies2016; @Aerts2014].
+
+En lugar de sustituir el ojo del médico, el fenotipado cuantitativo actúa como una lupa matemática sobre la arquitectura del tejido. Comprender qué mide cada familia de características —y con qué fenómeno celular o histológico se corresponde— evita ver la radiómica como una caja negra de números arbitrarios.
+
+## Del ojo clínico al biomarcador invisible: heterogeneidad espacial intratumoral {#sec-c02-01-fundamentos-ojo-clinico-al-biomarcador-invisible}
+
+En biología celular e histología aprendéis desde primero de Medicina que un tumor maligno sólido raramente es un bloque uniforme de células idénticas. A medida que crece por encima de unos pocos milímetros, su microambiente se fragmenta en regiones con condiciones metabólicas muy distintas:
+
+- **Proliferación celular densa:** zonas con elevada división mitótica y empaquetamiento compacto de núcleos y citoplasmas, que dejan poco espacio libre extracelular.
+- **Angiogénesis desorganizada:** redes capilares nuevas, tortuosas y con permeabilidad anómala, que alteran la llegada de contraste intravenoso y generan contrastes abruptos entre áreas hipervasculares e hipoperfundidas.
+- **Hipoxia y acidosis:** áreas alejadas de los vasos funcionales donde cae la presión parcial de oxígeno y cambian las propiedades locales de difusión del agua.
+- **Necrosis y fibrosis estromal:** focos centrales o parcheados donde el tejido muere y se licúa o es sustituido por matriz colágena densa.
+
+En una tomografía computarizada (TC) o una resonancia magnética (RM), cada unidad mínima de volumen —el **vóxel**— promedia la señal física de millones de células, vasos y espacios intersticiales contenidos en ese diminuto cubo de tejido. Por eso, la **heterogeneidad espacial intratumoral** deja una huella numérica directa en el patrón de grises [@Aerts2014; @Gillies2016]. Un quiste simple lleno de líquido homogéneo produce vóxeles casi idénticos entre sí; en cambio, un carcinoma con focos necróticos, calcificaciones y zonas hipercelulares exhibe transiciones bruscas de intensidad entre vóxeles vecinos. La radiómica traduce esa huella en cuatro grandes familias matemáticas estandarizadas por la comunidad internacional [@vanGriethuysen2017; @Zwanenburg2020] (véase @fig-heterogeneidad-intratumoral).
+
+<!-- PROMPT:
+**C1 (Subject):** Cross-section of a heterogeneous solid tumor showing distinct microenvironments: dense cellular proliferation, disorganized angiogenesis with tortuous vessels, hypoxic regions, and necrotic/fibrotic core.
+**C2 (Style):** Scientific medical illustration style, clean lines, high contrast, suitable for medical textbook, similar to histological diagrams but stylized for clarity.
+**C3 (Composition):** Central focus on the tumor mass, cutaway view to show internal structure, clear labeling or color coding for different regions if possible (though text says no text in image, so distinct visual textures).
+**C4 (Lighting):** Bright, even lighting to ensure all regions are visible, high contrast between necrotic (dark/empty) and cellular (dense) areas.
+**C5 (Negative):** No text, no labels, no arrows, no scale bars, no blurry edges, no cartoonish style, no photorealistic blood splatter.
+-->
+![Esquema esquemático de la heterogeneidad espacial intratumoral. Se ilustran las cuatro regiones clave descritas en el texto: zonas de proliferación celular densa, redes de angiogénesis desorganizada, áreas de hipoxia/acidosis y focos de necrosis o fibrosis estromal. Este mosaico de microambientes distintos es la base física de la variación en las señales de imagen (TC/RM) que cuantifica la radiómica.](images/fig-heterogeneidad-intratumoral.png){#fig-heterogeneidad-intratumoral .column-body-outset}
+
+## Características de Primer Orden: el histograma de intensidades {#sec-c02-01-fundamentos-caracteristicas-primer-orden-histogr}
+
+Las características de **primer orden** describen cómo se distribuyen los valores numéricos de intensidad dentro de la región de interés (ROI en 2D o VOI en 3D), **ignorando por completo dónde está situado cada vóxel**. Imaginad que metéis todos los vóxeles del tumor dentro de un tarro transparente, los agitáis y contáis cuántos hay de cada tono de gris. Ese recuento ordenado es el **histograma de intensidades** (véase @fig-ceguera-espacial).
+
+![Comparación ilustrativa de la ceguera espacial de las características de primer orden: dos regiones con idéntica proporción de intensidades (bandas organizadas en A frente a patrón aleatorio «sal y pimienta» en B) generan exactamente el mismo histograma, media ($\mu$), desviación estándar ($\sigma$) y entropía ($H$) en C.](images/fig-ceguera-espacial.png){#fig-ceguera-espacial .column-body-outset}
+
+Si denotamos por $X = \{x_1, x_2, \dots, x_N\}$ el conjunto de los $N$ vóxeles contenidos en la máscara tumoral y por $p(i)$ la proporción de vóxeles que caen en el nivel de intensidad discreto $i$ (entre $N_g$ niveles posibles), las métricas de primer orden más relevantes y su lectura fisiopatológica son:
+
+- **Media ($\mu$) y Mediana:** indican el nivel típico de densidad o señal del tejido. En TC, una caída marcada de la media hacia valores próximos al agua ($0\text{ HU}$) sugiere predominio de componente líquido o necrótico frente a tejido sólido compacto:
+  $$
+  \mu = \frac{1}{N}\sum_{k=1}^{N} x_k
+  $$
+- **Varianza ($\sigma^2$) y Desviación Estándar ($\sigma$):** miden cuánto se dispersan las intensidades alrededor de la media. Una varianza alta refleja coexistencia de tejidos físicamente dispares en la misma lesión (por ejemplo, grasa, tejido blando y focos calcificados o hemorrágicos).
+- **Asimetría (*Skewness*, $\gamma_1$):** indica hacia qué lado se alarga la cola del histograma respecto a la media:
+  $$
+  \gamma_1 = \frac{\frac{1}{N}\sum_{k=1}^{N}(x_k - \mu)^3}{\sigma^3}
+  $$
+  Una asimetría positiva (cola larga hacia intensidades altas) puede aparecer cuando un tumor mayoritariamente hipointenso contiene pequeños islotes muy captantes o calcificados; una asimetría negativa aparece cuando un tumor sólido desarrolla focos puntuales de necrosis oscura.
+- **Curtosis (*Kurtosis*, $\beta_2$):** evalúa si el histograma tiene un pico muy estrecho y colas pesadas frente a una distribución aplanada. Un tejido muy homogéneo concentra casi todos sus vóxeles en un pico afilado (curtosis elevada), mientras que un tumor con mezcla equilibrada de subpoblaciones presenta una distribución más ancha y plana.
+- **Entropía ($H$) y Energía ($E$):** representan dos caras opuestas de la incertidumbre estadística del histograma [@Zwanenburg2020]:
+  $$
+  H = -\sum_{i=1}^{N_g} p(i)\log_2\big(p(i) + \epsilon\big), \qquad E = \sum_{k=1}^{N} x_k^2
+  $$
+  La **entropía de primer orden** es máxima cuando todos los niveles de gris aparecen con la misma frecuencia (desorden o mezcla extrema de tonos) y mínima cuando todo el tejido tiene el mismo valor. La **energía** suma los cuadrados de las intensidades (y crece tanto con el volumen total como con intensidades extremas).
+
+::: {.callout-caution}
+## Riesgo de inferencia biológica errónea por ceguera espacial del primer orden
+
+Evitar interpretar métricas de primer orden como si capturaran la organización tisular. Dos lesiones con histología radicalmente distinta —necrosis central ordenada frente a infiltrado salpicado— pueden arrojar idénticos histogramas, media, varianza y entropía. Reservar las conclusiones sobre arquitectura microestructural para las características de segundo orden que se describen a continuación.
+:::
+
+El límite fundamental de todo el primer orden es su **ceguera espacial**: dos tejidos con exactamente los mismos vóxeles —uno ordenado como un tablero con la mitad superior blanca y la mitad inferior negra, y otro salpicado como «sal y pimienta»— tendrían idéntica media, varianza, asimetría, curtosis y entropía de primer orden. Para distinguir cómo se organizan los vóxeles en el espacio necesitamos las características de segundo orden.
+
+## Características de Segundo Orden: matrices de textura espacial {#sec-c02-01-fundamentos-caracteristicas-segundo-orden-matric}
+
+Las características de **segundo orden** analizan la relación entre cada vóxel y sus vecinos. Como analogía histológica cotidiana, pensad en dos biopsias con el mismo porcentaje total de colágeno teñido de azul y núcleos teñidos de violeta: en una mucosa sana ambos elementos forman bandas ordenadas y suaves; en un tejido neoplásico desestructurado aparecen entremezclados en grumos irregulares. La textura espacial mide precisamente esa organización mediante cuatro matrices clásicas [@Zwanenburg2020; @Lofstedt2019]:
+
+1. **GLCM (*Gray-Level Co-occurrence Matrix*):** introducida originalmente por Haralick y estandarizada en 3D por IBSI [@Lofstedt2019; @Zwanenburg2020]. Construye una tabla cuadrada donde cada casilla $P(i, j)$ cuenta cuántas veces un vóxel con nivel de gris $i$ aparece junto a otro vóxel con nivel de gris $j$ a una distancia fija (habitualmente $1$ vóxel) en las distintas direcciones del espacio.
+   - **Contraste GLCM:** pondera las parejas por $(i - j)^2$; se dispara cuando hay saltos abruptos entre vóxeles vecinos (bordes internos, microcalcificaciones, tabiques).
+   - **Homogeneidad (IDM):** pesa el inverso de $1 + (i - j)^2$; es alta cuando los vecinos comparten tonos casi idénticos (textura suave).
+   - **Entropía conjunta GLCM:** mide lo impredecible que resulta adivinar el tono del vecino conociendo el del vóxel actual.
+2. **GLRLM (*Gray-Level Run-Length Matrix*):** en lugar de mirar pares de vecinos, recorre líneas rectas a través del tumor y cuenta rachas (*runs*) de vóxeles consecutivos que mantienen el mismo nivel de gris. Muchas rachas largas indican una **textura gruesa y uniforme** (grandes áreas continuas, como un lago necrótico amplio); predominio de rachas muy cortas de longitud $1$ o $2$ revela una **textura fina** o granular (alta celularidad heterogénea o infiltrado fino).
+3. **GLSZM (*Gray-Level Size Zone Matrix*):** extiende la idea de las rachas unidimensionales a **zonas conectadas tridimensionales** (en 26-vecindad) que comparten exactamente el mismo nivel de gris [@vanGriethuysen2017; @Zwanenburg2020]. Permite saber si el tumor está formado por pocos parches amplios y coherentes o por cientos de islotes diminutos desconectados, siendo independiente de la orientación direccional.
+4. **NGTDM (*Neighbourhood Gray-Tone Difference Matrix*):** compara el tono de cada vóxel $i$ con el promedio de todos los vóxeles que lo rodean inmediatamente. Resume si existen cambios bruscos locales (textura áspera o «contrastada») frente a transiciones graduales y suaves (*coarseness*, aspereza y complejidad) (véase @fig-glcm-matrix-heatmap).
+
+<!-- PROMPT:
+**C1 (Subject):** A 2D heatmap representing a Gray-Level Co-occurrence Matrix (GLCM). The matrix shows the frequency of co-occurring gray levels.
+**C2 (Style):** Scientific visualization style, clean and publication-quality, similar to figures in medical imaging or texture analysis journals. Use a perceptually uniform colormap like 'viridis'.
+**C3 (Composition):** Square plot. The x-axis is labeled 'Gray Level j' and the y-axis is labeled 'Gray Level i'. A colorbar on the right indicates the frequency or probability.
+**C4 (Lighting):** Neutral, bright background with high contrast for the heatmap cells. No atmospheric effects.
+**C5 (Negative):** No 3D effects, no shadows, no text other than axis labels and colorbar title, no grid lines within the heatmap cells.
+-->
+![Ejemplo de una Matriz de Co-ocurrencia de Niveles de Gris (GLCM). Cada celda (i, j) representa la frecuencia con la que los niveles de gris i y j aparecen adyacentes en la imagen original. Esta matriz es la base para calcular características de textura como el contraste, la homogeneidad y la entropía.](images/fig-glcm-matrix-heatmap.png){#fig-glcm-matrix-heatmap .column-body-outset}
+
+## Características Morfológicas (Forma 3D) y Dimensión Fractal {#sec-c02-01-fundamentos-caracteristicas-morfologicas-forma-3}
+
+Más allá de los tonos internos de gris, la geometría externa de la lesión contiene información biológica esencial sobre su patrón de crecimiento. Las características morfológicas se calculan únicamente sobre la **máscara binaria 3D** que envuelve el tumor (es decir, su forma sólida, con independencia de sus intensidades internas) [@Zwanenburg2020]:
+
+- **Volumen ($V$) y Área de Superficie ($A$):** cuantifican la carga tumoral total y la extensión de su frontera con el tejido sano circundante.
+- **Relación Superficie-Volumen ($A/V$):** en biología celular sabéis que cuando una célula o esfera crece, su volumen aumenta al cubo del radio ($r^3$) mientras su superficie solo aumenta al cuadrado ($r^2$). Un tumor expansivo bien encapsulado tiende a minimizar su relación $A/V$; en cambio, un tumor con prolongaciones espiculadas o crecimiento infiltrativo multiplica su superficie de contacto para el mismo volumen.
+- **Esfericidad ($\Psi$):** compara la superficie del tumor frente a la de una esfera perfecta con exactamente el mismo volumen $V$:
+  $$
+  \Psi = \frac{\sqrt[3]{36\pi V^2}}{A}
+  $$
+  Por definición geométrica, $\Psi$ toma valores entre $0$ y $1$: vale $1$ en una esfera perfecta (como un quiste benigno a tensión) y disminuye hacia valores cercanos a $0{,}4$–$0{,}6$ a medida que la lesión desarrolla lóbulos irregulares, bordes espiculados o cavitaciones complejas. La **compacidad** expresa esta misma idea de redondez tridimensional mediante variantes normalizadas de $V$ y $A^{3/2}$.
+- **Dimensión Fractal:** cuantifica la **complejidad multiescala del contorno o de la textura**. Igual que una costa marítima vista desde un satélite revela nuevas bahías y cabos cuando ampliamos el mapa, un borde tumoral infiltrativo muestra irregularidades repetidas a distintas escalas espaciales. A mayor dimensión fractal, mayor rugosidad e invasividad geométrica del frente tumoral.
+
+| Familia radiómica | Qué mira | Ejemplos clave | Significado biológico habitual |
+| :--- | :--- | :--- | :--- |
+| **Primer orden** | Distribución global del histograma (sin posición) | Media, varianza, asimetría, curtosis, entropía, energía | Densidad tisular media, coexistencia de necrosis/calcio, dispersión metabólica |
+| **Segundo orden (Textura)** | Relación espacial entre vóxeles vecinos y zonas | GLCM (contraste, homogeneidad), GLRLM, GLSZM, NGTDM | Textura fina vs. gruesa, microarquitectura vascular, desorganización estromal |
+| **Forma 3D** | Geometría de la máscara tumoral | Volumen, esfericidad ($\Psi$), compacidad, superficie/volumen, dimensión fractal | Crecimiento expansivo encapsulado vs. bordes espiculados e infiltrativos |
+| **Hábitats tumorales** | Subregiones fisiológicas dentro del tumor | Fracción de volumen necrótico, hábitat hipervascular, bordes | Ecología intratumoral, nichos hipóxicos resistentes al tratamiento |
+
+: Taxonomía de las cuatro familias fundamentales de características radiómicas y su vínculo fisiopatológico {#tbl-familias-radiomicas}
+
+## Hábitats Tumorales (*Habitat Imaging*) {#sec-c02-01-fundamentos-habitats-tumorales-habitat-imaging}
+
+Véase @fig-habitats-tumorales.
+
+::: {#fig-habitats-tumorales .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph "Tumor Heterogéneo (Lesión Única)"
+        direction TB
+        A[Núcleo Necrótico-Hipoperfundido]:::nicho1
+        B[Borde Hipercelular-Hipervascular]:::nicho2
+        C[Zona de Transición/Invasión]:::nicho3
+    end
+
+    subgraph "Análisis Global (Enfoque Tradicional)"
+        D[Valor Radiómico Promedio]:::global
+    end
+
+    subgraph "Análisis por Hábitats (Enfoque Ecológico)"
+        E[Características Específicas del Nicho Necrótico]:::habitat
+        F[Características Específicas del Nicho Celular]:::habitat
+        G[Características del Frente de Invasión]:::habitat
+    end
+
+    A -.->|Promediado| D
+    B -.->|Promediado| D
+    C -.->|Promediado| D
+    
+    D -->|Riesgo: Enmascaramiento| H[Predicción de Resistencia Comprometida]
+
+    A ==>|Clustering No Supervisado| E
+    B ==>|Clustering No Supervisado| F
+    C ==>|Clustering No Supervisado| G
+
+    E & F & G ==> I[Correlación con Biología Molecular / Biopsia Virtual]
+
+    classDef nicho1 fill:#f9d5e5,stroke:#333,stroke-width:2px;
+    classDef nicho2 fill:#eeac99,stroke:#333,stroke-width:2px;
+    classDef nicho3 fill:#e3eaa7,stroke:#333,stroke-width:2px;
+    classDef global fill:#d5e3f0,stroke:#333,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef habitat fill:#b2d3c2,stroke:#333,stroke-width:2px;
+```
+
+Esquema del concepto de Hábitats Tumorales (*Habitat Imaging*). Se ilustra la metáfora ecológica aplicada a la oncología: al igual que un bosque contiene distintos microhábitats, un tumor heterogéneo alberga subregiones fisiológicas diferenciadas (núcleo necrótico, borde proliferativo, zona hipóxica). El análisis por hábitats permite cuantificar cada nicho por separado, evitando que el promediado global de la lesión enmascare la señal biológica del fenotipo más agresivo responsable de la resistencia al tratamiento.
+:::
+
+::: {.callout-caution}
+## El promediado global puede enmascarar el nicho agresivo más relevante
+
+Proceder con cautela al extraer un único valor radiómico para toda la lesión cuando existen subregiones con fenotipos opuestos. Un hábitat necrótico-hipoperfundido adyacente a un borde hipercelular-hipervascular produce promedios que diluyen la señal biológica del nicho más agresivo, comprometiendo la predicción de resistencia a tratamiento. El análisis por hábitats que se presenta a continuación mitiga este sesgo.
+:::
+
+Las tres familias anteriores suelen resumir el tumor completo como una sola entidad promedio. Sin embargo, si una lesión contiene un núcleo necrótico y un borde altamente proliferativo, promediar sus valores puede ocultar el nicho más agresivo que determinará la resistencia a la quimioterapia o radioterapia.
+
+El concepto de **Hábitats Tumorales (*Habitat Imaging*)** aborda este problema aplicando una idea ecológica: así como un bosque contiene zonas húmedas, claros soleados y laderas rocosas que albergan especies distintas, un tumor alberga subregiones fisiológicas diferenciadas [@Waqar2022; @Wu2026]. Para identificarlas, se combinan varias modalidades o secuencias adquiridas sobre el mismo paciente (por ejemplo, perfusión vascular y difusión celular en RM multiparamétrica, o TC con contraste junto a PET metabólica) y se agrupan los vóxeles mediante algoritmos de *clustering* no supervisado en subregiones espacialmente coherentes [@Waqar2022; @Wu2026].
+
+De esta manera, en lugar de extraer un único valor promedio para todo el tumor, el análisis por hábitats permite cuantificar qué porcentaje del volumen tumoral corresponde a cada nicho biológico (por ejemplo, hábitat hipóxico-hipoperfundido frente a hábitat hipercelular-hipervascular) y medir características radiómicas específicas en el frente de invasión [@Wu2026; @Liu2019]. Esta visión ecológica conecta directamente la escala macroscópica de la imagen médica con la heterogeneidad clonal observada en anatomía patológica.
+
+::: {.callout-note .column-margin}
+## Puente entre radiómica y patología molecular
+
+Los hábitats radiómicos se correlacionan con perfiles de expresión génica y estado inmunitario regional obtenidos por *spatial transcriptomics*. Esta convergencia entre escala de imagen y escala molecular abre la puerta a la llamada **biopsia virtual**, aunque la validación clínica prospectiva aún está en curso [@Waqar2022; @Wu2026].
+:::
+

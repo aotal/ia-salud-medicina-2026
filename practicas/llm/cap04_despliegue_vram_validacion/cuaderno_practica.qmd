@@ -1,0 +1,57 @@
+---
+title: "Práctica 4: Despliegue Local, VRAM, MCP y Validación Clínica"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Qué diferencias de soberanía del dato y privacidad RGPD existen entre modelos en la nube y modelos locales (`@sec-c04-04-despliegue-modelos-propietarios-nube-frente-modelo`, `@wrn-privacidad-datos-nube` y `@fig-modelos-nube-locales`).
+2. Cómo reduce la cuantización (FP16, INT8, INT4) el consumo de VRAM y por qué en servidores compartidos con `vLLM` es obligatorio verificar antes la memoria libre (`@sec-c04-04-despliegue-optimizacion-inferencia-memoria-trabaj`, `@cau-precision-cuantizacion` y `@tip-optimizacion-vllm`).
+3. Por qué fallan BLEU y ROUGE en medicina frente a MedHELM, CLEVER y TRIPOD-LLM, y qué papel cumple el protocolo MCP (`@sec-c04-04-despliegue-puente-hacia-accion-function-calling`, `@fig-puente-mcp`, `@fig-validacion-clinica` y `@tbl-validacion-clinica`).
+
+# Preguntas Conceptuales y Detección de Errores (Nivel Grado Inicial)
+
+1. **Ceguera de métricas léxicas (Bloom 2–3):** Observad `@fig-validacion-clinica`. Una herramienta resume una radiografía real que decía *«Se descarta fractura costal aguda»* escribiendo *«Se observa fractura costal aguda»*. ¿Por qué una métrica clásica de coincidencia de palabras le da una puntuación engañosa y cómo lo corrigen MedHELM y CLEVER (`@imp-validacion-clinica` y `@tbl-validacion-clinica`)?
+2. **Cálculo clínico y *Function Calling* (Bloom 2):** ¿Por qué en `@sec-c04-04-despliegue-puente-hacia-accion-function-calling` y `@fig-puente-mcp` se recomienda que el LLM llame a una herramienta externa vía MCP para calcular el índice de masa corporal o un aclaramiento renal en lugar de hacer la división como texto?
+3. **Guía de observación visual (Bloom 1–2):** Revisad `@fig-modelos-nube-locales` y el vídeo `@fig-vid-mcp-vs-skills-which-is-right-for-you`. Enumerad dos ventajas prácticas de mantener el modelo dentro de la red hospitalaria (*On-Premise*) frente a enviarlo a servidores externos.
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Las métricas léxicas cuentan coincidencias de palabras sueltas e ignoran que cambiar *descarta* por *observa* invierte por completo el diagnóstico manteniendo casi todas las demás palabras iguales. **MedHELM** evalúa tareas asistenciales reales completas y **CLEVER** incorpora rúbricas ciegas revisadas por especialistas médicos.
+2. Porque los LLMs operan sobre subpalabras tokenizadas y no sobre aritmética determinista exacta; delegar el cálculo a una función externa verificada garantiza precisión matemática repetible sin errores de redondeo simbólico.
+3. Garantiza la **soberanía del dato** (ningún texto clínico sale del hospital bajo RGPD), ofrece **latencia predecible** y mantiene **trazabilidad exacta** de la versión del modelo ejecutada sin cambios silenciosos externos.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre cálculos sencillos de VRAM, solapamiento de palabras y una función determinista tipo MCP en `lab_actividad.py`. Completad los tres `# TODO` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`vram_pesos_gb`):** estimad la VRAM necesaria para un modelo de $32\text{B}$ parámetros en FP16 ($2$ B/param) frente a INT4 ($0{,}5$ B/param) y comprobad si cabe dentro de $5{,}25\text{ GB}$ libres sin parar `vLLM`.
+- **`# TODO 2` (`solapamiento_palabras`):** medid el solapamiento léxico entre una frase negada invertida y un sinónimo válido para comprobar la trampa de las métricas literales.
+- **`# TODO 3` (`herramienta_imc`):** implementad el cálculo determinista del IMC para $70\text{ kg}$ y $1{,}75\text{ m}$.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` (`SEED = 42`) se obtiene determinísticamente:
+
+- `vram_32b_fp16_gb`: `64.0` GB; `vram_32b_int8_gb`: `32.0` GB; `vram_32b_int4_gb`: `16.0` GB.
+- `cabe_32b_int4_en_vram_libre_525_gb`: `false` (16 GB supera los $5{,}25$ GB libres, por lo que no puede cargarse sin desplazar al servicio residente).
+- `solapamiento_negacion_invertida`: `0.6667` ($66{,}7\,\%$ pese a invertir el significado clínico) frente a `solapamiento_sinonimo_correcto`: `0.0` ($0\,\%$ pese a significar lo mismo).
+- `imc_kg_m2`: `22.86`.
+:::

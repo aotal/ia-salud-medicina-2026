@@ -1,0 +1,178 @@
+# Conocimiento Externo y Especialización Clínica: RAG, Grafos y *Fine-Tuning* {#sec-c04-03-conocimiento-conocimiento-externo-especializacion}
+
+Incluso los modelos de lenguaje más grandes sufren una limitación inevitable en ciencias de la salud: todo su conocimiento interno queda congelado en la fecha en que terminó su entrenamiento, almacenado de forma difusa dentro de millones de pesos numéricos (**memoria paramétrica estática**) [@Lewis2020; @Omiye2024]. Sin embargo, la medicina cambia de forma constante: cada año se actualizan guías clínicas, aparecen nuevas alertas sobre interacciones farmacológicas o cambian los protocolos propios de cada hospital. Para que un modelo pueda trabajar con información viva y verificable, debemos elegir entre consultar documentos externos en el momento de la pregunta o ajustar el propio modelo para tareas concretas.
+
+## Límites de la memoria paramétrica y fundamentos del RAG clínico {#sec-c04-03-conocimiento-limites-memoria-parametrica-fundamen}
+
+Podemos comparar un LLM estándar con un estudiante que se presenta a un examen de memoria con libros cerrados: aunque haya leído muchísimo meses atrás, no puede consultar si ayer se publicó una nueva pauta de vacunación ni citar en qué página exacta leyó un dato. La **Generación Aumentada por Recuperación (*Retrieval-Augmented Generation*, RAG)** transforma ese examen en una **prueba a libro abierto**: antes de que el modelo redacte una sola palabra, un buscador localiza los fragmentos pertinentes dentro de una biblioteca médica validada (guías oficiales, fichas técnicas de medicamentos, protocolos del servicio) y los coloca en el *prompt* como evidencia visible que el modelo debe usar para responder [@Lewis2020; @AboElEnen2025; @Ni2026] (véase @fig-rag-clinico) (véase @fig-vid-top-3-rag-retrieval-strategies-spars).
+
+::: {#fig-vid-top-3-rag-retrieval-strategies-spars .column-body-outset}
+{{< video https://www.youtube.com/watch?v=r0Dciuq0knU >}}
+
+Explicación detallada de las estrategias de recuperación en RAG (Retrieval-Augmented Generation), incluyendo métodos híbridos relevantes para aplicaciones clínicas.
+:::
+
+::: {#fig-rag-clinico .column-body-outset}
+```{mermaid}
+flowchart LR
+    Documentos[Documentos médicos] -->|Fragmentación clínica| Chunking[Chunking consciente]
+    Chunking -->|Indexación| BaseDatos[Base de datos de chunks]
+    BaseDatos -->|Búsqueda híbrida| Buscador[Buscador BM25 + Semántico]
+    Buscador -->|Resultados| ReRanking[Re-ranking de fragmentos]
+    ReRanking -->|Fragmentos relevantes| ModeloLLM[Modelo LLM]
+    ModeloLLM -->|Respuesta| Respuesta[Respuesta clínica con citación obligatoria]
+    classDef proceso fill:#f9f9f9,stroke:#333;
+    classDef modelo fill:#e0f7fa,stroke:#333;
+    class proceso Documentos,Chunking,BaseDatos,Buscador,ReRanking,Respuesta;
+    class modelo ModeloLLM;
+```
+
+Arquitectura del pipeline RAG clínico: fragmentación de documentos, búsqueda híbrida y verificación multievidencia.
+:::
+
+Este símil del examen a libro abierto ilustra bien la separación entre capacidad de redacción y fuente de verdad, aunque tiene un límite importante: un estudiante a libro abierto puede detenerse a razonar si un párrafo contradice a otro, mientras que un sistema RAG mal configurado repetirá errores si el buscador previo le entrega fragmentos incompletos o descontextualizados.
+
+Por esa razón, en aplicaciones médicas el RAG requiere tres cuidados específicos [@AboElEnen2025]:
+
+::: {.callout-warning}
+## Fragmentación inadecuada de protocolos farmacéuticos
+
+Una fragmentación (*chunking*) ciega de documentos médicos puede separar información crítica, como la dosis recomendada de un antibiótico de su tabla de ajuste en pacientes con daño renal. Esto genera riesgos clínicos irreversibles si el modelo se basa en fragmentos incompletos para emitir recomendaciones terapéuticas.
+:::
+
+1. **Fragmentación (*chunking*) clínicamente consciente:** antes de poder buscar, los documentos largos se dividen en bloques manejables (*chunks*). Si un programa corta un protocolo farmacéutico ciegamente cada $500$ caracteres, puede separar la dosis recomendada de un antibiótico de su tabla de ajuste en pacientes con daño renal, dejando al modelo con la mitad peligrosa de la información. El corte debe respetar títulos, párrafos completos y tablas enteras.
+2. **Búsqueda híbrida y reordenación (*re-ranking*):** buscar solo por similitud conceptual (vectores semánticos) puede confundir nombres de fármacos parecidos, mientras que buscar solo palabras exactas falla si alguien escribe *"dolor de cabeza"* en lugar de *"cefalea"*. La recuperación híbrida combina coincidencia literal exacta (BM25, imprescindible para siglas, dosis o códigos médicos) con búsqueda semántica por significado, y aplica después un segundo filtro reordenador (*re-ranker*) que puntúa qué fragmentos responden mejor a la consulta concreta [@AboElEnen2025].
+3. **Veracidad biomédica multievidencia:** han surgido arquitecturas especializadas como **MEGA-RAG** (*Multi-Evidence Guided Answer Refinement*), que contrastan múltiples fuentes recuperadas para detectar contradicciones y reducir las respuestas inventadas en salud pública y clínica [@Xu2025], o **PACE-RAG**, que condiciona la búsqueda al perfil concreto del paciente (edad, función renal, alergias) [@Huh2026], junto a técnicas de citación obligatoria que exigen vincular cada afirmación con el identificador exacto del documento recuperado [@Pawlik2026].
+
+## *GraphRAG* y Grafos de Conocimiento biomédicos {#sec-c04-03-conocimiento-graphrag-grafos-conocimiento-biomedi}
+
+Véase @fig-vid-what-is-graph-rag-knowledge-graphs-m.
+
+::: {#fig-vid-what-is-graph-rag-knowledge-graphs-m .column-body-outset}
+{{< video https://www.youtube.com/watch?v=7s6zcbnA8QM >}}
+
+Explicación visual de GraphRAG y el razonamiento multi-salto mediante grafos de conocimiento. Muestra cómo se resuelven interacciones complejas en sistemas biomédicos.
+:::
+
+::: {.callout-caution}
+## Fallo en razonamiento multi-salto en RAG tradicional
+
+Un sistema RAG basado solo en similitud superficial de frases puede omitir eslabones críticos en razonamientos multi-salto, como interacciones farmacológicas complejas. Esto reduce la calidad de la respuesta y aumenta el riesgo de errores clínicos no detectados.
+:::
+
+El RAG tradicional basado en fragmentos de texto sueltos tiene un punto débil cuando la respuesta requiere **razonamiento multi-salto (*multi-hop*)**: unir varias pistas repartidas en documentos distintos que no comparten exactamente las mismas palabras [@Han2024; @Zhang2025]. Imaginad que un paciente toma ya un medicamento A y se pregunta si puede añadir el fármaco B: la ficha del fármaco A explica que se elimina mediante una enzima hepática concreta, un segundo documento indica que el fármaco B bloquea esa misma enzima y un tercer protocolo advierte sobre la acumulación tóxica resultante. Si el buscador solo compara similitud superficial de frases, puede no recuperar los tres eslabones juntos.
+
+**GraphRAG** resuelve este problema combinando texto con un **grafo de conocimiento biomédico**, un mapa estructurado de nodos (entidades clínicas normalizadas) unidos por flechas etiquetadas con relaciones precisas:
+
+$$
+\mathcal{G} = (\mathcal{E}, \mathcal{R}, \mathcal{T})
+$$
+
+En esta notación sencilla, $\mathcal{E}$ es el conjunto de entidades (enfermedades, principios activos, enzimas o genes), $\mathcal{R}$ es el conjunto de relaciones posibles (`trata`, `metaboliza_por`, `inhibe`, `contraindica`) y $\mathcal{T}$ son las conexiones verificadas en forma de tripletas `(Fármaco B) --[inhibe]--> (Enzima X)`. En medicina, estas entidades se estandarizan mediante vocabularios internacionales como **SNOMED CT** o **UMLS** para que un mismo concepto tenga siempre un identificador único sin importar sus sinónimos [@Han2024; @Zhang2025].
+
+::: {#fig-graphrag-clinico .column-body-outset}
+```{mermaid}
+flowchart LR
+    Q["Pregunta clínica: ¿Interacción Fármaco A + B?"] --> V["Búsqueda en fragmentos de guías"]
+    Q --> G["Recorrido en Grafo de Conocimiento SNOMED CT / UMLS"]
+    V --> C["Párrafos textuales relevantes"]
+    G --> S["Cadena exacta: Fármaco B inhibe enzima que elimina Fármaco A"]
+    C --> M["Contexto verificado combinado"]
+    S --> M
+    M --> L["LLM redacta explicación citando la ruta exacta"]
+```
+
+Arquitectura híbrida de *GraphRAG* combinando recuperación de fragmentos textuales con recorridos deterministas en un grafo biomédico.
+:::
+
+Gracias a este recorrido determinista por las conexiones del grafo (véase @fig-graphrag-clinico), el sistema comprueba la cadena de interacciones antes de que el modelo redacte la explicación al usuario, e incluso permite sistemas de verificación cruzada frente a alucinaciones como *CuraView* [@Ye2026; @He2025].
+
+## Ajuste fino (*Fine-Tuning*) y alineación con preferencias clínicas {#sec-c04-03-conocimiento-ajuste-fino-fine-tuning-alineacion-p}
+
+Cuando un hospital quiere adaptar un modelo de lenguaje abierto a su entorno, suele cometer el error de usar el **ajuste fino supervisado (*Supervised Fine-Tuning*, SFT)** intentando que el modelo «memorice» sus protocolos dentro de los pesos de la red. La experiencia demuestra que el ajuste fino sirve principalmente para **enseñar formato, estilo clínico, terminología local y seguimiento de instrucciones**, mientras que los hechos médicos cambiantes se actualizan mucho mejor y con menor coste mediante RAG [@Hu2021; @Omiye2024].
+
+Reentrenar todos los miles de millones de parámetros $\mathbf{W}_0$ de un LLM moderno exige ordenadores enormes y muy costosos. Para hacerlo accesible, se utiliza el **ajuste fino eficiente en parámetros (PEFT)** mediante **LoRA (*Low-Rank Adaptation*)** [@Hu2021]. En lugar de reescribir el libro entero, LoRA congela los pesos originales $\mathbf{W}_0$ y acopla dos pequeñas matrices adaptadoras $\mathbf{A}$ y $\mathbf{B}$ de tamaño muy reducido (rango bajo $r$) (véase @fig-ajuste-fino-lora):
+
+::: {#fig-ajuste-fino-lora .column-body-outset}
+```{mermaid}
+flowchart LR
+    W0["Matriz de pesos congelados W0"] --> W["Matriz ajustada W' = W0 + B·A"]
+    A["Matriz adaptadora entrenable A"] --> Prod["Producto de rango bajo B·A"]
+    B["Matriz adaptadora entrenable B"] --> Prod
+    Prod --> W
+```
+
+Explicación visual de LoRA (*Low-Rank Adaptation*) en el ajuste fino de modelos de lenguaje grandes, mostrando los pesos congelados $W_0$ y las matrices adaptadoras $A$ y $B$ de rango bajo.
+:::
+
+$$
+\mathbf{W}' = \mathbf{W}_0 + \Delta\mathbf{W} = \mathbf{W}_0 + \mathbf{B}\mathbf{A}
+$$
+
+::: {.callout-important}
+## Verificación obligatoria de VRAM en ajuste fino hospitalario
+
+Antes de ejecutar ajustes finos como QLoRA en servidores GPU compartidos, es obligatorio verificar la memoria libre de vídeo (VRAM) para evitar desplazar modelos en servicio. Esta verificación es un requisito técnico no negociable para garantizar la continuidad operativa.
+:::
+
+Como comparación cotidiana, congelar $\mathbf{W}_0$ y entrenar $\mathbf{B}\mathbf{A}$ equivale a conservar intacta una enciclopedia impresa y añadirle únicamente unas pocas hojas transparentes superpuestas donde se anotan el formato y el estilo propio del servicio médico. Si además se comprimen los pesos congelados originales a números de $4$ bits (**QLoRA**), es posible ajustar modelos grandes en una sola tarjeta gráfica hospitalaria sin perder calidad relevante [@Dettmers2023] (véase @sec-c04-04-despliegue-optimizacion-inferencia-memoria-trabaj). (Recordad siempre comprobar antes la memoria libre de vídeo —VRAM— si se trabaja sobre servidores GPU compartidos para no desplazar modelos en servicio).
+
+Tras el ajuste inicial de instrucciones, muchos modelos pasan por una etapa de **alineación** para que sus respuestas sean seguras, prudentes y útiles para humanos:
+
+- **RLHF (*Reinforcement Learning from Human Feedback*):** médicos o evaluadores comparan pares de respuestas; un modelo auxiliar aprende a puntuar qué estilo prefieren los especialistas y guía el ajuste final [@Ouyang2022].
+- **DPO (*Direct Preference Optimization*):** simplifica el proceso optimizando directamente el modelo de lenguaje sobre pares de respuestas «preferida frente a rechazada» sin necesitar un modelo evaluador separado [@Rafailov2023].
+- **GRPO (*Group Relative Policy Optimization*):** compara grupos de varias respuestas generadas para un mismo problema y premia aquellas que superan comprobaciones objetivas frente a la media del grupo, muy útil en tareas verificables [@Shao2024].
+
+## Matriz de decisión hospitalaria {#sec-c04-03-conocimiento-matriz-decision-hospitalaria}
+
+No todos los problemas clínicos requieren la tecnología más compleja ni más cara. La siguiente matriz resume cómo elegir la arquitectura adecuada en un entorno sanitario según el objetivo, el coste y la trazabilidad exigida (véase @fig-matriz-decision-hospitalaria):
+
+::: {#fig-matriz-decision-hospitalaria .column-body-outset}
+```{mermaid}
+flowchart LR
+
+    A[Matriz de Decisión Hospitalaria] --> B[Prompt Engineering]
+    A --> C[RAG clínico]
+    A --> D[GraphRAG]
+    A --> E["Fine-Tuning (LoRA/QLoRA)"]
+
+    B --> B1["Para qué sirve: Formatear notas, resumir texto, extraer JSON"]
+    B --> B2["Facilidad de actualizar: Inmediata (editar prompt)"]
+    B --> B3[Trazabilidad: Alta si solo usa la nota de entrada]
+    B --> B4[Coste y latencia: Muy bajos]
+
+    C --> C1["Para qué sirve: Consultar guías clínicas, protocolos locales y fichas técnicas"]
+    C --> C2["Facilidad de actualizar: Muy rápida (añadir/sustituir PDF)"]
+    C --> C3["Trazabilidad: Alta (cita fragmentos y páginas exactas)"]
+    C --> C4[Coste y latencia: Moderados]
+
+    D --> D1[Para qué sirve: Razonar sobre cadenas fármaco-enzima-enfermedad multi-salto]
+    D --> D2["Facilidad de actualizar: Media (actualizar tripletas del grafo)"]
+    D --> D3["Trazabilidad: Muy alta (ruta explícita verificable)"]
+    D --> D4[Coste y latencia: Medios-altos]
+
+    E --> E1["Para qué sirve: Adoptar estilo documental, abreviaturas o idioma clínico propio"]
+    E --> E2["Facilidad de actualizar: Lenta (exige reentrenar adaptadores)"]
+    E --> E3[Trazabilidad: Baja para hechos memorizados]
+    E --> E4["Coste y latencia: Altos en preparación; bajos al servir"]
+```
+
+Representación visual de la matriz de decisión hospitalaria para seleccionar estrategias de especialización de LLMs según objetivos clínicos, costes y trazabilidad.
+:::
+
+::: {.callout-note .column-margin}
+## Contexto sobre la matriz de decisión hospitalaria
+
+La matriz de decisión incluye una comparación cualitativa entre estrategias de especialización de LLMs, enfocándose en objetivos clínicos, costes operativos y trazabilidad. No sustituye una evaluación técnica hospitalaria, pero sirve como guía inicial para equipos multidisciplinarios.
+:::
+
+::: {.column-body-outset}
+| Estrategia | Para qué sirve mejor | Facilidad de actualizar datos | Trazabilidad de la fuente | Coste y latencia relativos |
+| :--- | :--- | :--- | :--- | :--- |
+| ***Prompt Engineering*** | Formatear notas, resumir texto propio, extraer JSON | Inmediata (editar texto del *prompt*) | Alta si solo usa la nota de entrada | Muy bajos |
+| **RAG clínico** | Consultar guías clínicas, protocolos locales y fichas técnicas | Muy rápida (añadir/sustituir PDF) | Alta (cita fragmentos y páginas exactas) | Moderados |
+| ***GraphRAG*** | Razonar sobre cadenas fármaco-enzima-enfermedad multi-salto | Media (actualizar tripletas del grafo) | Muy alta (ruta explícita verificable) | Medios-altos |
+| ***Fine-Tuning* (LoRA / QLoRA)** | Adoptar estilo documental, abreviaturas o idioma clínico propio | Lenta (exige reentrenar adaptadores) | Baja para hechos memorizados | Altos en preparación; bajos al servir |
+
+: Matriz de decisión para seleccionar estrategias de especialización de LLMs en entornos hospitalarios {#tbl-matriz-especializacion}
+:::

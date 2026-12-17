@@ -1,0 +1,195 @@
+# Estandarización Técnica y Armonización Multicéntrica {#sec-c04-03-estandarizacion-estandarizacion-tecnica-armonizacion}
+
+Imaginad que analizáis la glucemia de cien pacientes utilizando dos analizadores distintos: el laboratorio del Hospital A mide en miligramos por decilitro y aplica un reactivo distinto al empleado en el Hospital B, que además recalibra su equipo cada semana. Si mezclarais ambos listados en una gráfica sin estandarizar ni corregir la diferencia entre laboratorios, concluiríais erróneamente que la población de un hospital está mucho más enferma que la del otro. En imagen médica cuantitativa ocurre exactamente lo mismo, dando lugar a la **crisis de reproducibilidad en radiómica** [@Zwanenburg2020; @Demircioglu2024].
+
+## La crisis de reproducibilidad: adquisición, reconstrucción y delineación {#sec-c04-03-estandarizacion-crisis-reproducibilidad-adquisicion}
+
+Incluso cuando dos hospitales estudian exactamente el mismo fantoma físico o el mismo paciente, los valores de textura cambian de forma notable por tres fuentes de variación no biológica [@Zwanenburg2019; @Demircioglu2024]:
+
+1. **Parámetros de adquisición:** en TC, modificar la tensión del tubo `kVp`, la corriente `mAs` o el paso helicoidal altera el nivel de ruido cuántico y el contraste efectivo; en RM, cambiar la intensidad del campo magnético ($1{,}5\text{ T}$ frente a $3{,}0\text{ T}$), los tiempos de repetición y eco ($TR/TE$) o las bobinas receptoras modifica la relación señal-ruido y los gradientes de intensidad [@Stamoulou2021; @Avanzo2026].
+2. **Algoritmos de reconstrucción:** en TC, reconstruir los mismos datos brutos con un filtro o *kernel* de «partes blandas» (suave) frente a un *kernel* de «hueso/pulmón» (muy nítido y con bordes realzados) dispara todas las métricas de contraste GLCM y de alta frecuencia aunque el tejido del paciente sea idéntico [@Orlhac2022].
+3. **Variabilidad en la delineación:** pequeños desplazamientos de $1$ o $2$ milímetros al trazar el contorno del tumor entre dos observadores —o entre un trazado manual y uno automático— cambian sobre todo las características de borde, superficie y forma 3D [@Zwanenburg2019] (véase @fig-fuentes-variabilidad-radiomicas).
+
+::: {#fig-fuentes-variabilidad-radiomicas .column-body-outset}
+```{mermaid}
+graph TD
+    A[Paciente/Fantoma] --> B(Adquisición)
+    B --> C{Parámetros de Adquisición}
+    C -->|"TC: kVp, mAs, paso helicoidal"| D["Ruido cuántico y contraste"]
+    C -->|"RM: Campo T, TR/TE, bobinas"| E["Relación señal-ruido"]
+    
+    A --> F(Reconstrucción)
+    F --> G{Algoritmos y Kernels}
+    G -->|Kernel Suave| H["Bajo contraste, bordes suaves"]
+    G -->|Kernel Nítido| I["Alto contraste, bordes realzados"]
+    
+    A --> J(Delineación)
+    J --> K{Contorno del Tumor}
+    K -->|Manual vs Automático| L[Variabilidad en borde y forma 3D]
+    
+    D & E & H & I & L --> M[Métricas Radiómicas Inestables]
+    M --> N[Crisis de Reproducibilidad]
+```
+
+Fuentes principales de variabilidad no biológica en la extracción de radiómica: parámetros de adquisición, algoritmos de reconstrucción y delineación del ROI.
+:::
+
+Esta sensibilidad explica por qué muchos modelos prometedores publicados en un único hospital fracasan cuando se prueban en centros externos. Para resolverlo, la comunidad internacional trabaja en dos frentes complementarios: **estandarizar cómo calculamos las fórmulas** (IBSI) y **armonizar las diferencias entre escáneres** (ComBat y técnicas de imagen) [@Zwanenburg2020; @Orlhac2022].
+
+## La Iniciativa IBSI (*Image Biomarker Standardisation Initiative*) {#sec-c04-03-estandarizacion-iniciativa-ibsi-image-biomarker-stan}
+
+Durante años, dos programas informáticos distintos podían calcular valores diferentes para una misma característica —por ejemplo, «curtosis» o «entropía GLCM»— porque cada equipo elegía convenciones matemáticas distintas (usaban logaritmo natural en lugar de base $2$, definían el exceso de curtosis restando $3$ o sin restarlo, o agrupaban las direcciones 3D de manera diferente) [@Zwanenburg2020; @Shin2025]. La iniciativa **IBSI** nació como un consorcio internacional multicéntrico para poner orden en toda la cadena técnica [@Zwanenburg2020; @Whybra2024] (véase @fig-ibsi-estandarizacion-caracteristicas):
+
+::: {#fig-ibsi-estandarizacion-caracteristicas .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph IBSI1 [IBSI 1: Definiciones y Fantomas]
+        A1[169 características radiómicas]
+        A2[Fantoma digital sintético]
+        A3[Cohorte TC pulmón]
+    end
+    subgraph IBSI2 [IBSI 2: Filtros Convolucionales]
+        B1["LoG, Wavelet, Gabor"]
+        B2["Riesz, Leyes de Laws"]
+        B3[Padding y frecuencias]
+    end
+    subgraph IBSI3 [IBSI 3: Flujos Completos]
+        C1[Segmentación y Resampling]
+        C2[Armonización entre centros]
+        C3[Reproducibilidad integral]
+    end
+    IBSI1 --> IBSI2 --> IBSI3
+```
+
+Evolución y fases de la iniciativa IBSI para la estandarización en radiómica: desde las definiciones matemáticas y fantomas (IBSI 1), pasando por los filtros convolucionales (IBSI 2), hasta la armonización de flujos completos (IBSI 3).
+:::
+
+- **IBSI 1 (Definiciones matemáticas y fantomas de referencia):** estandarizó $169$ características radiómicas de primer orden, forma 3D y matrices de textura (GLCM, GLRLM, GLSZM, NGTDM), fijando su nomenclatura exacta y sus ecuaciones [@Zwanenburg2020]. Para comprobar si un software cumple el estándar, IBSI 1 proporciona dos pruebas de calibración: un **fantoma digital sintético** pequeño (un bloque 3D sencillo con valores enteros conocidos donde todo el mundo debe obtener exactamente los mismos decimales) y una **cohorte de validación en TC de cáncer de pulmón** bajo configuraciones de preprocesamiento predefinidas [@Zwanenburg2020; @Shin2025].
+- **IBSI 2 (Filtros convolucionales):** extendió la estandarización a los filtros previos a la extracción, incluyendo Laplaciano de Gaussiano (LoG), transformadas **Wavelet**, filtros de **Gabor**, **Riesz** y **leyes de textura de Laws**, especificando detalles sutiles como el tratamiento de los bordes de la imagen (*padding*) y las frecuencias de corte [@Whybra2024].
+- **IBSI 3 / Harmonización de flujos completos:** tras asegurar que la matemática de extracción y filtrado coincide entre plataformas [@Shin2025], los esfuerzos recientes del consorcio y las guías derivadas abordan la reproducibilidad integral del *pipeline* completo —incluyendo el impacto de la segmentación, el *resampling* y las estrategias de armonización entre centros [@Avanzo2026; @Demircioglu2024].
+
+## Armonización estadística multicéntrica frente a armonización en imagen {#sec-c04-03-estandarizacion-armonizacion-estadistica-multicentri}
+
+Cuando ya disponemos de estudios retrospectivos procedentes de cinco hospitales con escáneres distintos y no podemos volver a adquirir las exploraciones, ¿cómo eliminamos el sesgo técnico del aparato —llamado **efecto de lote (*Batch Effect*)**— sin destruir la información clínica del tumor? Existen dos familias de soluciones [@Orlhac2022; @Stamoulou2021]:
+
+### Armonización en el dominio de las características: ComBat {#sec-c04-03-estandarizacion-armonizacion-dominio-caracteristicas}
+
+Originalmente desarrollada en genómica para corregir diferencias entre microarrays de distintos laboratorios, la armonización **ComBat** (*Combining Batches*) actúa **después de extraer las variables radiómicas**, sobre la tabla numérica de características [@Orlhac2022].
+
+La idea intuitiva de ComBat es muy sencilla de entender: supone que el valor medido $y_{ijg}$ de la característica radiómica $g$ en el paciente $j$ del hospital/escáner $i$ resulta de combinar la señal biológica real del paciente más una desviación sistemática de centro (efecto aditivo $\gamma_{ig}$, que desplaza el promedio como una báscula mal tarada) y un factor de escala del ruido (efecto multiplicativo $\delta_{ig}$, que estira o encoge la dispersión) [@Orlhac2022]:
+
+$$
+y_{ijg} = \alpha_g + \mathbf{X}_{ij}\boldsymbol{\beta}_g + \gamma_{ig} + \delta_{ig}\varepsilon_{ijg}
+$$
+
+En esta ecuación:
+- $\alpha_g$ es el nivel medio global de la característica $g$.
+- $\mathbf{X}_{ij}\boldsymbol{\beta}_g$ recoge el efecto de **covariables biológicas conocidas** que queremos proteger (por ejemplo, estadio tumoral, edad o subtipo histológico), para que ComBat no confunda una diferencia clínica real con un error de máquina [@Orlhac2022].
+- $\gamma_{ig}$ y $\delta_{ig}$ son los efectos de lote aditivo y multiplicativo del centro o protocolo $i$, estimados de forma robusta mediante **Bayes empírico** (tomando información prestada entre características para funcionar incluso cuando algún hospital aporta pocos pacientes) (véase @fig-combat-batch-effect).
+
+::: {#fig-combat-batch-effect .column-body-outset}
+```{mermaid}
+flowchart TD
+    subgraph Medición de Característica Radiómica ["y_ijg (Medida)"]
+        direction TB
+        A["α_g (Nivel medio global)"]
+        B["X_ij β_g (Efecto biológico protegido)"]
+        C["γ_ig (Efecto de lote aditivo)"]
+        D["δ_ig ε_ijg (Efecto de lote multiplicativo)"]
+    end
+
+    style Medición de Característica Radiómica fill:#f8f9fa,stroke:#adb5bd,stroke-width:2px;
+    style B fill:#d1e7dd,stroke:#198754,stroke-width:2px;
+    style C fill:#fff3cd,stroke:#ffc107,stroke-width:2px;
+    style D fill:#f8d7da,stroke:#dc3545,stroke-width:2px;
+
+    subgraph Objetivo ["Objetivo de ComBat"]
+        direction LR
+        E["Aislar y corregir C y D"]
+        F["Preservar B"]
+    end
+
+    C -- "Estimación Bayesiana" --> G["Corrección"]
+    D -- "Estimación Bayesiana" --> G
+    G --> H["Datos Armonizados"]
+    B --> H
+    A --> H
+
+    style Objetivo fill:#e9ecef,stroke:#6c757d,stroke-width:1px;
+    style H fill:#cfe2ff,stroke:#0d6efd,stroke-width:2px;
+```
+
+Modelo conceptual de la armonización ComBat. La señal medida se descompone en un efecto biológico protegido (covariables clínicas), un nivel medio global y los efectos de lote (aditivo y multiplicativo) introducidos por distintos escáneres u hospitales.
+:::
+
+::: {#nte-combat-origen .callout-note .column-margin}
+## Nota: Origen genómico de ComBat
+
+ComBat se desarrolló originalmente en bioinformática genómica para corregir variaciones técnicas entre microarrays de distintos laboratorios [@Orlhac2022]. Su adopción en radiómica aprovecha la misma estructura de efectos de lote aditivo-multiplicativo, aunque la dimensionalidad y el tamaño muestral difieren sustancialmente entre ambas disciplinas.
+:::
+
+Sobre esta base han surgido extensiones como **ComBat longitudinal** (para corregir exploraciones repetidas del mismo paciente a lo largo del tiempo) y variantes **no lineales o basadas en modelos aditivos generalizados (GAM-ComBat)**, capaces de capturar relaciones no lineales con la edad o con el volumen [@Orlhac2022; @Stamoulou2021].
+
+### Armonización en el dominio de la imagen {#sec-c04-03-estandarizacion-armonizacion-dominio-imagen}
+
+La estrategia alternativa interviene **antes** de extraer las características, transformando directamente los vóxeles de la imagen: por ejemplo, igualando la resolución espacial (*resampling*), aplicando filtros de suavizado calibrados según la función de transferencia de modulación del escáner, normalizando histogramas de RM (como el método *Nyul* o *WhiteStripe*) o utilizando redes neuronales de traducción de estilo (*CycleGAN* / difusión) para simular cómo se vería un estudio si se hubiera adquirido en un escáner de referencia [@Stamoulou2021; @Avanzo2026].
+
+| Enfoque de armonización | Momento del pipeline | Ventajas principales | Riesgos y limitaciones |
+| :--- | :--- | :--- | :--- |
+| **ComBat (dominio de características)** | Posterior a la extracción tabular | Rápido, no altera la imagen, conserva covariables clínicas, útil en cohortes retrospectivas | Requiere suficientes casos por lote ($n \ge 20$–$30$); riesgo grave de *data leakage* si se ajusta usando datos de test [@Orlhac2022; @Wang2026] |
+| **Armonización en imagen (física / DL)** | Previo a la extracción | Corrige geometría y ruido de origen; aplicable caso a caso si se conoce la referencia | Los modelos generativos pueden alterar sutilmente texturas finas o introducir artefactos sintéticos [@Stamoulou2021; @Avanzo2026] |
+
+: Comparación entre armonización estadística en espacio de características y armonización en dominio de imagen {#tbl-armonizacion-comparativa}
+
+## Pitfalls metodológicos críticos: *Data Leakage*, confusión por volumen y validación externa {#sec-c04-03-estandarizacion-pitfalls-metodologicos-criticos-data}
+
+Incluso empleando software certificado IBSI y armonización ComBat, tres errores metodológicos silenciosos invalidan con frecuencia estudios completos (véase @fig-flujo-evitar-data-leakage):
+
+::: {#fig-flujo-evitar-data-leakage .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph Train ["Conjunto de Entrenamiento"]
+        TrainData[(Datos de Entrenamiento)] --> CalcNorm[Calcular Normalización]
+        TrainData --> CalcComBat["Estimar Parámetros ComBat γ, δ"]
+        TrainData --> CalcLasso[Selección de Variables LASSO]
+    end
+
+    subgraph Freeze ["Transformación Congelada"]
+        CalcNorm --> FreezeNorm[Modelo de Normalización Fijo]
+        CalcComBat --> FreezeComBat[Parámetros ComBat Fijos]
+        CalcLasso --> FreezeLasso[Variables Seleccionadas Fijas]
+    end
+
+    subgraph Test ["Conjunto de Prueba Externo"]
+        TestData[(Datos de Prueba / Externos)] --> ApplyNorm[Aplicar Normalización Congelada]
+        FreezeNorm --> ApplyNorm
+        
+        TestData --> ApplyComBat[Aplicar Parámetros ComBat Congelados]
+        FreezeComBat --> ApplyComBat
+        
+        TestData --> ApplyLasso[Aplicar Selección de Variables]
+        FreezeLasso --> ApplyLasso
+        
+        ApplyNorm --> ApplyComBat --> ApplyLasso --> EvaluateModel[Evaluación del Modelo]
+    end
+
+    style TrainData fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style TestData fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style EvaluateModel fill:#d4edda,stroke:#28a745,stroke-width:2px
+    style FreezeNorm fill:#fff3cd,stroke:#ffc107,stroke-width:2px
+    style FreezeComBat fill:#fff3cd,stroke:#ffc107,stroke-width:2px
+    style FreezeLasso fill:#fff3cd,stroke:#ffc107,stroke-width:2px
+```
+
+Esquema comparativo del flujo de trabajo correcto para evitar la fuga de datos (*Data Leakage*). Se observa cómo la normalización, la selección de variables y los parámetros de ComBat deben calcularse exclusivamente con el conjunto de entrenamiento y aplicarse de forma congelada al conjunto de validación externa.
+:::
+
+::: {#wrn-data-leakage .callout-warning}
+## Advertencia: *Data Leakage* invalida resultados completos
+
+Evitar calcular normalización, selección de variables ni parámetros de ComBat ($\gamma_{ig}$, $\delta_{ig}$) con todos los pacientes antes de dividir en entrenamiento y prueba. Ajustar cada transformación **exclusivamente** en el conjunto de entrenamiento y aplicar la transformación congelada al conjunto externo [@Wang2026].
+:::
+
+1. ***Data Leakage* (fuga de datos) en normalización, selección o ComBat:** si calculáis la media y desviación estándar para normalizar, seleccionáis las $10$ mejores características con LASSO o estimáis los parámetros $\gamma_{ig}$ y $\delta_{ig}$ de ComBat usando **todos los pacientes juntos** antes de dividir en entrenamiento y validación, el modelo habrá «espiado» la distribución del conjunto de prueba [@Wang2026] (véase @sec-c02-02-flujo-seleccion-caracteristicas-control-so). Como demuestra la literatura reciente sobre armonización multicéntrica, la única forma honesta de evaluar un modelo es ajustar la normalización, los parámetros de ComBat y la selección de variables **exclusivamente dentro del conjunto de entrenamiento** y aplicar esa transformación congelada al conjunto externo [@Wang2026] (véase @sec-c03-04-calidad-lectura-critica-practica-como-detect).
+2. **Falsas correlaciones con el volumen tumoral (*Volume Confounding*):** muchas características radiómicas —como la energía de primer orden, el área superficial o ciertas métricas GLSZM— crecen de manera casi automática cuando el tumor es más grande [@Zwanenburg2020; @Demircioglu2024]. Si un modelo predice peor supervivencia simplemente porque detecta tumores más voluminosos, en realidad solo ha redescubierto el tamaño tumoral de toda la vida con una fórmula complicada. Todo estudio riguroso debe comprobar la correlación de su firma frente al volumen y demostrar que aporta **valor incremental** sobre el volumen y los factores clínicos básicos.
+3. **Ausencia de validación externa temporal o geográfica:** dividir al azar un único hospital (validación interna) mantiene iguales el escáner, los médicos que segmentan y el perfil de pacientes. La verdadera prueba de fuego clínica es la **validación temporal** (pacientes atendidos en años posteriores en el mismo centro tras cambios de protocolo) y, sobre todo, la **validación externa geográfica** en otros hospitales con distintos equipos y poblaciones [@Demircioglu2024; @Avanzo2026].

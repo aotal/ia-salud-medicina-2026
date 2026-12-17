@@ -1,0 +1,142 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/04-arquitectura-informacion-sql-nosql-vectorial.qmd",
+  "title": "Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial",
+  "language": "es",
+  "word_count": 1692,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial",
+      "id": "sec-c05-04-arquitectura-arquitectura-informacion-sql-nosql-g"
+    },
+    {
+      "level": 2,
+      "title": "El fundamento relacional (SQL) y las propiedades ACID en la seguridad del paciente",
+      "id": "sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Configuración de transacciones ACID en bases clínicas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Bases de datos NoSQL: variedad y velocidad clínica",
+      "id": "sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de incoherencia en bases NoSQL sin esquema",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Grafos de conocimiento biomédicos: navegando relaciones complejas",
+      "id": "sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg"
+    },
+    {
+      "level": 2,
+      "title": "Ejemplo de tripleta semántica en investigación clínica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Bases de datos vectoriales e indexación aproximada (ANN / HNSW)",
+      "id": "sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion"
+    },
+    {
+      "level": 2,
+      "title": "Optimización: Uso de modelos preentrenados para embeddings clínicos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Integración de estándares: del DICOM al recurso FHIR por flujo de eventos",
+      "id": "sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Seguridad en la transmisión de datos DICOM-FHIR",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Configuración de transacciones ACID en bases clínicas",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de incoherencia en bases NoSQL sin esquema",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Ejemplo de tripleta semántica en investigación clínica",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Optimización: Uso de modelos preentrenados para embeddings clínicos",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Seguridad en la transmisión de datos DICOM-FHIR",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "(\\text{Sujeto}) \\xrightarrow{\\text{Relación}} (\\text{Objeto})",
+    "\\operatorname{sim}(\\mathbf{a}, \\mathbf{b}) = \\frac{\\sum_{i=1}^{d} a_i b_i}{\\sqrt{\\sum_{i=1}^{d} a_i^2}\\,\\sqrt{\\sum_{i=1}^{d} b_i^2}}"
+  ],
+  "visual_and_table_ids": [
+    "fig-acid-transactions",
+    "fig-bases-datos-vectoriales",
+    "fig-bases-nosql",
+    "fig-estructura-tripleta-semantica",
+    "fig-vid-healthcare-api-and-fhir-best-practic",
+    "fig-vid-nosql-databases-explained-cap-theore",
+    "tbl-bases-datos-salud"
+  ],
+  "citation_keys": [
+    "Bossenko2024",
+    "Chandak2023",
+    "Jayathissa2025",
+    "Kondylakis2023",
+    "Mollaie2026"
+  ],
+  "key_concepts": [
+    "no existe una única base de datos universal",
+    "clave primaria",
+    "clave foránea",
+    "ACID",
+    "Bases de documentos (ej. MongoDB)",
+    "HL7 FHIR",
+    "Bases clave-valor en memoria (ej. Redis)",
+    "Bases de columnas anchas (ej. Cassandra)",
+    "redes de relaciones",
+    "bases de datos de grafos",
+    "Neo4j",
+    "nodos",
+    "aristas",
+    "tripleta semántica",
+    "PrimeKG",
+    "similitud del coseno",
+    "bases de datos vectoriales",
+    "entre los que sobresale",
+    "FAISS",
+    "Milvus",
+    "Weaviate",
+    "Pinecone",
+    "Relacional (SQL)",
+    "NoSQL (Documentos / KV / Columnas)",
+    "Grafos"
+  ]
+}

@@ -1,0 +1,48 @@
+---
+title: "Práctica 6: Modelos Visión-Lenguaje, Zero-Shot y Visual Grounding"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+1. Calcular la **similitud del coseno** entre un vector visual y un vector textual en un espacio compartido tipo CLIP (`@sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e`).
+2. Ejecutar una clasificación **Zero-Shot** eligiendo la descripción clínica más afín sin entrenar un clasificador nuevo (`@sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b`).
+3. Verificar cómo el ***Visual Grounding*** (anclaje con cajas delimitadoras) ayuda a detectar alucinaciones guiadas por el lenguaje (`@sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Interacción ligando-receptor y CLIP:** En el isomorfismo bioquímico del capítulo, ¿qué ocurre si dos textos clínicos muy distintos se vuelven casi equivalentes en el informe médico por ser descripciones vagas?
+2. **Alucinación por sesgo lingüístico:** Un modelo visión-lenguaje recibe el texto *"paciente con fiebre y tos productiva"* junto a una radiografía completamente normal, pero responde *"se observa consolidación alveolar"*. ¿Por qué sucedió esto?
+3. **Diferencia entre CLIP y LLaVA-Med:** ¿Por qué CLIP sirve para clasificar por similitud y buscar casos (CBIR), mientras que LLaVA-Med o Med-Gemini pueden dialogar mediante VQA?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Al perder especificidad, el "acoplamiento" pierde selectividad: la imagen puede obtener similitudes altas con múltiples frases ambiguas, reduciendo la precisión diagnóstica.
+2. Por el *language prior bias*: el modelo respondió guiándose por las probabilidades estadísticas habituales del texto clínico sin anclarse de forma fiel en los píxeles reales de la radiografía.
+3. CLIP solo compara vectores de imagen y texto en un espacio común, mientras que un LMM generativo proyecta los rasgos visuales hacia un decodificador de lenguaje capaz de redactar respuestas abiertas.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres `# TODO` en `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- `rx_torax_caso_1`: asigna `'opacidad pulmonar focal'` (`similitud = 0.9976`).
+- `rx_torax_caso_2`: asigna `'radiografia de torax normal'` (`similitud = 0.9958`).
+- `IoU` de *Visual Grounding* entre `(30, 40, 70, 80)` y `(36, 44, 74, 82)`: `0.6725`.
+:::

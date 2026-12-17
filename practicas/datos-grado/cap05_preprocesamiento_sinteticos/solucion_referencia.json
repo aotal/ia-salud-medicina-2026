@@ -1,0 +1,13 @@
+{
+  "n_rows": 40,
+  "missing_glucose_count": 5,
+  "impossible_sbp_count": 1,
+  "unit_errors_height_cm_count": 4,
+  "mean_height_m_normalized": 1.7087,
+  "roc_auc": 0.75824,
+  "roc_auc_ci95_bootstrap": [
+    0.56962,
+    0.88036
+  ],
+  "youden_threshold": 0.2084
+}

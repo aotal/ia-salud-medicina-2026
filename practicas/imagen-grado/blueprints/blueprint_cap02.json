@@ -1,0 +1,123 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/02-modelos-generativos-sintesis-intermodalidad.qmd",
+  "title": "Modelos Generativos Visuales y Síntesis Inter-Modalidad",
+  "language": "es",
+  "word_count": 2007,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Modelos Generativos Visuales y Síntesis Inter-Modalidad",
+      "id": "sec-c03-02-modelos-modelos-generativos-visuales-sintesi"
+    },
+    {
+      "level": 2,
+      "title": "Reducción de dimensionalidad y el Espacio Latente",
+      "id": "sec-c03-02-modelos-reduccion-dimensionalidad-espacio-la"
+    },
+    {
+      "level": 2,
+      "title": "Autoencoders Variacionales (VAEs) y el isomorfismo con la transcripción del ADN",
+      "id": "sec-c03-02-modelos-autoencoders-variacionales-vaes-isom"
+    },
+    {
+      "level": 2,
+      "title": "Redes Generativas Antagónicas (GANs) y coevolución huésped-patógeno",
+      "id": "sec-c03-02-modelos-redes-generativas-antagonicas-gans-c"
+    },
+    {
+      "level": 2,
+      "title": "Modelos de Difusión Probabilística y transducción de señales",
+      "id": "sec-c03-02-modelos-modelos-difusion-probabilistica-tran"
+    },
+    {
+      "level": 2,
+      "title": "Aplicaciones clínicas y traducción imagen-a-imagen (*Image-to-Image*)",
+      "id": "sec-c03-02-modelos-aplicaciones-clinicas-traduccion-ima"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Riesgo de omisión o suavizado de lesiones",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Importante: Validación clínica obligatoria",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Consejo: Optimización en reducción de dosis de contraste",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": "wrn-sintesis-lesiones",
+      "title": "Advertencia: Riesgo de omisión o suavizado de lesiones",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": "imp-validacion-clinica",
+      "title": "Importante: Validación clínica obligatoria",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": "tip-optimizacion-contrast",
+      "title": "Consejo: Optimización en reducción de dosis de contraste",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\mathcal{L}_{\\text{ELBO}} = \\underbrace{\\mathbb{E}[\\log p_\\theta(\\mathbf{x} \\mid \\mathbf{z})]}_{\\text{Fidelidad de reconstrucción}} - \\underbrace{D_{\\text{KL}}\\left(q_\\phi(\\mathbf{z} \\mid \\mathbf{x}) \\,\\|\\, p(\\mathbf{z})\\right)}_{\\text{Orden y regularidad del mapa}}",
+    "\\min_G \\max_D \\; V(D, G) = \\mathbb{E}_{\\mathbf{x}}[\\log D(\\mathbf{x})] + \\mathbb{E}_{\\mathbf{z}}[\\log(1 - D(G(\\mathbf{z})))]"
+  ],
+  "visual_and_table_ids": [
+    "fig-autoencoder-variacional",
+    "fig-difusion-proceso",
+    "fig-espacio-latente",
+    "fig-sintesis-tc-rm",
+    "fig-vid-autoencoders-deep-learning-animated",
+    "fig-vid-gan-training-challenges-mode-collaps",
+    "tbl-familias-generativas"
+  ],
+  "citation_keys": [
+    "Goodfellow2020",
+    "Ho2020",
+    "Kingma2013",
+    "Ma2026",
+    "Ozbey2023",
+    "Usama2025",
+    "Wang2025",
+    "Webber2024",
+    "Yi2019",
+    "Zhou2020"
+  ],
+  "key_concepts": [
+    "crear imágenes médicas sintéticas verosímiles",
+    "espacio latente",
+    "codificador",
+    "decodificador",
+    "probabilístico",
+    "ELBO",
+    "isomorfismo con la transcripción y expresión génica",
+    "límite de esta analogía",
+    "Generador ($G$)",
+    "Discriminador ($D$)",
+    "minimax",
+    "isomorfismo directo en la coevolución huésped-patógeno",
+    "límite de la analogía",
+    "Modelos de Difusión Probabilística",
+    "Proceso directo (destrucción controlada)",
+    "isomorfismo en biología celular y bioquímica",
+    "transducción de señales y la resonancia estocástica",
+    "VAE",
+    "GAN",
+    "Difusión",
+    "TC sintético",
+    "Balanceo de patologías raras",
+    "nunca debe sustituir una medición física directa"
+  ]
+}

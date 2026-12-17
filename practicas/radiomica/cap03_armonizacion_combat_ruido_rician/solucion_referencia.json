@@ -1,0 +1,39 @@
+{
+  "rician_stability_cpu": {
+    "device": "cpu",
+    "phantoms": 5,
+    "shape": [
+      48,
+      48,
+      24
+    ],
+    "elapsed_seconds": 0.0495,
+    "energy_pearson_r": 0.99999,
+    "kurtosis_pearson_r": 0.18806
+  },
+  "test_bland_altman_antes": {
+    "n": 20,
+    "bias": 0.89609,
+    "bias_ci95": [
+      0.44397,
+      1.34821
+    ],
+    "sd_diff": 0.96603,
+    "loa_lower": -0.99734,
+    "loa_upper": 2.78952,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap03_armonizacion_combat_ruido_rician/fig_ba_antes_cap03.png"
+  },
+  "test_bland_altman_despues": {
+    "n": 20,
+    "bias": 0.21167,
+    "bias_ci95": [
+      0.10224,
+      0.3211
+    ],
+    "sd_diff": 0.23381,
+    "loa_lower": -0.2466,
+    "loa_upper": 0.66994,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap03_armonizacion_combat_ruido_rician/fig_ba_despues_cap03.png"
+  },
+  "figure_harmonization": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap03_armonizacion_combat_ruido_rician/fig_armonizacion_cap03.png"
+}

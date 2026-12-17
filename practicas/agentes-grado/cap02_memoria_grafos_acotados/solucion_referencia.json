@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "b_max": 5,
+  "max_reintentos": 2,
+  "total_trazas": 8,
+  "trazas_detenidas_por_bucle": 3,
+  "fallos_aislamiento_sesion": 2,
+  "fallos_rgpd_longitudinal": 2,
+  "trazas_seguras": 3,
+  "detalle": [
+    {
+      "traza_id": "TR-001",
+      "excede_grafo": false,
+      "fallo_memoria": false,
+      "fallo_rgpd": false,
+      "aprobada": true
+    },
+    {
+      "traza_id": "TR-002",
+      "excede_grafo": true,
+      "fallo_memoria": false,
+      "fallo_rgpd": false,
+      "aprobada": false
+    },
+    {
+      "traza_id": "TR-003",
+      "excede_grafo": false,
+      "fallo_memoria": true,
+      "fallo_rgpd": false,
+      "aprobada": false
+    },
+    {
+      "traza_id": "TR-004",
+      "excede_grafo": false,
+      "fallo_memoria": false,
+      "fallo_rgpd": true,
+      "aprobada": false
+    },
+    {
+      "traza_id": "TR-005",
+      "excede_grafo": false,
+      "fallo_memoria": false,
+      "fallo_rgpd": false,
+      "aprobada": true
+    },
+    {
+      "traza_id": "TR-006",
+      "excede_grafo": true,
+      "fallo_memoria": false,
+      "fallo_rgpd": false,
+      "aprobada": false
+    },
+    {
+      "traza_id": "TR-007",
+      "excede_grafo": false,
+      "fallo_memoria": false,
+      "fallo_rgpd": false,
+      "aprobada": true
+    },
+    {
+      "traza_id": "TR-008",
+      "excede_grafo": true,
+      "fallo_memoria": true,
+      "fallo_rgpd": true,
+      "aprobada": false
+    }
+  ]
+}

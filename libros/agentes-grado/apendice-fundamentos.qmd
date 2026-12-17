@@ -1,0 +1,88 @@
+# Apéndice A: Fundamentos Lógicos y Matemáticos de los Sistemas Agénticos {#sec-apendice-fundamentos}
+
+Este apéndice reúne de manera autocontenida los conceptos matemáticos y lógicos elementales que sostienen el diseño seguro de agentes clínicos. No necesitáis conocimientos previos de programación ni de teoría formal: cada idea se construye desde ejemplos cotidianos con cálculos numéricos paso a paso.
+
+## Grafos dirigidos y máquinas de estados finitos {#sec-apendice-grafos-estados-finitos}
+
+### ¿Qué es un grafo dirigido? {#sec-apendice-grafo-dirigido}
+
+Imaginad el **plano del metro de una ciudad** donde algunas líneas tienen sentido único: las estaciones son puntos de parada y las vías con flecha indican qué desplazamientos están permitidos. En matemáticas, esa estructura se denomina **grafo dirigido** $G = (V, E)$, formado por:
+
+- Un conjunto finito de **nodos o estados** $V$ (las estaciones);
+- Un conjunto de **aristas dirigidas** $E$ (las flechas permitidas de un nodo a otro).
+
+Si desde la estación `Inicio` solo sale una flecha hacia `Lectura` y ninguna flecha permite saltar directamente a `Escritura`, ningún viajero —ni ningún agente— puede saltarse el paso intermedio mientras siga el grafo.
+
+### Ejemplo numérico de presupuesto máximo de pasos {#sec-apendice-ejemplo-presupuesto}
+
+Supongamos que un agente dispone de un presupuesto máximo de $B_{\max} = 5$ pasos para completar una tarea de verificación de dos datos (`dato_A` y `dato_B`) antes de pedir ayuda humana:
+
+1. Paso $t = 1$: consulta `dato_A` y lo obtiene correctamente (quedan $4$ pasos).
+2. Paso $t = 2$: consulta `dato_B` y recibe un error temporal de red (quedan $3$ pasos).
+3. Paso $t = 3$: reintenta `dato_B` y vuelve a fallar (quedan $2$ pasos).
+4. Paso $t = 4$: alcanza el límite de $2$ reintentos para la misma herramienta y activa la transición hacia el nodo `Escalar_a_humano`.
+
+Gracias a la regla acotada $t \le B_{\max}$, el sistema termina en $4$ pasos trazables en lugar de quedarse bloqueado intentando consultar `dato_B` infinitas veces.
+
+## Lógica booleana de permisos y pasarelas deterministas {#sec-apendice-logica-booleana-permisos}
+
+Para que un agente no dependa de intuiciones lingüísticas al decidir si una herramienta puede ejecutarse, las pasarelas de seguridad utilizan **lógica booleana** con valores binarios `Verdadero` ($1$) o `Falso` ($0$).
+
+Imaginad una **puerta con doble cerradura**: solo se abre si tenéis la llave correcta **Y** el horario está permitido. En los permisos agénticos usamos tres operadores elementales:
+
+- **Conjunción (`AND`, $\land$):** devuelve $1$ únicamente cuando **todas** las condiciones se cumplen a la vez.
+- **Disyunción (`OR`, $\lor$):** devuelve $1$ si se cumple **al menos una** condición.
+- **Negación (`NOT`, $\neg$):** invierte el valor ($1$ pasa a $0$, y $0$ pasa a $1$).
+
+### Ejemplo numérico de regla de autorización {#sec-apendice-ejemplo-autorizacion}
+
+Definamos la regla booleana externa para autorizar la ejecución de una herramienta sensible:
+
+$$
+\text{Autorizado} = \text{Permiso\_Rol} \land \text{Datos\_Completos} \land \neg\,\text{Origen\_No\_Confiable} \land \text{Firma\_HITL}
+$$ {#eq-regla-booleana-permiso}
+
+Evaluemos dos casos concretos:
+
+- **Caso 1:** `Permiso_Rol = 1`, `Datos_Completos = 1`, `Origen_No_Confiable = 0` (por tanto $\neg\,0 = 1$) y `Firma_HITL = 1`. Entonces: $1 \land 1 \land 1 \land 1 = 1 \rightarrow$ **Autorizado**.
+- **Caso 2 (inyección indirecta o falta de firma):** aunque `Permiso_Rol = 1` y `Datos_Completos = 1`, si la pasarela detecta `Origen_No_Confiable = 1` ($\neg\,1 = 0$) o `Firma_HITL = 0`, el producto lógico vale $1 \land 1 \land 0 \land 0 = 0 \rightarrow$ **Bloqueado deterministamente**.
+
+## Actualización probabilística de estado y utilidad esperada {#sec-apendice-probabilidad-utilidad}
+
+### Probabilidad básica y regla de Bayes tras una observación {#sec-apendice-bayes-observacion}
+
+Cuando un agente recibe una observación parcial o ruidosa de una herramienta, actualiza el grado de confianza sobre dos hipótesis posibles (por ejemplo, $H_1$: el registro está completo y coherente; $H_0$: falta información crítica) aplicando el **Teorema de Bayes**:
+
+$$
+P(H_1 \mid O) = \frac{P(O \mid H_1)\,P(H_1)}{P(O \mid H_1)\,P(H_1) + P(O \mid H_0)\,P(H_0)}
+$$ {#eq-bayes-agentes}
+
+donde:
+
+- $P(H_1)$ es la probabilidad previa antes de observar el dato;
+- $P(O \mid H_1)$ es la probabilidad de recibir esa observación $O$ si el registro es coherente;
+- $P(H_1 \mid O)$ es la probabilidad actualizada después de consultar la herramienta.
+
+**Ejemplo numérico paso a paso:** supongamos que antes de consultar una herramienta estimamos $P(H_1) = 0{,}60$ y $P(H_0) = 0{,}40$. La herramienta devuelve una alerta de inconsistencia $O$ que ocurre con probabilidad $P(O \mid H_1) = 0{,}10$ si todo estaba bien, pero con $P(O \mid H_0) = 0{,}80$ si faltaba información crítica:
+
+1. Numerador: $0{,}10 \times 0{,}60 = 0{,}06$.
+2. Denominador: $0{,}06 + (0{,}80 \times 0{,}40) = 0{,}06 + 0{,}32 = 0{,}38$.
+3. Probabilidad actualizada: $P(H_1 \mid O) = \frac{0{,}06}{0{,}38} \approx 0{,}158$ (apenas un $15{,}8\%$).
+
+Ante esa caída brusca de confianza, la política de seguridad obliga al agente a detenerse y solicitar verificación humana en lugar de seguir adelante.
+
+### Coste y utilidad esperada de una acción {#sec-apendice-utilidad-esperada}
+
+Para decidir si un agente puede actuar en modo informativo (Nivel 1) o debe exigir pausa HITL (Nivel 2), comparamos la **utilidad esperada** ponderando el beneficio si acierta frente al daño si se equivoca:
+
+$$
+U(a) = P(\text{acierto}) \cdot V_{\text{acierto}} - P(\text{error}) \cdot C_{\text{error}}
+$$ {#eq-utilidad-esperada}
+
+**Ejemplo numérico:** supongamos una acción automática con probabilidad de acierto $0{,}90$ ($V_{\text{acierto}} = +10$ puntos de ahorro de tiempo) y probabilidad de error $0{,}10$, pero cuyo error provoca un coste grave $C_{\text{error}} = 200$ puntos. Su utilidad esperada sin supervisión es:
+
+$$
+U(\text{automática}) = 0{,}90 \times 10 - 0{,}10 \times 200 = 9 - 20 = -11
+$$
+
+Al obtener un valor negativo ($-11 < 0$), la matemática elemental justifica por qué esa acción **jamás** debe ejecutarse de forma autónoma sin un punto de confirmación humana que reduzca drásticamente el riesgo de error.

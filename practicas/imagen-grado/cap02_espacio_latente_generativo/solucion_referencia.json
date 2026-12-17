@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "distancia_latente_AB": 1.2806,
+  "punto_medio_latente": [
+    0.5,
+    0.4
+  ],
+  "snr_difusion_t030": 2.5615,
+  "snr_difusion_t085": 0.908
+}

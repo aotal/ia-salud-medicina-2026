@@ -1,0 +1,131 @@
+# Modelos Generativos Visuales y Síntesis Inter-Modalidad {#sec-c03-02-modelos-modelos-generativos-visuales-sintesi}
+
+En el capítulo anterior aprendimos cómo un modelo analiza una imagen existente para asignarle una etiqueta o localizar una lesión. En este capítulo damos la vuelta al proceso: en lugar de resumir una radiografía en una sola palabra o probabilidad, estudiaremos modelos capaces de **crear imágenes médicas sintéticas verosímiles** o de transformar una modalidad diagnóstica en otra (por ejemplo, estimar cómo se vería una tomografía computarizada a partir de una resonancia magnética). Para entender cómo una máquina puede "dibujar" anatomía coherente sin copiar fotografías al azar, debemos empezar por el concepto de **espacio latente**.
+
+## Reducción de dimensionalidad y el Espacio Latente {#sec-c03-02-modelos-reduccion-dimensionalidad-espacio-la}
+
+Una imagen médica de $512 \times 512$ píxeles contiene más de $260\,000$ números individuales. Si cambiáramos esos números al azar, casi nunca obtendríamos el cuerpo humano: obtendríamos nieve televisiva sin sentido. Eso significa que las imágenes anatómicas válidas ocupan una región muy pequeña y organizada dentro del universo de todas las combinaciones posibles de píxeles, gobernada por unas pocas leyes geométricas y biológicas (simetría básica, proporciones de órganos, transiciones suaves de tejido).
+
+El **espacio latente** es una representación matemática comprimida y ordenada que captura esos factores esenciales en unas pocas decenas o cientos de números (un vector $\mathbf{z}$ mucho más pequeño que la imagen original). Podéis imaginarlo como la ficha catalográfica resumida de un atlas anatómico o como el conjunto de perillas de un sintetizador: una coordenada controla la anchura del tórax, otra el tamaño de la silueta cardíaca y otra la densidad del hueso. Si os movéis suavemente por este mapa resumido, la imagen generada cambia de forma continua y coherente, en lugar de romperse en ruido (véase @fig-espacio-latente) (véase @fig-vid-autoencoders-deep-learning-animated).
+
+::: {#fig-vid-autoencoders-deep-learning-animated .column-body-outset}
+{{< video https://www.youtube.com/watch?v=hZ4a4NgM3u0 >}}
+
+Explicación visual de cómo los autoencoders reducen la dimensionalidad de datos complejos y generan espacios latentes, ideal para entender el concepto del espacio latente en imágenes médicas.
+:::
+
+![Visualización del espacio latente (z₁, z₂) como mapa continuo comprimido entre anatomía sana y lesiones. (Elaboración propia)](images/fig-espacio-latente.png){#fig-espacio-latente .column-body-outset}
+
+## Autoencoders Variacionales (VAEs) y el isomorfismo con la transcripción del ADN {#sec-c03-02-modelos-autoencoders-variacionales-vaes-isom}
+
+La primera familia clásica para construir este mapa comprimido son los **Autoencoders Variacionales (*Variational Autoencoders*, VAEs)** [@Kingma2013]. Un autoencoder tradicional consta de dos partes conectadas como un reloj de arena: un **codificador** que comprime la imagen original $\mathbf{x}$ en un código pequeño $\mathbf{z}$, y un **decodificador** que intenta reconstruir la imagen original $\hat{\mathbf{x}}$ únicamente a partir de ese resumen. Si el código intermedio fuera solo un punto aislado para cada paciente, los espacios entre puntos quedarían vacíos y generarían imágenes deformes al intentar inventar ejemplos nuevos (véase @fig-autoencoder-variacional).
+
+::: {#fig-autoencoder-variacional .column-body-outset}
+```{mermaid}
+flowchart LR
+    Input -->|x| Encoder
+    Encoder -->|"z (μ, σ)"| Latent Space
+    Latent Space -->|z~| Decoder
+    Decoder -->|x̂| Output
+
+    style Encoder fill:#f9f9f9,stroke:#333
+    style Decoder fill:#f9f9f9,stroke:#333
+    style Latent Space fill:#e0f7fa,stroke:#333
+
+    classDef model fill:#f9f9f9,stroke:#333;
+    classDef space fill:#e0f7fa,stroke:#333;
+
+    class Encoder,model
+    class Decoder,model
+    class Latent Space,space
+```
+
+Arquitectura de un Autoencoder Variacional (VAE): el codificador transforma la entrada en un espacio latente probabilístico (distribución gaussiana), y el decodificador reconstruye la entrada a partir de una muestra de ese espacio.
+:::
+
+Por eso el VAE convierte el cuello de botella en un espacio **probabilístico**: en lugar de guardar un único número por rasgo, el codificador predice una pequeña nube de probabilidad centrada en una media $\mu$ y con una anchura o dispersión $\sigma$ (una campana de Gauss, explicada paso a paso en @sec-apendice-probabilidad-fourier). El entrenamiento equilibra dos exigencias opuestas mediante una función llamada **ELBO** (*Evidence Lower Bound*):
+
+$$
+\mathcal{L}_{\text{ELBO}} = \underbrace{\mathbb{E}[\log p_\theta(\mathbf{x} \mid \mathbf{z})]}_{\text{Fidelidad de reconstrucción}} - \underbrace{D_{\text{KL}}\left(q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p(\mathbf{z})\right)}_{\text{Orden y regularidad del mapa}}
+$$
+
+Sin necesidad de dominar el cálculo integral, basta leer el papel de los dos términos: el primero premia que el decodificador recupere una imagen parecida a la original; el segundo (la divergencia KL) actúa como un elástico suave que impide que las nubes de distintos pacientes se dispersen caóticamente, obligándolas a agruparse ordenadamente alrededor de un mapa estándar continuo [@Zhou2020].
+
+Desde las ciencias básicas de primero de Medicina, el funcionamiento de un VAE guarda un claro **isomorfismo con la transcripción y expresión génica**: la información completa del organismo reside en el ADN comprimido y empaquetado en la cromatina; para fabricar una estructura celular, la célula no copia todo el genoma en bruto, sino que transcribe regiones reguladas en mensajeros compactos (ARN mensajero) que luego se traducen en proteínas funcionales con cierto margen de variabilidad biológica controlada. El **límite de esta analogía** es importante: la maquinaria celular interpreta códigos bioquímicos fijos sometidos a regulación epigenética y selección evolutiva, mientras que un VAE optimiza una pérdida matemática continua donde las imágenes sintéticas suelen quedar ligeramente suavizadas o borrosas al promediar la incertidumbre de la campana gaussiana [@Kingma2013].
+
+## Redes Generativas Antagónicas (GANs) y coevolución huésped-patógeno {#sec-c03-02-modelos-redes-generativas-antagonicas-gans-c}
+
+Para lograr texturas mucho más nítidas que las de un VAE, surgieron las **Redes Generativas Antagónicas (*Generative Adversarial Networks*, GANs)** [@Goodfellow2020; @Usama2025]. Su diseño sustituye la comparación directa píxel a píxel por una competición entre dos redes neuronales con objetivos enfrentados:
+
+- El **Generador ($G$)** parte de ruido aleatorio $\mathbf{z}$ e intenta fabricar una imagen médica falsa $G(\mathbf{z})$ lo bastante realista como para pasar por verdadera.
+- El **Discriminador ($D$)** actúa como un perito examinador que recibe mezcladas imágenes reales del hospital e imágenes fabricadas por $G$, y debe calcular la probabilidad de que cada una sea auténtica.
+
+Esta dinámica competitiva se expresa como un juego de suma cero o problema **minimax**: $D$ intenta maximizar su acierto distinguiendo lo real de lo falso, mientras $G$ intenta minimizar ese acierto engañando a $D$ [@Goodfellow2020]:
+
+$$
+\min_G \max_D \; V(D, G) = \mathbb{E}_{\mathbf{x}}[\log D(\mathbf{x})] + \mathbb{E}_{\mathbf{z}}[\log(1 - D(G(\mathbf{z})))]
+$$
+
+Un riesgo clásico de esta competición se conoce como ***mode collapse* (colapso de modo)**: si el Generador descubre una única imagen falsa especialmente convincente que engaña con facilidad al Discriminador, puede dedicarse a producir variaciones casi idénticas de ese único caso olvidando por completo la diversidad real de anatomías y patologías de la población.
+
+En biología médica, la dinámica *minimax* de las GANs encuentra un **isomorfismo directo en la coevolución huésped-patógeno** (o en la carrera armamentística entre antígenos microbianos y receptores del sistema inmunitario): conforme el sistema inmunitario aprende a reconocer un epítopo concreto del patógeno, sobreviven únicamente las variantes que modifican su superficie para escapar de la detección, lo que fuerza a su vez al huésped a refinar su respuesta. El **límite de la analogía** reside en que la coevolución biológica opera mediante mutación aleatoria y selección natural sobre generaciones de organismos reales, mientras que en una GAN ambos adversarios ajustan sus parámetros en cada paso mediante gradientes matemáticos compartidos y pueden caer en oscilaciones inestables o *mode collapse* si uno domina demasiado rápido al otro [@Usama2025] (véase @fig-vid-gan-training-challenges-mode-collaps).
+
+::: {#fig-vid-gan-training-challenges-mode-collaps .column-body-outset}
+{{< video https://www.youtube.com/watch?v=ssyFVwIE5zA >}}
+
+Explicación clara del problema de *mode collapse* en GANs y sus soluciones técnicas
+:::
+
+## Modelos de Difusión Probabilística y transducción de señales {#sec-c03-02-modelos-modelos-difusion-probabilistica-tran}
+
+La familia generativa dominante en imagenología médica actual son los **Modelos de Difusión Probabilística** [@Ho2020; @Webber2024]. Su idea física recuerda a dejar caer una gota de tinta azul en un vaso de agua transparente: al principio la estructura está perfectamente definida, pero las colisiones aleatorias dispersan la tinta paso a paso hasta obtener un líquido uniforme donde ya no se distingue la forma inicial.
+
+Un modelo de difusión consta de dos procesos simétricos:
+
+1. **Proceso directo (destrucción controlada):** toma una imagen médica real $\mathbf{x}_0$ y, a lo largo de cientos de pequeños pasos $t = 1, \dots, T$, le añade pequeñas cantidades de ruido aleatorio gaussiano hasta convertirla en estática pura $\mathbf{x}_T$. Este paso es determinista en su regla matemática y no requiere aprendizaje.
+2. **Proceso inverso (*denoising* o limpieza paso a paso):** entrena una red neuronal para observar una imagen ruidosa en el paso $t$ y predecir exactamente qué fracción de ruido hay que restar para dar un pequeño paso atrás hacia una imagen coherente $\mathbf{x}_{t-1}$ [@Ho2020]. Repitiendo este refinamiento desde el ruido puro se obtiene una imagen anatómica detallada y estable, sin sufrir tan fácilmente el *mode collapse* de las GANs [@Webber2024] (véase @fig-difusion-proceso).
+
+![Ejemplo visual del proceso de difusión probabilística: adición progresiva de ruido en el proceso directo y limpieza paso a paso en el proceso inverso. (Elaboración propia)](images/fig-difusion-proceso.png){#fig-difusion-proceso .column-body-outset}
+
+Como **isomorfismo en biología celular y bioquímica**, este proceso se emparenta con la **transducción de señales y la resonancia estocástica**: en entornos celulares llenos de agitación térmica molecular (ruido de fondo), los receptores de membrana y las cascadas de segundos mensajeros filtran fluctuaciones aleatorias y amplifican progresivamente una señal coherente hasta desencadenar una respuesta biológica precisa. El **límite de la analogía** estriba en que la célula extrae significado de estímulos externos presentes en tiempo real usando energía metabólica (ATP/GTP), mientras que el modelo de difusión esculpe estructura exclusivamente a partir de distribuciones estadísticas aprendidas durante su entrenamiento previo.
+
+| Familia generativa | Mecanismo central | Fortaleza principal | Riesgo característico |
+| :--- | :--- | :--- | :--- |
+| **VAE** | Compresión a campana gaussiana (ELBO) | Espacio latente ordenado y estable | Imágenes algo suavizadas o borrosas |
+| **GAN** | Juego competitivo Generador vs. Discriminador | Alta nitidez visual y rapidez de muestreo | *Mode collapse* e inestabilidad al entrenar |
+| **Difusión** | Limpieza progresiva de ruido en $T$ pasos | Máxima calidad y cobertura de diversidad | Mayor tiempo de cálculo al generar |
+
+: Comparativa didáctica de las tres principales familias generativas visuales [@Kingma2013; @Goodfellow2020; @Ho2020; @Webber2024] {#tbl-familias-generativas}
+
+## Aplicaciones clínicas y traducción imagen-a-imagen (*Image-to-Image*) {#sec-c03-02-modelos-aplicaciones-clinicas-traduccion-ima}
+
+Cuando condicionamos un modelo generativo no solo a ruido aleatorio, sino a otra imagen de entrada del mismo paciente, entramos en la **traducción imagen-a-imagen (*Image-to-Image*)** [@Ozbey2023; @Wang2025]. Entre sus aplicaciones sanitarias más relevantes destacan tres:
+
+- **Síntesis de TC a partir de RM (*MR-only* y PET-RM):** la resonancia magnética ofrece un contraste excelente de tejidos blandos sin emplear radiación ionizante, pero no mide directamente la densidad electrónica del hueso necesaria para calcular dosis en radioterapia o corregir la atenuación en equipos híbridos PET-RM. Los modelos de difusión y GANs condicionadas estiman un **TC sintético** anatómicamente alineado a partir de la RM, evitando someter al paciente a una segunda exploración con radiación [@Ozbey2023; @Ma2026].
+- **Reducción de dosis de contraste (*virtual contrast enhancement*):** administrar altas dosis de contraste intravenoso basado en gadolinio o yodo puede resultar problemático en pacientes con función renal comprometida. Se investigan modelos que toman imágenes sin contraste o con una fracción mínima de dosis (por ejemplo, el $10\%$) y sintetizan el realce vascular esperado, aunque su validación clínica rigurosa sigue siendo indispensable [@Wang2025].
+- **Balanceo de patologías raras:** cuando una enfermedad poco frecuente apenas suma unos pocos casos en un archivo hospitalario, las técnicas generativas permiten crear ejemplos sintéticos variados para entrenar clasificadores más equilibrados, siempre verificando que no dupliquen ni filtren rasgos identificables de pacientes reales.
+
+A pesar de su realismo visual, cualquier imagen generada artificialmente nunca debe confundirse con una medición física directa: si una lesión pequeña no dejó huella suficiente en la exploración de entrada, un modelo generativo puede omitirla o "suavizarla" hacia lo que estadísticamente considera anatomía normal [@Ozbey2023] (véase @fig-sintesis-tc-rm).
+
+![Comparación ilustrativa entre RM de entrada, TC sintética generada en Unidades Hounsfield y mapa de diferencia absoluta. (Elaboración propia)](images/fig-sintesis-tc-rm.png){#fig-sintesis-tc-rm .column-body-outset}
+
+::: {#wrn-sintesis-lesiones .callout-warning}
+## Advertencia: Riesgo de omisión o suavizado de lesiones
+
+Un modelo generativo puede omitir o suavizar una lesión pequeña si no deja una huella suficiente en la exploración de entrada. Esto puede llevar a una interpretación falsamente normal de la imagen sintética, con riesgo de retraso diagnóstico o error clínico. Verificar siempre la imagen original de entrada antes de confiar en la síntesis generada.
+
+:::
+
+::: {#imp-validacion-clinica .callout-important}
+## Importante: Validación clínica obligatoria
+
+Cualquier imagen generada artificialmente, incluso si es visualmente realista, **nunca debe sustituir una medición física directa**. La validación clínica independiente es un requisito obligatorio para cualquier aplicación diagnóstica o terapéutica basada en imágenes sintéticas.
+
+:::
+
+::: {#tip-optimizacion-contrast .callout-tip .column-margin}
+## Consejo: Optimización en reducción de dosis de contraste
+
+Para pacientes con función renal comprometida, los modelos generativos pueden sintetizar imágenes con realce vascular a partir de una dosis mínima de contraste (por ejemplo, el $10\%$) [@Yi2019]. Esto puede reducir el riesgo de nefropatía inducida por contraste, siempre que se realice una validación clínica rigurosa.
+
+:::

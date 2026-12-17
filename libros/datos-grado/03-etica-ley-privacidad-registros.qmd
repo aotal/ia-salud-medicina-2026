@@ -1,0 +1,202 @@
+# Ética, Ley, Privacidad y Registros Sanitarios {#sec-c04-03-etica-etica-ley-privacidad-registros-sanit}
+
+Ningún dato médico es neutral desde el punto de vista humano ni jurídico. Detrás de cada fila de una tabla o de cada etiqueta de un archivo hospitalario hay una persona real que confió sus síntomas, sus antecedentes familiares o sus resultados genéticos al sistema sanitario bajo secreto profesional. Por eso, aprender a manejar datos de salud desde primero de Medicina exige dominar tanto las reglas legales que protegen al paciente como las técnicas informáticas que impiden revelar su identidad por descuido [@SWEENEY2002; @ElEmam2008; @Hussein2024].
+
+## De la carpeta de papel a la inteligencia distribuida {#sec-c04-03-etica-carpeta-papel-a-inteligencia-distrib}
+
+Durante más de un siglo, el registro sanitario fue un expediente físico en papel guardado en el archivo de un único hospital. Su privacidad dependía de cerraduras físicas y de la propia lentitud del papel: robar o cruzar miles de carpetas manuscritas era costoso y lento. Con la llegada de la Historia Clínica Electrónica (HCE) centralizada, consultar una alergia o una radiografía pasó de tardar días a tardar segundos dentro del mismo hospital, pero multiplicó el impacto potencial de una brecha digital.
+
+Hoy vivimos una tercera etapa: la **inteligencia distribuida y los espacios de datos federados**, donde la información clínica puede alimentar redes multicéntricas de investigación sin copiar los expedientes completos fuera de su hospital de origen [@Hussein2024]. Esta potencia plantea un equilibrio constante entre dos principios éticos irrenunciables: el deber de **confidencialidad** hacia cada paciente individual y el deber de **beneficencia y progreso científico** para mejorar la atención de futuros enfermos.
+
+## Marco legal: el RGPD sanitario frente a HIPAA {#sec-c04-03-etica-marco-legal-rgpd-sanitario-frente-a}
+
+Véase @fig-rgpd-hipaa-comparison (véase @fig-vid-3-5-safeguarding-health-data-hipaa-g).
+
+::: {#fig-vid-3-5-safeguarding-health-data-hipaa-g .column-body-outset}
+{{< video https://www.youtube.com/watch?v=bSy0h6FPxY0 >}}
+
+Explicación esencial sobre las normativas HIPAA y GDPR en el contexto de la protección de datos sanitarios, ideal para entender su relevancia en el desarrollo de software médico.
+:::
+
+::: {#fig-rgpd-hipaa-comparison .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[RGPD] --> B[Protección de datos de salud en Europa]
+    B --> C[Artículo 9: Categorías especiales de datos]
+    B --> D[Artículo 89: Garantías para investigación]
+    B --> E[Considerando 26: Anonimización legal]
+    
+    F[HIPAA] --> G[Protección de datos de salud en EE.UU.]
+    G --> H[Vía Safe Harbor: Eliminación de 18 identificadores]
+    G --> I[Vía Expert Determination: Análisis estadístico de riesgo]
+```
+
+Comparación visual entre los marcos legales del RGPD y HIPAA para la protección de datos de salud.
+:::
+
+::: {.callout-important}
+## Requisito legal previo: cumplimiento del RGPD para datos de salud
+
+Antes de procesar cualquier información clínica, debe verificarse que concurre una base legal específica del Artículo 9 del RGPD (asistencia sanitaria, interés público, consentimiento explícito o investigación científica con garantías). La falta de esta base constituye una infracción grave y potencialmente penal.
+:::
+
+En Europa, el tratamiento de datos clínicos se rige por el **Reglamento General de Protección de Datos (RGPD / GDPR)**, una norma muy estricta que parte de un principio claro: los datos relativos a la salud son **categorías especiales de datos personales** cuyo tratamiento está prohibido por defecto salvo excepciones tasadas. Tres piezas del RGPD son fundamentales para cualquier estudiante o investigador sanitario:
+
+- **Artículo 9 (Categorías especiales de datos):** prohíbe tratar datos de salud o genéticos salvo que concurra una base específica prevista en la ley, como la prestación de asistencia sanitaria por profesionales sujetos a secreto profesional, razones de interés público en salud pública, consentimiento explícito o investigación científica sujeta a garantías.
+- **Artículo 89 (Garantías para investigación científica):** permite reutilizar datos de salud para investigación estadística o científica siempre que se apliquen salvaguardas técnicas y organizativas estrictas, destacando la minimización de datos y la seudonimización siempre que los fines puedan cumplirse así.
+- **Considerando 26 (Recital 26 — Criterio de anonimización):** establece la frontera legal decisiva: el RGPD **deja de aplicarse** únicamente a la información verdaderamente **anónima**, entendiendo por tal aquella que ya no permite identificar a la persona física ni directa ni indirectamente teniendo en cuenta todos los medios que razonablemente pueda utilizar un tercero (coste, tiempo y tecnología disponible).
+
+::: {.callout-important}
+## Requisito legal previo: cumplimiento de HIPAA para datos de salud en EE.UU.
+
+Antes de procesar datos clínicos en Estados Unidos, es obligatorio aplicar correctamente la vía de desidentificación (Safe Harbor o Expert Determination) según la regla de privacidad de HIPAA. La no aplicación de estas vías puede resultar en sanciones civiles o penales.
+:::
+
+En Estados Unidos, la norma equivalente en el ámbito sanitario es **HIPAA (*Health Insurance Portability and Accountability Act*)**. Mientras el RGPD adopta un enfoque amplio basado en el riesgo real de re-identificación de cualquier dato sobre una persona identificable, la regla de privacidad de HIPAA define dos vías operativas muy concretas para considerar un conjunto «desidentificado»:
+
+1. **Vía *Safe Harbor* (Puerto Seguro):** exige eliminar explícitamente **18 tipos de identificadores** directos o geográficos/temporales (nombre, número de historia clínica, teléfono, correo electrónico, códigos postales de menos de tres dígitos con población reducida, fechas exactas salvo el año, edades mayores de 89 años agrupadas, fotografías faciales, entre otros) y no tener conocimiento real de que la información restante permita identificar al individuo.
+2. **Vía *Expert Determination* (Determinación por experto):** un especialista aplica principios estadísticos formales documentados para demostrar que el riesgo de re-identificación es «muy pequeño».
+
+## Seudonimización, anonimización, *k*-anonimato y privacidad diferencial {#sec-c04-03-etica-seudonimizacion-anonimizacion-k-anon}
+
+Véase @fig-privacidad-tecnicas.
+
+![Comparación entre seudonimización reversible, *k*-anonimato por bloques de cuasi-identificadores y privacidad diferencial mediante ruido calibrado. (Elaboración propia)](images/fig-privacidad-tecnicas.png){#fig-privacidad-tecnicas .column-body-outset}
+
+::: {.callout-caution}
+## Confusión peligrosa: seudonimización vs. anonimización
+
+La seudonimización no libera el conjunto de datos del RGPD, ya que es un proceso reversible. Solo la anonimización irreversible (cumpliendo el Recital 26) libera legalmente la información del tratamiento de datos personales. Usar técnicas como *k*-anonimato o privacidad diferencial sin asegurar su irreversibilidad puede llevar a infracciones.
+:::
+
+En el lenguaje coloquial se confunden a menudo «quitar el nombre» y «anonimizar». En derecho y en ingeniería del dato esa confusión puede provocar infracciones legales graves:
+
+- **Seudonimización:** consiste en sustituir los identificadores directos (`Nombre`, `DNI`, `NHC`) por un código artificial o seudónimo como `PAC_0482`, manteniendo en una tabla separada y protegida la clave de correspondencia. **Atención:** bajo el RGPD, un dato seudonimizado **sigue siendo un dato personal** sujeto a toda la ley, porque el proceso es reversible.
+- **Anonimización basada en riesgo:** transforma o suprime información de modo irreversible para que el riesgo residual de vincular un registro con una persona concreta sea despreciable teniendo en cuenta fuentes externas posibles [@ElEmam2008].
+- ***k*-anonimato:** técnica matemática clásica propuesta por Latanya Sweeney [@SWEENEY2002]. Aunque borres el nombre y el DNI, existen **cuasi-identificadores** (combinaciones de edad o fecha de nacimiento, sexo y código postal) que tomados en conjunto señalan a una sola persona. Un conjunto de datos cumple ***k*-anonimato** cuando cada combinación de cuasi-identificadores aparece repetida al menos en **$k$ pacientes indistinguibles** (por ejemplo, sustituyendo la fecha exacta de nacimiento por franjas de 5 años y el código postal completo por los tres primeros dígitos) [@SWEENEY2002; @ElEmam2008].
+- **Privacidad diferencial:** enfoque matemático moderno muy usado para publicar estadísticas agregadas o entrenar modelos. Añade una cantidad pequeña y calibrada de **ruido aleatorio controlado** (regulada por un parámetro llamado presupuesto de privacidad $\varepsilon$) de manera que el resultado estadístico apenas cambie si incluimos o retiramos a un paciente concreto de la cohorte, impidiendo inferir si esa persona participó en el estudio.
+
+::: {.callout-important}
+## Requisito técnico previo: desidentificación de imágenes DICOM
+
+Antes de exportar imágenes médicas a investigación, debe aplicarse estrictamente el perfil de desidentificación DICOM PS 3.15 Anexo E. La omisión de cualquier atributo mencionado (como etiquetas privadas del fabricante) puede permitir la re-identificación del paciente, incluso si otros campos visibles parecen eliminados.
+:::
+
+En el caso concreto de los archivos de imagen médica, no basta con renombrar el fichero `juan_perez.dcm` a `caso_01.dcm`: su cabecera interna contiene decenas de etiquetas privadas. La norma **DICOM PS 3.15 Anexo E** define el perfil oficial de desidentificación, especificando exactamente qué atributos deben eliminarse, limpiarse o desplazarse en fecha (`PatientName (0010,0010)`, `PatientID (0010,0020)`, `PatientBirthDate (0010,0030)`, `InstitutionName (0008,0080)`, `ReferringPhysicianName (0008,0090)` y etiquetas privadas del fabricante) antes de exportar estudios a investigación.
+
+::: {.column-body-outset}
+| Enfoque de protección | ¿Es reversible? | ¿Sigue bajo RGPD? | Mecanismo principal | Límite o riesgo típico |
+| :--- | :--- | :--- | :--- | :--- |
+| **Seudonimización** | Sí (con tabla de claves) | Sí (dato personal) | Sustitución de ID por código `PAC_X` | Si se filtra la clave, se re-identifica todo |
+| ***k*-anonimato** | No (generalización / supresión) | No si cumple Recital 26 | Agrupar cuasi-identificadores en bloques $\ge k$ | Pérdida de precisión clínica si $k$ es muy alto; ataques por homogeneidad de atributos sensibles |
+| **Privacidad diferencial** | No (perturbación estocástica) | No en salidas agregadas seguras | Inyección matemática de ruido controlado ($\varepsilon$) | Degradación de utilidad en cohortes muy pequeñas |
+
+: Diferencias técnicas y jurídicas entre seudonimización, *k*-anonimato y privacidad diferencial {#tbl-privacidad-tecnicas}
+:::
+
+## Casos reales de re-identificación: Gobernador Weld y Medicare Australia {#sec-c04-03-etica-casos-reales-re-identificacion-gober}
+
+Véase @fig-vid-pii-safety-for-ai-datasets-sql-lab-d.
+
+::: {#fig-vid-pii-safety-for-ai-datasets-sql-lab-d .column-body-outset}
+{{< video https://www.youtube.com/watch?v=sPWX-_6sdvs >}}
+
+Video educativo sobre PII Safety for AI Datasets (SQL Lab): De-Identify Data with Tokenization, Hashing & K-Anonymity
+:::
+
+::: {.callout-note .column-margin}
+## Ejemplo histórico: re-identificación mediante cuasi-identificadores
+
+El caso del Gobernador William Weld (1997) mostró que con solo fecha de nacimiento, sexo y código postal, el $87\text{\%}$ de la población estadounidense era identificable. Este ejemplo subraya la importancia de técnicas como *k*-anonimato o privacidad diferencial para evitar re-identificaciones accidentales.
+:::
+
+Dos casos históricos demuestran por qué eliminar el nombre nunca es suficiente:
+
+1. **El caso del Gobernador William Weld (Massachusetts, 1997):** la comisión de seguros médicos estatales publicó registros hospitalarios supuestamente anónimos tras suprimir nombres, direcciones y números de la Seguridad Social, conservando fecha de nacimiento, sexo y código postal de cinco dígitos. La investigadora Latanya Sweeney compró el censo electoral público de la ciudad de Cambridge por unos pocos dólares y demostró que el $87\%$ de la población estadounidense era identificable únicamente con esa tríada de cuasi-identificadores, logrando localizar el historial médico exacto del entonces gobernador [@SWEENEY2002].
+2. **El caso de Medicare Australia (2016):** el Ministerio de Sanidad australiano publicó un conjunto abierto con el $10\%$ de las facturas históricas longitudinales de prestaciones médicas y farmacéuticas, reemplazando los identificadores de pacientes y médicos por códigos cifrados. Investigadores de la Universidad de Melbourne demostraron que, analizando secuencias de fechas de procedimientos y eventos médicos públicos conocidos (por ejemplo, partos, lesiones deportivas de personajes conocidos o especialidades médicas), era posible descifrar los identificadores de médicos y re-identificar a pacientes concretos.
+
+## Silos, etiquetas de seguridad y gestión dinámica del consentimiento {#sec-c04-03-etica-silos-etiquetas-seguridad-gestion-di}
+
+Véase @fig-gestion-consentimiento-fhir.
+
+::: {#fig-gestion-consentimiento-fhir .column-body-outset}
+```{mermaid}
+flowchart LR
+
+    A[Paciente] -->|Autoriza datos| B["Consent Resource (FHIR)"]
+    B -->|Define permisos| C[Recurso clínico con etiquetas de seguridad]
+    C -->|Comparte datos| D[Sistema de salud colaborador]
+    D -->|Revoca permisos| E[FHIR Consent actualizado]
+    E -->|Actualiza permisos| C
+
+    classDef securityLabel fill:#f96,stroke:#333,stroke-width:2px;
+    classDef system fill:#69f,stroke:#333,stroke-width:2px;
+
+    class C securityLabel
+    class A,B,D,E system
+```
+
+Flujo de trabajo del recurso `FHIR Consent` para compartir datos clínicos con etiquetas de seguridad y permisos temporales definidos por el paciente.
+:::
+
+::: {.callout-note .column-margin}
+## Ejemplo práctico: gestión dinámica del consentimiento con FHIR
+
+El estándar `FHIR Consent` permite gestionar electrónicamente y en tiempo real el consentimiento del paciente, especificando qué datos puede compartir, con qué finalidad y durante cuánto tiempo. Esto evita silos de datos y permite compartir información de forma segura y controlada.
+:::
+
+El miedo mal gestionado a las filtraciones favorece los **silos de datos**: departamentos o centros que bloquean cualquier intercambio legítimo por falta de herramientas técnicas seguras. Para compartir información con control granular sin caer ni en el bloqueo total ni en el descontrol, los sistemas modernos incorporan dos mecanismos:
+
+- **Etiquetas de seguridad (*Security Labels*):** cada recurso clínico lleva metadatos que indican su nivel de sensibilidad (por ejemplo, `normal`, `restringido` para salud mental, VIH o genética) y las obligaciones asociadas (cifrado obligatorio, prohibición de exportación sin auditoría).
+- **Gestión dinámica del consentimiento mediante `FHIR Consent`:** en lugar de un papel firmado una sola vez y olvidado en un archivo, el recurso estándar `Consent` de HL7 FHIR registra electrónicamente y en tiempo real qué categorías de datos autoriza el paciente a compartir, con qué finalidad (asistencia o investigación), durante qué periodo y si ha revocado el permiso con efecto inmediato.
+
+## El futuro europeo: el Espacio Europeo de Datos de Salud (EHDS) {#sec-c04-03-etica-futuro-europeo-espacio-europeo-datos}
+
+Para superar la fragmentación entre países y hospitales, la Unión Europea ha aprobado el marco del **Espacio Europeo de Datos de Salud (*European Health Data Space*, EHDS)** [@Hussein2024; @Murgia2025]. El EHDS establece dos grandes regímenes diferenciados:
+
+1. **Uso primario:** garantiza que el propio ciudadano pueda acceder de forma gratuita e inmediata a su historial resumido, recetas electrónicas, analíticas e informes en cualquier Estado miembro, y que el profesional sanitario que lo atiende en urgencias o consulta pueda leer esa información en formato interoperable para curarle mejor.
+2. **Uso secundario:** regula cómo universidades, hospitales, agencias de salud pública e investigadores pueden solicitar acceso seguro a datos sanitarios desidentificados para investigar enfermedades raras, evaluar medicamentos o entrenar sistemas de apoyo clínico. Bajo el EHDS, las peticiones pasan por **Organismos de Acceso a Datos de Salud (HDAB)** y el análisis se ejecuta en **entornos de procesamiento seguros** donde el investigador recibe resultados agregados o modelos validados, sin poder descargar ni copiar fuera del recinto los datos individuales de los pacientes [@Hussein2024; @Murgia2025] (véase @fig-ehds-diagrama-completo).
+
+::: {#fig-ehds-diagrama-completo .column-body-outset}
+```{mermaid}
+flowchart LR
+
+    subgraph EHDS["Espacio Europeo de Datos de Salud (EHDS)"]
+        subgraph UsoPrimario[Uso Primario]
+            Ciudadano -->|Acceso gratuito e inmediato| HistorialResumido
+            HistorialResumido -->|Interoperable| ProfesionalSanitario
+        
+        subgraph UsoSecundario[Uso Secundario]
+            Investigadores -->|Solicitudes| HDAB
+            HDAB -->|Acceso seguro| DatosDesidentificados
+            DatosDesidentificados -->|Análisis en entornos seguros| ResultadosAgregados
+            ResultadosAgregados -->|Entrega| Investigadores
+        
+        HDAB -->|Regulación| EHDS
+    
+        UsoPrimario -->|Integración| EHDS
+        UsoSecundario -->|Integración| EHDS
+    
+    EHDS -->|Marco regulador| UE
+
+    style EHDS fill:#f9f9f9,stroke:#333
+    style UsoPrimario fill:#d0f0c0,stroke:#333
+    style UsoSecundario fill:#c0d0f0,stroke:#333
+
+    classDef ciudadano fill:#ffffff,stroke:#333;
+    classDef profesional fill:#ffffff,stroke:#333;
+    classDef investigador fill:#ffffff,stroke:#333;
+    classDef hdab fill:#ffffff,stroke:#333;
+    classDef datos fill:#ffffff,stroke:#333;
+
+    class Ciudadano ciudadano
+    class ProfesionalSanitario profesional
+    class Investigadores investigador
+    class HDAB hdab
+    class DatosDesidentificados datos
+    class ResultadosAgregados datos
+
+```
+
+Diagrama completo del Espacio Europeo de Datos de Salud (EHDS) mostrando los dos regímenes de uso (primario y secundario), los flujos de datos y los Organismos de Acceso a Datos de Salud (HDAB).
+:::

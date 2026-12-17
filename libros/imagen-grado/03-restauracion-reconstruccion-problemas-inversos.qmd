@@ -1,0 +1,121 @@
+# Restauración, Reconstrucción Acelerada y Problemas Inversos {#sec-c04-03-restauracion-restauracion-reconstruccion-acelerad}
+
+En los sistemas de imagen clásicos, una exploración médica funcionaba casi como una máquina fotográfica determinista: cuantos más rayos X o más tiempo dentro del imán de resonancia se empleaban, más limpia salía la imagen directamente tras aplicar una fórmula matemática fija. En la medicina moderna, en cambio, buscamos reducir la radiación y acortar el tiempo que el paciente permanece inmóvil dentro del escáner. Cuando recogemos menos mediciones físicas de las habituales, la fórmula clásica falla y debemos recurrir a la **inferencia computacional**: usar modelos estadísticos y aprendizaje profundo para deducir la imagen más plausible compatible con los datos limitados [@Webber2024; @Singh2023].
+
+## Problemas inversos mal planteados, espacio nulo y regularización {#sec-c04-03-restauracion-problemas-inversos-mal-planteados-es}
+
+Para entender la diferencia entre adquirir y reconstruir, pensad en la sombra que proyecta una mano sobre una pared. Pasar de la mano tridimensional real a su sombra plana en la pared es un **problema directo**: para una posición fija de la mano y la lámpara, solo hay una sombra posible. En cambio, mirar únicamente una sombra borrosa en la pared y tratar de deducir la forma exacta de cada dedo y cada pliegue de la piel es un **problema inverso** (véase @fig-problema-inverso-directo).
+
+![Esquema comparativo entre problema directo (único) y problema inverso mal planteado por el espacio nulo. (Elaboración propia)](images/fig-problema-inverso-directo.png){#fig-problema-inverso-directo .column-body-outset}
+
+En matemáticas y física médica decimos que la señal medida $\mathbf{y}$ se relaciona con la anatomía real $\mathbf{x}$ mediante el operador físico del escáner $\mathcal{A}$ más un ruido inevitable $\boldsymbol{\epsilon}$:
+
+$$
+\mathbf{y} = \mathcal{A}(\mathbf{x}) + \boldsymbol{\epsilon}
+$$
+
+Cuando faltan datos (por ejemplo, porque aceleramos el escáner), este problema inverso está **mal planteado (*ill-posed*)**: existen múltiples anatomías distintas $\mathbf{x}_1, \mathbf{x}_2$ que producirían exactamente las mismas mediciones registradas $\mathbf{y}$. Todas esas diferencias invisibles para el sensor forman lo que se denomina el **espacio nulo** del operador $\mathcal{A}$: componentes de la imagen que el aparato no midió o anuló por completo.
+
+Para elegir una solución anatómica coherente entre infinitas candidatas matemáticas, los algoritmos introducen una **regularización** o conocimiento previo aprendido (*prior*):
+
+$$
+\hat{\mathbf{x}} = \arg\min_{\mathbf{x}} \; \underbrace{\|\mathcal{A}(\mathbf{x}) - \mathbf{y}\|_2^2}_{\text{Fidelidad a los datos medidos}} + \lambda \, \underbrace{\mathcal{R}(\mathbf{x})}_{\text{Conocimiento previo (prior)}}
+$$
+
+El primer bloque obliga a que la imagen reconstruida $\hat{\mathbf{x}}$ explique fielmente lo que sí midió el escáner $\mathbf{y}$; el segundo bloque ($\mathcal{R}(\mathbf{x})$), ponderado por un factor $\lambda$, penaliza soluciones ruidosas o biológicamente absurdas aprovechando patrones anatómicos aprendidos de miles de estudios previos [@Webber2024; @Barbano2025].
+
+## Super-Resolución e isomorfismo con la farmacocinética poblacional {#sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma}
+
+Véase @fig-super-resolucion.
+
+![Ejemplo de super-resolución en imágenes médicas, mostrando una sección de baja resolución mejorada a una versión de alta resolución con estructuras anatómicas detalladas. (Fuente: Andy Nestl, CC BY-SA 3.0)](images/fig-super-resolucion.png){#fig-super-resolucion .column-body-outset}
+
+::: {.callout-caution}
+## Precaución: Riesgo de sobreajuste en Super-Resolución
+
+La reconstrucción de alta resolución a partir de datos limitados puede inducir **sobreajuste** (*overfitting*), generando estructuras que no existen en la realidad. Si el modelo previo (*prior*) está basado en una población no representativa o en patrones anatómicos estereotipados, puede distorsionar lesiones reales o inventar detalles que no están presentes en el paciente. Validar siempre la reconstrucción con imágenes de referencia o estudios complementarios.
+:::
+
+La **Super-Resolución** consiste en tomar una exploración adquirida con baja resolución espacial —por ejemplo, cortes gruesos con bordes escalonados— y estimar una versión más nítida con detalles de alta frecuencia espacial recuperados. Es equivalente a intentar restaurar el detalle de un texto ligeramente pixelado sabiendo cómo se escriben las letras del idioma.
+
+En ciencias biomédicas básicas, este mecanismo encuentra un claro **isomorfismo en la farmacocinética poblacional bajo muestreo disperso**. Cuando un laboratorio evalúa cómo sube y baja la concentración de un fármaco en la sangre de un paciente, lo ideal sería realizar veinte extracciones seguidas; si por comodidad clínica solo podemos tomar dos o tres muestras aisladas en el tiempo, la curva completa es un problema inverso indeterminado. Para reconstruir el perfil completo entre extracciones, el farmacólogo combina esas dos mediciones reales del individuo con la curva típica observada en la población general (el modelo *prior*). El **límite de esta analogía** es crucial: si un paciente concreto sufre una alteración metabólica excepcional que no coincide con el comportamiento poblacional estándar, el modelo previo podría suavizar o enmascarar ese pico anómalo si las muestras fueron demasiado escasas.
+
+## TC de baja dosis (*Low-Dose CT*) y principio ALARA {#sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio}
+
+La tomografía computarizada utiliza radiación ionizante, por lo que toda exploración clínica se rige por el principio de protección radiológica **ALARA** (*As Low As Reasonably Achievable*): emplear la dosis más baja posible que siga permitiendo un diagnóstico seguro. Al bajar la corriente del tubo de rayos X para proteger al paciente, llegan menos fotones al detector y la imagen resultante aparece salpicada por un granulado intenso (ruido cuántico) que dificulta distinguir lesiones sutiles.
+
+::: {.callout-important}
+## Importante: Requisito de conformidad con ALARA
+
+La reconstrucción bayesiana en TC de baja dosis **no sustituye** el cumplimiento del principio ALARA. Aunque el algoritmo puede mejorar la calidad visual, la dosis física sigue siendo un factor crítico para la seguridad del paciente. Garantizar siempre que la dosis empleada sea la más baja razonablemente alcanzable, incluso cuando se utilicen técnicas avanzadas de reconstrucción.
+:::
+
+La reconstrucción probabilística bayesiana aborda la **TC de baja dosis** combinando la evidencia ruidosa de la exploración actual con la distribución previa (*prior*) de estructuras anatómicas limpias aprendida por redes neuronales o modelos de difusión [@Wang2025; @Barbano2025]. En términos sencillos del teorema de Bayes (véase @sec-apendice-probabilidad-fourier), no nos preguntamos solo "qué imagen produce este ruido", sino "dada esta medición ruidosa, cuál es la anatomía limpia más probable". De este modo se suprime el granulado estadístico sin emborronar los contornos reales del órgano.
+
+## Alucinaciones anatómicas, Información de Fisher e incertidumbre epistémica {#sec-c04-03-restauracion-alucinaciones-anatomicas-informacion}
+
+Véase @fig-alucinaciones-anatomicas (véase @fig-vid-uncertainty-quantification-in-medica).
+
+::: {#fig-vid-uncertainty-quantification-in-medica .column-body-outset}
+{{< video https://www.youtube.com/watch?v=6mZsNRcwK-s >}}
+
+Explicación técnica sobre la cuantificación de la incertidumbre en la segmentación de imágenes médicas usando Flujos Normalizantes, relevante para entender la incertidumbre epistémica en modelos de reconstrucción médica.
+:::
+
+![Ejemplo de alucinación anatómica en TC de dosis ultrabaja: el algoritmo genera un falso positivo de alta confianza a partir del ruido cuántico. (Elaboración propia)](images/fig-alucinaciones-anatomicas.png){#fig-alucinaciones-anatomicas .column-body-outset}
+
+::: {.callout-warning}
+## Advertencia: Alucinación anatómica y riesgo de diagnóstico falso
+
+La alucinación anatómica puede generar **estructuras falsas** con apariencia clínica realista, como nódulos, vías o texturas óseas inexistentes. Este fenómeno no se limita a la visualización, sino que puede afectar directamente al diagnóstico. Revisar siempre las reconstrucciones con imágenes de baja dosis o estudios alternativos, y evitar tomar decisiones clínicas basadas únicamente en imágenes "demasiado limpias" obtenidas con pocos datos reales.
+:::
+
+Existe un peligro silencioso cuando un modelo reconstructivo es demasiado potente y dispone de muy pocos datos reales de entrada: la **alucinación anatómica** [@Granstedt2025]. Lejos de ser un fenómeno místico, en estadística médica puede definirse con precisión como un **falso positivo de alta confianza** o una estructura falsa generada para rellenar el espacio nulo: el algoritmo "inventa" un pequeño vaso sanguíneo, elimina un micro-nódulo real o dibuja una textura trabecular nítida en una zona donde el escáner no recogió suficiente información física para confirmar si dicha estructura existía o no [@Granstedt2025].
+
+Dos conceptos estadísticos sencillos ayudan a vigilar este riesgo:
+
+- **Límites de Información de Fisher:** miden cuánta información utilizable contiene realmente la señal física registrada sobre un detalle pequeño. Si la dosis de fotones fue tan extrema que borró por completo la huella física de una lesión de $2\text{ mm}$, ninguna fórmula ni red neuronal por sofisticada que sea puede *medir* lo que físicamente no quedó registrado; cualquier detalle que aparezca ahí procede de suposiciones estadísticas, no del paciente.
+- **Incertidumbre epistémica:** representa la duda del propio modelo por falta de experiencia previa con casos similares (por ejemplo, una anatomía posquirúrgica rara o una prótesis infrecuente). Si un sistema reconstructivo genera cinco versiones plausibles ligeramente distintas a partir de los mismos datos y muestra dónde divergen entre sí, el médico puede identificar inmediatamente en qué regiones la reconstrucción es fiable y en cuáles el algoritmo está adivinando [@Barbano2025].
+
+::: {.callout-note .column-margin}
+## Nota: Interpretación clínica de la incertidumbre epistémica
+
+La incertidumbre epistémica no es un fallo del modelo, sino una **medida de su ignorancia** sobre casos atípicos. En medicina, esto se traduce en la necesidad de revisar con especial atención las reconstrucciones de pacientes con anatomías no comunes (posquirúrgicos, prótesis, etc.) [@Barbano2025]. Si el sistema muestra múltiples reconstrucciones plausibles, el médico debe interpretarlas como una señal de que el modelo no está seguro de la solución, no como una contradicción entre los datos.
+:::
+
+| Concepto | Significado intuitivo | Implicación para el estudiante de Medicina |
+| :--- | :--- | :--- |
+| **Espacio nulo** | Lo que el escáner no llegó a medir | Zona donde el algoritmo puede rellenar sin control físico |
+| **Información de Fisher** | Cantidad real de señal física capturada | Pone un techo físico a la precisión máxima alcanzable |
+| **Incertidumbre epistémica** | Duda por falta de casos similares en entrenamiento | Señala dónde el modelo no está seguro de lo reconstruido |
+| **Alucinación anatómica** | Detalle nítido pero falso que no está en el paciente | Exige desconfiar de imágenes "demasiado bonitas" con pocos datos |
+
+: Conceptos fundamentales para auditar la fiabilidad de una imagen reconstruida por IA [@Granstedt2025; @Barbano2025] {#tbl-riesgos-reconstruccion}
+
+## Reconstrucción acelerada de RM desde el espacio *k* {#sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es}
+
+A diferencia de una cámara o de una TC convencional, un equipo de resonancia magnética no captura directamente los píxeles del órgano; primero registra frecuencias espaciales de ondas de radio en una rejilla matemática llamada **espacio *k*** [@Lustig2007; @Singh2023] (véase @sec-apendice-probabilidad-fourier para su intuición básica con ondas y frecuencias). Para visualizarlo de forma cotidiana, pensad en una partitura musical o en un ecualizador de audio: el centro del espacio *k* contiene las "notas graves" (el contraste global y la forma general de los órganos), mientras que la periferia almacena las "notas agudas" (los bordes afilados y los detalles pequeños). Para reconstruir la imagen anatómica visible desde esa partitura de frecuencias se aplica una operación matemática estándar llamada transformada de Fourier inversa.
+
+Recoger todas las líneas del espacio *k* puede obligar al paciente a permanecer dentro del equipo entre veinte y cuarenta minutos. La técnica de ***Compressed Sensing* con Deep Learning** salta deliberadamente muchas líneas periféricas del espacio *k* para acelerar la adquisición varias veces, y entrena redes neuronales que eliminan los artefactos de repetición (*aliasing*) provocados por ese muestreo incompleto, verificando en cada paso que las frecuencias que sí fueron medidas se respeten estrictamente [@Lustig2007; @Singh2023] (véase @fig-vid-how-to-apply-compressed-sensing-to-2).
+
+::: {#fig-vid-how-to-apply-compressed-sensing-to-2 .column-body-outset}
+{{< video https://www.youtube.com/watch?v=nLdqHW8G_cM >}}
+
+Este video explica cómo aplicar el *Compressed Sensing* a la reconstrucción de imágenes 2D de RM utilizando MATLAB, mostrando técnicas iterativas para reconstruir imágenes médicas a partir de mediciones comprimidas.
+:::
+
+## *Inpainting* profundo y Reducción de Artefactos Metálicos (MAR) {#sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa}
+
+Cuando un paciente porta implantes dentales, tornillos ortopédicos o prótesis metálicas de cadera, el metal absorbe casi por completo los rayos X de la TC y provoca intensas estrías oscuras y luminosas en abanico que ocultan los tejidos circundantes. En términos matemáticos, las trayectorias de rayos que atravesaron el metal quedan corrompidas o perdidas.
+
+La **Reducción de Artefactos Metálicos (MAR)** combinada con ***inpainting* profundo** (relleno inteligente de regiones ocultas) localiza primero la huella del metal en los datos brutos de proyección, descarta las mediciones contaminadas y utiliza modelos profundos entrenados con anatomía sana para reconstruir de forma continua los tejidos ocultos tras las estrías [@Wang2025] (véase @fig-inpainting-metal-artifact-reduction).
+
+![Reducción de artefactos metálicos (MAR) mediante *inpainting* profundo sobre una TC sintética con estrías metálicas. (Elaboración propia)](images/fig-inpainting-metal-artifact-reduction.png){#fig-inpainting-metal-artifact-reduction .column-body-outset}
+
+::: {.callout-tip .column-margin}
+## Sugerencia: Validación cruzada con imágenes sin reconstrucción
+
+Para evitar errores en la reconstrucción de tejidos tras artefactos metálicos, es recomendable comparar la imagen reconstruida con la versión sin procesamiento. Esto ayuda a identificar si el *inpainting* está rellenando correctamente o si hay riesgo de omitir patologías reales ocultas bajo el metal.
+:::
+
+Este procedimiento comparte un **isomorfismo con la cicatrización de heridas guiada por la matriz extracelular**: cuando se produce una pérdida localizada de tejido epitelial o conectivo, las células vecinas sanas migran y proliferan siguiendo la arquitectura y orientación de la matriz extracelular intacta en los bordes de la herida hasta cerrar la discontinuidad. El **límite de la analogía** resulta evidente: en el organismo vivo la regeneración está regida por señales bioquímicas reales presentes en la lesión y puede dejar fibrosis si la pérdida es extensa, mientras que el *inpainting* digital estima el aspecto más probable estadísticamente a partir del entorno sano, por lo que nunca puede revelar una patología oculta exactamente bajo el metal si ninguna señal física logró atravesarlo.

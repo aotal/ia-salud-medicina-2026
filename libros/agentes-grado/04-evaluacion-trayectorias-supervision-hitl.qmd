@@ -1,0 +1,97 @@
+# Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL) {#sec-c04-evaluacion-trayectorias-supervision-hitl}
+
+Imaginar que un agente clínico es fiable solo porque acertó la respuesta final en una prueba de laboratorio equivale a aprobar un examen de física mirando únicamente el último número sin comprobar el procedimiento: el sistema pudo llegar al resultado correcto por pura casualidad, saltándose comprobaciones esenciales o usando argumentos falsos que fallarán mañana con otro caso [@Schmidgall2026; @Liu2025]. En este capítulo estudiaréis cómo se evalúa la **trayectoria completa** de un agente paso a paso y cómo se diseña la **supervisión humana obligatoria** para que el profesional conserve siempre el control real de las decisiones.
+
+## Más allá de la respuesta final: evaluación de trayectorias {#sec-c04-evaluacion-trayectorias}
+
+Una **trayectoria** (*trajectory*) es el registro ordenado de todo lo que hizo el agente desde que recibió el encargo hasta que emitió su propuesta final: qué datos percibió, qué herramientas eligió, qué parámetros envió, cuántos pasos consumió y qué verificación realizó tras cada respuesta [@Liu2025; @Wang2025]. Podéis compararla con la **caja negra de un avión** o con la revisión paso a paso de un ejercicio resuelto en clase: aunque el destino final sea correcto, si el piloto ignoró una alarma intermedia o tomó un atajo prohibido, la trayectoria suspende la auditoría de seguridad (véase @fig-evaluacion-trayectorias-hitl).
+
+![Evaluación paso a paso de una trayectoria agéntica (selección de herramienta, argumentos exactos y verificación intermedia inspeccionados por lupa) culminando en una barrera obligatoria de aprobación humana (*Human-in-the-Loop*) antes de la acción final.](images/fig-evaluacion-trayectorias-hitl.png){#fig-evaluacion-trayectorias-hitl .column-body-outset}
+
+La literatura científica evalúa hoy las trayectorias mediante cuatro métricas complementarias y marcos estandarizados como **AgentClinic**, **FHIR-AgentBench**, **3MDBench** y **MCPEval** [@Schmidgall2026; @Lee2025; @Sviridov2025; @Liu2025]:
+
+1. **Precisión en la selección de herramienta (*Tool Selection Accuracy*):** mide si el agente eligió la herramienta adecuada en cada paso (por ejemplo, consultar el registro estructurado antes de invocar la calculadora, en lugar de responder de memoria) [@Liu2025; @Wang2025].
+2. **Validez de argumentos y esquema (*Argument Grounding*):** comprueba si los números, unidades e identificadores enviados a cada herramienta coinciden exactamente con los datos reales percibidos en pasos previos, sin inventar valores ausentes [@Lee2025; @Liu2026].
+3. **Eficiencia y longitud de trayectoria (*Step Efficiency*):** mide cuántos pasos y cuánto tiempo o coste consumió el agente frente a la ruta mínima necesaria, penalizando rodeos repetitivos y llamadas redundantes [@Wang2025; @Spieser2026].
+4. **Fidelidad de verificación y parada segura:** audita si el agente se detuvo y pidió ayuda humana cuando faltaba un dato crítico en lugar de fabricar una respuesta plausible [@Schmidgall2026; @Ghayoumizadeh2026].
+
+Podemos resumir la calidad global de una trayectoria observada $\tau = \{(s_t, a_t, o_{t+1})\}_{t=0}^{T-1}$ mediante un indicador sencillo de cumplimiento por paso:
+
+$$
+Q(\tau) = \frac{1}{T} \sum_{t=0}^{T-1} c_t
+$$ {#eq-calidad-trayectoria}
+
+donde:
+
+- $\tau$ representa la trayectoria completa de longitud $T$ pasos ejecutados;
+- $t$ recorre cada paso desde $0$ hasta $T-1$;
+- $c_t \in \{0, 1\}$ vale $1$ únicamente si en el paso $t$ la elección de herramienta, los argumentos reales y la verificación posterior respetaron el protocolo, y $0$ en caso contrario;
+- $Q(\tau) \in [0, 1]$ indica la proporción de pasos válidos de la trayectoria: incluso si la respuesta final parece correcta, un único paso crítico con $c_t = 0$ (por ejemplo, omitir una comprobación obligatoria) obliga a rechazar la trayectoria en entornos de alto riesgo [@Ghayoumizadeh2026; @Liu2025].
+
+::: {.callout-note .column-margin}
+## Qué miden los bancos de prueba agénticos
+
+Marcos como *AgentClinic* simulan interacciones secuenciales donde el agente debe pedir pruebas antes de concluir, mientras que *MCPEval* y *FHIR-AgentBench* verifican automáticamente cada llamada MCP y cada argumento frente a la trayectoria esperada [@Schmidgall2026; @Liu2025; @Lee2025].
+:::
+
+## Supervisión humana obligatoria: HITL, HOTL y *Human-in-Command* {#sec-c04-supervision-hitl-hotl-hic}
+
+No todas las acciones exigen el mismo nivel de bloqueo humano. Según la reversibilidad y el impacto potencial de cada operación, se definen tres regímenes de supervisión [@DeNicolo2026; @Ghayoumizadeh2026] (véase @fig-regimenes-supervision-hitl):
+
+1. ***Human-in-the-Loop* (HITL, humano dentro del bucle):** el sistema se detiene obligatoriamente ante un **punto de confirmación (*Human Checkpoint*)** y no ejecuta la acción hasta recibir la aprobación explícita de la persona responsable. Funciona como una **doble llave en una caja de seguridad** o un **semáforo en rojo obligatorio**: el agente prepara el borrador con sus fuentes y cálculos trazables, pero la puerta de ejecución permanece bloqueada sin firma humana [@Ghayoumizadeh2026].
+2. ***Human-on-the-Loop* (HOTL, humano sobre el bucle):** el agente ejecuta automáticamente tareas rutinarias de bajo riesgo y totalmente reversibles dentro de márgenes prefijados, mientras el supervisor observa un panel de control y puede detener el sistema al instante ante cualquier anomalía [@DeNicolo2026].
+3. ***Human-in-Command* (humano al mando estratégico):** los responsables del servicio establecen las reglas globales de gobierno: qué tareas quedan vetadas a la automatización, qué umbrales activan la escalada y cuándo se apaga el sistema completo para auditoría [@DeNicolo2026].
+
+::: {#fig-regimenes-supervision-hitl .column-body-outset}
+```{mermaid}
+flowchart TD
+    subgraph HITL["Human-in-the-Loop (HITL)"]
+        direction TB
+        A1["Agente prepara borrador trazable"] --> B1{"Confirmación humana explícita"}
+        B1 -->|"Rechazada"| C1["Acción bloqueada y registrada"]
+        B1 -->|"Aprobada con firma"| D1["Ejecución autorizada"]
+    end
+
+    subgraph HOTL["Human-on-the-Loop (HOTL)"]
+        direction TB
+        A2["Agente ejecuta tarea reversible"] --> B2["Panel de vigilancia activa"]
+        B2 -->|"Excepción detectada"| C2["Parada e intervención humana"]
+        B2 -->|"Dentro de límites"| D2["Cierre con registro de auditoría"]
+    end
+
+    subgraph HIC["Human-in-Command (Gobernanza)"]
+        direction TB
+        A3["Definición de límites y permisos"] --> B3["Auditoría periódica de trayectorias"]
+        B3 -->|"Ajuste de políticas"| A3
+    end
+```
+
+Comparativa estructural de los tres regímenes de supervisión humana —HITL, HOTL y *Human-in-Command*— y el momento exacto de control humano.
+:::
+
+::: {.callout-important}
+## Puntos de confirmación HITL antes de cualquier escritura o cambio irreversible
+
+Bloquear toda acción de escritura en registros, exportación externa o cambio de estado clínico tras un punto de confirmación HITL con trazabilidad del usuario responsable. Permitir la ejecución sin confirmación previa convierte un error intermedio de la trayectoria en una alteración real difícil de revertir.
+:::
+
+## Riesgos humanos en la supervisión: fatiga de alertas, sesgo de automatización y *deskilling* {#sec-c04-riesgos-humanos-supervision}
+
+Poner un botón de «Aceptar» delante de una persona no garantiza supervisión efectiva. Estudios en medicina y en sistemas críticos como la aviación documentan tres riesgos psicológicos que debéis vigilar desde vuestra formación inicial [@AlAnezi2026; @Nelson2026; @Utsho2026]:
+
+| Fenómeno cognitivo | Mecanismo cotidiano comprensible | Consecuencia en la supervisión agéntica | Contramedida de diseño |
+| :--- | :--- | :--- | :--- |
+| **Fatiga de alertas** | Alarma de coche que suena cien veces sin peligro real | El supervisor ignora avisos verdaderamente críticos | Mostrar solo alertas de alto valor con jerarquía clara |
+| **Sesgo de automatización** | Seguir el GPS hacia un callejón sin salida ignorando señales | Se aprueba una trayectoria defectuosa por exceso de confianza | Exigir evidencia enlazada paso a paso y fricción reflexiva |
+| **Pérdida de destreza (*deskilling*)** | Perder agilidad de cálculo mental al depender siempre de calculadora | Cuesta detectar fallos sutiles cuando el agente falla | Mantener verificación manual en casos formativos clave |
+
+: Riesgos humanos documentados al supervisar agentes y medidas prácticas de mitigación [@AlAnezi2026; @Nelson2026; @Karunanayake2026] {#tbl-riesgos-humanos}
+
+Cuando una interfaz presenta solo un botón rápido de confirmación sin mostrar los pasos de la trayectoria, la firma humana corre el riesgo de convertirse en un mero trámite formal (*endorsed automation bias*) [@Utsho2026]. Exponer las fuentes consultadas, las cifras exactas devueltas por las herramientas y las dudas pendientes obliga a una lectura activa y protege tanto al paciente como al supervisor.
+
+## Conexión con ciencias básicas de primer curso {#sec-c04-conexion-ciencias-basicas}
+
+La evaluación paso a paso de trayectorias y los puntos de bloqueo HITL recuerdan directamente a los **puntos de control (*checkpoints*) del ciclo celular** estudiados en biología celular de primer curso:
+
+1. **Verificación previa antes de avanzar de fase:** una célula no espera al final de la mitosis para comprobar si replicó bien el ADN; detiene el ciclo en los puntos de control $G_1/S$, $G_2/M$ y el huso mitótico hasta verificar la integridad molecular paso a paso. De forma análoga, evaluar la trayectoria $\tau$ revisa cada paso intermedio $t$ antes de autorizar la siguiente transición.
+2. **Parada programada ante fallo irreparable:** si el daño del ADN supera la capacidad de reparación, el punto de control bloquea la división celular; igualmente, un agente seguro interrumpe la trayectoria y escala el caso al supervisor humano en lugar de continuar con datos defectuosos [@Ghayoumizadeh2026].

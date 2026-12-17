@@ -1,0 +1,121 @@
+# Apéndice: Fundamentos Matemáticos y Computacionales desde Cero {#sec-apendice-fundamentos}
+
+Este apéndice reúne, explicadas paso a paso y sin dar nada por sabido, las herramientas básicas de álgebra lineal, estadística, cálculo intuitivo y análisis de frecuencias que aparecen a lo largo de los seis capítulos del libro. Podéis consultarlo en cualquier momento como referencia autocontenida sin necesidad de acudir a manuales externos.
+
+## Escalares, vectores, matrices, tensores y similitud del coseno {#sec-apendice-tensores-algebra}
+
+En informática y ciencia de datos llamamos **tensor** a una familia unificada de contenedores numéricos ordenados según cuántas direcciones o índices necesitamos para localizar un dato:
+
+1. **Escalar (0 dimensiones):** un único número aislado, como la densidad de un punto en Unidades Hounsfield ($-750\text{ HU}$) o la edad de un paciente ($21$ años).
+2. **Vector (1 dimensión):** una fila o columna ordenada de números, como tres mediciones seguidas de un mismo paciente: $\mathbf{v} = (3{,}0,\; 4{,}0)$. Cada posición se identifica con un único índice ($v_1 = 3{,}0$, $v_2 = 4{,}0$). En geometría cotidiana, un vector de dos o tres números puede dibujarse como una flecha que parte del origen $(0,0)$ hasta el punto $(3{,}0,\; 4{,}0)$.
+3. **Matriz (2 dimensiones):** una tabla rectangular con $H$ filas y $W$ columnas, idéntica a una hoja de cálculo: cada casilla se localiza con dos índices (fila y columna), exactamente igual que los píxeles de una radiografía plana. Por ejemplo:
+
+$$
+\mathbf{A} = \begin{pmatrix}
+10 & 20 & 90 \\
+12 & 85 & 95
+\end{pmatrix}
+$$
+
+4. **Tensor de orden superior (3D, 4D...):** añade ejes adicionales. Una pila de $D$ matrices de tamaño $H \times W$ forma un cubo numérico 3D (como los cortes de una TC), y una secuencia temporal de $T$ volúmenes forma un tensor 4D.
+
+### Producto escalar, norma y similitud del coseno paso a paso
+
+Para comparar dos listas numéricas del mismo tamaño —por ejemplo, el resumen visual de una radiografía $\mathbf{v} = (3,\; 4)$ y el resumen textual de un informe $\mathbf{t} = (6,\; 8)$—, utilizamos tres operaciones elementales:
+
+- **Norma o longitud ($\|\mathbf{v}\|$):** mide cuánto mide la flecha aplicando el teorema de Pitágoras: $\|\mathbf{v}\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5$. Para $\mathbf{t} = (6, 8)$, $\|\mathbf{t}\| = \sqrt{36 + 64} = 10$.
+- **Producto escalar ($\mathbf{v} \cdot \mathbf{t}$):** multiplica cada pareja de coordenadas y suma los resultados: $\mathbf{v} \cdot \mathbf{t} = (3 \times 6) + (4 \times 8) = 18 + 32 = 50$.
+- **Similitud del coseno:** divide el producto escalar entre el producto de las longitudes para ignorar el tamaño y comparar únicamente la dirección:
+
+$$
+\text{sim}(\mathbf{v}, \mathbf{t}) = \frac{50}{5 \times 10} = \frac{50}{50} = 1{,}0
+$$
+
+Como $\mathbf{t}$ es exactamente el doble de $\mathbf{v}$, ambas flechas apuntan al mismo lugar y su similitud vale `+1,0`. Si dos vectores fueran perpendiculares, por ejemplo $(1, 0)$ y $(0, 1)$, su producto escalar sería $0$ y su similitud valdría `0,0`.
+
+::: {#nte-apendice-matrices .callout-note .column-margin}
+## Regla de bolsillo sobre tensores
+
+Un número es un escalar; una lista es un vector; una tabla es una matriz; un cubo o pila de tablas es un tensor 3D. Todas obedecen las mismas reglas básicas de suma casilla a casilla y multiplicación ordenada.
+:::
+
+## Escalas físicas, normalización estadística (*z-score*) e interpolación {#sec-apendice-escalas-normalizacion}
+
+Cuando comparamos estudios entre hospitales, distinguir entre una **escala absoluta** (como los grados Celsius en un termómetro o las Unidades Hounsfield en TC) y una **escala relativa** (como el volumen de un televisor en distintos aparatos o la intensidad arbitraria de una RM) evita errores graves.
+
+Para poner en una escala común mediciones relativas de un mismo volumen en RM calculamos la **puntuación *z* (*z-score*)**:
+
+$$
+z_i = \frac{x_i - \mu}{\sigma}
+$$
+
+Supongamos cinco intensidades medidas en un tejido sano: $\{80, 90, 100, 110, 120\}$.
+
+1. Su **media ($\mu$)** es el promedio aritmético: $(80 + 90 + 100 + 110 + 120) / 5 = 100$.
+2. Su **desviación estándar ($\sigma$)** mide cuánto se alejan los datos de la media: en este ejemplo $\sigma \approx 14{,}14$.
+3. Al transformar cada valor, el punto central `100` pasa a valer `0`, el valor `120` pasa a `+1,41` (está $1{,}41$ desviaciones por encima de la media) y `80` pasa a `-1,41`. Así, distintas máquinas hablan en una unidad estadística comparable.
+
+### Interpolación: vecino más cercano frente a interpolación lineal
+
+Al pasar un corte grueso de $3\text{ mm}$ a vóxeles cúbicos de $1\text{ mm}$ hay que rellenar casillas intermedias nuevas entre dos puntos conocidos. Imaginad dos valores vecinos `0` (tejido sano) y `1` (lesión):
+
+- **Interpolación lineal / trilineal:** calcula el punto medio entre ambos creando `0,5`. Eso es ideal para tonos grises continuos (donde entre negro y blanco hay gris), pero **incorrecto para máscaras de etiquetas**, porque inventaría una categoría inexistente `0,5` en los bordes.
+- **Vecino más cercano (*nearest neighbor*):** copia directamente el valor de la casilla original más próxima (`0` o `1`), manteniendo intactas las etiquetas anatómicas enteras.
+
+## Convolución, gradientes, optimización y transformaciones espaciales {#sec-apendice-convolucion-gradientes}
+
+### Ejemplo numérico de una convolución 2D
+
+Una **convolución** desliza una pequeña plantilla de pesos (*kernel*) sobre cada posición de la imagen. Supongamos un fragmento $3 \times 3$ de una imagen donde la parte izquierda es oscura (valor $10$) y la derecha es brillante (valor $90$), es decir, un borde vertical claro:
+
+$$
+\text{Parche} = \begin{pmatrix} 10 & 90 & 90 \\ 10 & 90 & 90 \\ 10 & 90 & 90 \end{pmatrix}, \qquad
+\text{Filtro} = \begin{pmatrix} -1 & 0 & +1 \\ -1 & 0 & +1 \\ -1 & 0 & +1 \end{pmatrix}
+$$
+
+Multiplicando cada casilla del parche por su casilla correspondiente del filtro y sumando:
+
+$$
+(-10 + 0 + 90) + (-10 + 0 + 90) + (-10 + 0 + 90) = 80 + 80 + 80 = +240
+$$
+
+Si todo el parche hubiera sido uniforme (`50` en todas las casillas), el resultado habría sido `0`. Así es como un filtro convolucional aprende a "encenderse" únicamente ante bordes o texturas concretas sin que nadie programe reglas manuales.
+
+### Función de pérdida y descenso por gradiente
+
+¿Cómo descubre la red los números adecuados para cada filtro? Mediante ensayo y corrección guiada:
+
+1. Una **función de pérdida** mide numéricamente cuánto se equivocó el modelo respecto a la etiqueta del especialista (por ejemplo, diferencia cuadrática o error de solapamiento).
+2. El **gradiente** es la pendiente de esa función de error respecto a cada parámetro interno: indica en qué dirección y con qué fuerza hay que subir o bajar cada peso para que el error disminuya. Imaginad caminar con niebla por la ladera de una montaña buscando el valle más bajo: el gradiente es la inclinación del suelo bajo vuestros pies.
+3. Dando pequeños pasos en sentido contrario a la pendiente (**descenso por gradiente**), la red ajusta miles o millones de pesos automáticamente.
+
+### Transformaciones geométricas en el plano y el espacio
+
+Al alinear dos imágenes médicas (registro), las transformaciones crecen en grados de libertad:
+
+- **Rígida:** solo desplaza (traslación) y gira (rotación) sin cambiar tamaños ni ángulos.
+- **Afín:** añade cambios uniformes de escala (zoom) e inclinación (*shear*), conservando rectas paralelas.
+- **Deformable:** permite que cada región pequeña se desplace localmente según un mapa de vectores suaves (como estirar una lámina elástica al respirar).
+
+## Probabilidad básica, Teorema de Bayes, frecuencias y métricas de cribado {#sec-apendice-probabilidad-fourier}
+
+### Distribución gaussiana y Teorema de Bayes
+
+En estadística médica, una **distribución gaussiana** (campana de Gauss) describe fenómenos concentrados simétricamente alrededor de un valor promedio $\mu$ con una anchura dada por $\sigma$. La mayoría de las observaciones cae cerca del centro y los extremos muy alejados son cada vez más raros.
+
+El **Teorema de Bayes** formaliza cómo actualizar una creencia previa (*prior*, $P(H)$) tras observar una nueva evidencia clínica o física ($E$):
+
+$$
+P(H \mid E) = \frac{P(E \mid H) \, P(H)}{P(E)}
+$$
+
+En este libro aparece en dos contextos esenciales: en reconstrucción de TC de baja dosis (combinar el conocimiento anatómico previo con las mediciones ruidosas del escáner) y al interpretar un cribado positivo. Por ejemplo, con $1000$ personas y una enfermedad rara del $1\%$ ($10$ enfermos y $990$ sanos), un modelo con $90\%$ de sensibilidad y $90\%$ de especificidad detecta $9$ enfermos reales (verdaderos positivos), pero genera $10\%$ de falsas alarmas sobre los $990$ sanos ($\approx 99$ falsos positivos). Por tanto, entre $9 + 99 = 108$ alertas positivas, solo $9 / 108 \approx 8{,}3\%$ corresponden realmente a pacientes enfermos.
+
+### Frecuencias espaciales y el espacio *k*
+
+Cualquier sonido complejo puede descomponerse en notas graves (ondas lentas) y notas agudas (ondas rápidas). De manera análoga, la **transformada de Fourier** descompone una imagen médica en una suma de ondas de contraste espaciales:
+
+- Las **frecuencias bajas** (centro del espacio *k* en resonancia magnética) describen las transiciones amplias y suaves: el brillo general y el contorno grueso de los órganos.
+- Las **frecuencias altas** (periferia del espacio *k*) codifican los cambios bruscos de intensidad: bordes afilados, vasos finos y pequeños detalles anatómicos.
+
+Por eso, omitir el centro del espacio *k* destruye el contraste de la imagen, mientras que recortar únicamente sus bordes periféricos vuelve la imagen borrosa sin hacer desaparecer los órganos principales.

@@ -1,0 +1,56 @@
+---
+title: "Práctica 4: Auditoría Metodológica, Curvas ROC con Bootstrap y Calibración TRIPOD+AI"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo evaluar si un biomarcador radiómico aporta **valor añadido real** frente al modelo clínico basado únicamente en el volumen (`@sec-c03-04-calidad-lectura-critica-practica-como-detect`).
+2. Por qué **TRIPOD+AI** exige comprobar la **calibración** además del área bajo la curva ROC (`@sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri`).
+3. Cómo identificar en una auditoría **CLEAR / METRICS / RQS 2.0** un AUC sospechosamente perfecto (`1.00`) causado por *data leakage* (`@sec-c03-04-calidad-herramientas-auditoria-calidad-metod`).
+
+# Preguntas Conceptuales (Nivel 1.º de Grado en Medicina)
+
+1. **Discriminación frente a calibración:** Un algoritmo obtiene `AUC = 0.92`, pero cuando predice un riesgo de malignidad del $20\%$, en realidad el $65\%$ de esos pacientes tienen cáncer. ¿Está bien calibrado? ¿Es seguro usarlo para descartar biopsias?
+2. **Sospecha de fuga de datos:** Un artículo retrospectivo de un solo hospital con $50$ pacientes reporta `AUC = 1.00` tras probar $1200$ variables sin validación externa. ¿Qué alerta roja de **CLEAR / METRICS** se activa de inmediato?
+3. **Madurez clínica (RQS 2.0):** ¿En qué nivel aproximado de madurez (*Radiomics Readiness Levels*) se encuentra un modelo que solo se ha validado internamente en un hospital sin ensayo prospectivo?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. No está bien calibrado: discrimina quién tiene más riesgo que otro, pero subestima gravemente la probabilidad real, lo cual sería peligroso para decidir evitar una biopsia.
+2. Se activan las alertas de **fuga de datos (*data leakage*)** y sobreajuste extremo ($p \gg n$ sin validación cruzada anidada ni validación externa).
+3. En fases exploratorias tempranas (`RRL 2`), muy lejos todavía de la validación multicéntrica prospectiva (`RRL 5`) y de la aprobación regulatoria (`RRL 6`).
+:::
+
+# Mini-Laboratorio Guiado en Python
+
+Trabajamos sobre `datos_auditoria_roc_sinteticos.csv` (`60` casos externos sintéticos, `30` positivos y `30` negativos, `SEED = 42`, cero PHI). Completad `lab_actividad.py` y verificad el análisis ROC con `biostats_suite.py`:
+
+```bash
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/biostats-figure-lab/scripts/biostats_suite.py roc \
+  --csv datos_auditoria_roc_sinteticos.csv --y-true outcome --y-score prob_radiomico_honesto --fig fig_roc_ref.png
+```
+
+![Curva ROC con intervalo de confianza del 95 % bootstrap y curva de calibración en terciles del modelo radiómico honesto.](fig_calibracion_cap04.png){#fig-cap04-ref}
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_referencia.json`)
+
+Resultados deterministas calculados con `biostats_suite.py`:
+
+- **Modelo clínico simple (solo volumen):** `AUC = 0.80667` (IC 95 % bootstrap: `[0.68738, 0.90365]`), sensibilidad Youden `0.56667`, especificidad `0.96667`.
+- **Modelo radiómico honesto (test externo):** `AUC = 0.97333` (IC 95 % bootstrap: `[0.93665, 0.99554]`), sensibilidad Youden `0.80`, especificidad `1.00`.
+- **Modelo contaminado con *data leakage*:** `AUC = 1.0` (IC 95 %: `[1.0, 1.0]`) — señal clásica de fuga de datos.
+- **Calibración en terciles (modelo honesto):** tercil Bajo (`pred = 0.1616`, `obs = 0.0`), Medio (`pred = 0.5175`, `obs = 0.5`), Alto (`pred = 0.8148`, `obs = 1.0`).
+:::

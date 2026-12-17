@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "fraccion_kspace_centro": 0.0479,
+  "fraccion_kspace_salto4x": 0.25,
+  "rmse_solo_centro": 0.0473,
+  "rmse_salto_4x": 0.23586
+}

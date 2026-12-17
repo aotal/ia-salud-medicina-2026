@@ -1,0 +1,58 @@
+---
+title: "Práctica 2: Memoria Operativa, ReAct y Grafos Acotados"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo separar la memoria de trabajo, la memoria episódica longitudinal y la memoria procedimental (`@sec-c02-memoria-corto-largo-procedimental`, `@fig-memoria-grafos-acotados` y `@tbl-tres-memorias`).
+2. Qué diferencia a los patrones *ReAct*, *Plan-and-Execute* y *Reflection* (`@sec-c02-patrones-razonamiento-react-plan-reflection`).
+3. Cómo impide un grafo dirigido acotado con presupuesto $B_{\max}$ los bucles infinitos (`@sec-c02-bucles-infinitos-grafos-acotados`, `@fig-grafo-estados-acotado` y `@eq-presupuesto-pasos`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Pizarra, archivador y manual (Bloom 2):** Si un agente conserva en su memoria de trabajo datos de la sesión anterior y al mismo tiempo consulta guías antiguas sin fecha de revisión, ¿qué dos compartimentos de `@tbl-tres-memorias` fallaron y qué consecuencias tendría?
+2. **Riesgo de autocrítica sin fuente externa (Bloom 3):** Según `@sec-c02-patrones-razonamiento-react-plan-reflection`, ¿por qué pedir a un modelo que «revise su propia respuesta» sin consultar una calculadora o documento externo puede reducir la precisión final?
+3. **Presupuesto de pasos y rutas metabólicas (Bloom 1–2):** Comparad la condición $t \le B_{\max}$ de `@eq-presupuesto-pasos` con el control alostérico de una ruta metabólica descrito en `@sec-c02-conexion-ciencias-basicas`.
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Falló el aislamiento de la **memoria de trabajo** (que debe vaciarse al cerrar cada sesión para no mezclar casos) y la actualización controlada de la **memoria procedimental** (que exige protocolos versionados por responsables humanos).
+2. Porque un modelo lingüístico sin verificación externa puede dudar de una respuesta inicialmente correcta al reevaluar probabilidades textuales, sustituyéndola por otra redacción errónea pero verosímil.
+3. Tanto $t \le B_{\max}$ como las enzimas reguladoras por retroalimentación negativa fijan límites cuantitativos que detienen el proceso cuando se supera un umbral o falta un sustrato válido, evitando consumo descontrolado.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre `trazas_grafo_sinteticas.csv` (8 ejecuciones simuladas con tope `B_MAX = 5` y `MAX_REINTENTOS = 2`). Completad los tres `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+python3 lab_actividad.py
+```
+
+- **`# TODO 1` (`evaluar_traza_acotada`):** detectad cuándo `pasos_ejecutados > B_MAX` o `reintentos_misma_herramienta > MAX_REINTENTOS`.
+- **`# TODO 2` (`evaluar_traza_acotada`):** comprobad si la sesión limpió la memoria al cierre y si existía autorización RGPD.
+- **`# TODO 3` (`auditar_trazas`):** contad cuántas trazas superan simultáneamente los tres controles.
+
+::: {.callout-note collapse="true"}
+## Salida de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` con semilla `SEED = 42` se obtiene determinísticamente (`solucion_referencia.json`):
+
+- `total_trazas`: `8`.
+- `trazas_detenidas_por_bucle`: `3` (`TR-002`, `TR-006`, `TR-008`).
+- `fallos_aislamiento_sesion`: `2` (`TR-003`, `TR-008`).
+- `fallos_rgpd_longitudinal`: `2` (`TR-004`, `TR-008`).
+- `trazas_seguras`: `3` (`TR-001`, `TR-005`, `TR-007`).
+:::

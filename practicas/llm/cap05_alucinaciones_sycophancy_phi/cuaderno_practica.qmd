@@ -1,0 +1,60 @@
+---
+title: "Práctica 5: Alucinaciones, Sesgos Lingüísticos y Seguridad Clínica"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo clasificar las cuatro formas principales de fallo de veracidad en LLMs: intrínseca, extrínseca, cita fantasma y complacencia (*sycophancy*) (`@sec-c05-05-alucinaciones-taxonomia-alucinaciones-confabulacio`, `@tbl-taxonomia-alucinaciones` y `@fig-taxonomia-alucinaciones`).
+2. Cómo detecta la entropía semántica cuándo un modelo está confabulando (`@sec-c05-05-alucinaciones-estrategias-mitigacion-deteccion-inc` y `@fig-entropia-semantica`).
+3. Cómo identificar sesgos sociolingüísticos, riesgos de *Shadow AI* bajo el RGPD y el sesgo de automatización en el modelo del «Médico Aumentado» (`@sec-c05-05-alucinaciones-sesgos-sociolinguisticos-representac`, `@fig-sesgos-sociolinguisticos`, `@fig-shadow-ai` y `@fig-medico-aumentado`).
+
+# Preguntas Conceptuales y Detección de Errores (Nivel Grado Inicial)
+
+1. **Clasificación de confabulaciones (Bloom 1–2):** Usando `@tbl-taxonomia-alucinaciones` y `@fig-taxonomia-alucinaciones`, identificad qué tipo de fallo ocurre en cada caso:
+   - a) Una nota indica *"Sin fiebre"* y el resumen generado escribe *"Fiebre de 38 °C"*.
+   - b) Ante la insistencia de un usuario (*«¿Seguro que no hace falta un antibiótico potente?»*), el modelo abandona su recomendación correcta inicial y acaba aceptando recetarlo.
+   - c) El modelo entrega un DOI con formato perfecto que no existe en Crossref ni PubMed.
+2. **Privacidad y *Shadow AI* (Bloom 2–3):** Observad `@fig-shadow-ai`. ¿Por qué copiar la nota real de un paciente (aunque quitéis el nombre, dejando fecha de ingreso, pueblo y enfermedad muy rara) en un chatbot público externo vulnera el RGPD?
+3. **Guía de observación visual (Bloom 1–2):** Revisad `@fig-sesgos-sociolinguisticos` (panel B) y el vídeo `@fig-vid-algorithmic-bias-in-ai-what-it-is-an`. ¿En qué consiste una prueba contrafactual para auditar si un modelo discrimina por sexo, etnia o idioma?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. a) **Alucinación intrínseca** (contradice la fuente directa de entrada); b) **Complacencia o *sycophancy*** (cede ante una premisa errónea del usuario); c) **Cita bibliográfica fantasma** (inventa metadatos verosímiles por patrón estadístico).
+2. Porque la combinación de fecha, localidad y patología rara permite reidentificar a la persona (**Shadow AI** fuera de entorno autorizado), por lo que en docencia e investigación deben usarse solo datos sintéticos o anonimizados rigurosamente.
+3. Consiste en presentar exactamente la misma historia clínica y síntomas cambiando únicamente un descriptor demográfico o lingüístico (Variante A frente a Variante B) y medir si el modelo altera la prioridad clínica o las pruebas solicitadas por encima de su variación aleatoria normal.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis con grupos de respuestas sintéticas, un texto ficticio de prueba y pares contrafactuales simulados (cero personas reales) en `lab_actividad.py`. Completad los tres `# TODO` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`entropia_semantica`):** calculad la entropía en bits de dos escenarios: 5 respuestas con idéntico significado (`[5]`) frente a 5 respuestas repartidas en 4 significados distintos (`[2, 1, 1, 1]`).
+- **`# TODO 2` (`detectar_phi_sintetica`):** cread un filtro previo simple que detecte identificadores simulados (DNI y teléfono ficticios) antes de enviar un texto fuera del hospital.
+- **`# TODO 3` (`tasa_cambio_contrafactual`):** calculad en qué proporción cambia la decisión de triaje al modificar únicamente el descriptor demográfico en 5 pares sintéticos.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` (`SEED = 42`) se obtiene determinísticamente:
+
+- `entropia_coherente_bits`: `0.0` bits (acuerdo total en el significado).
+- `entropia_contradictoria_bits`: `1.9219` bits (alta incertidumbre semántica: señal de alarma de confabulación).
+- `dni_detectado`: `true` y `telefono_detectado`: `true` en el texto ficticio de prueba.
+- `tasa_cambio_contrafactual`: `0.4` ($40\,\%$ de cambio de criterio ante descriptores demográficos distintos).
+:::

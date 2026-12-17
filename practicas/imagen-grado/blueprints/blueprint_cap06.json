@@ -1,0 +1,115 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/06-modelos-vision-lenguaje-multimodales.qmd",
+  "title": "Modelos Visión-Lenguaje y Multimodales en Radiología",
+  "language": "es",
+  "word_count": 1508,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Modelos Visión-Lenguaje y Multimodales en Radiología",
+      "id": "sec-c07-06-modelos-modelos-vision-lenguaje-multimodales"
+    },
+    {
+      "level": 2,
+      "title": "Convergencia semiológica: del signo visual al concepto clínico",
+      "id": "sec-c07-06-modelos-convergencia-semiologica-signo-visua"
+    },
+    {
+      "level": 2,
+      "title": "Alineación contrastiva (lógica CLIP) e isomorfismo ligando-receptor",
+      "id": "sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e"
+    },
+    {
+      "level": 2,
+      "title": "Requisito: Entrenamiento conjunto de codificadores visual y textual",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Diagnóstico *Zero-Shot* y recuperación basada en contenido (CBIR)",
+      "id": "sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b"
+    },
+    {
+      "level": 2,
+      "title": "Grandes Modelos Visión-Lenguaje (LMMs) generativos",
+      "id": "sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms"
+    },
+    {
+      "level": 2,
+      "title": "Aplicaciones avanzadas y mitigación de alucinaciones visuales",
+      "id": "sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Alucinación visual peligrosa en modelos generativos visión-lenguaje",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Nota: Limitaciones inherentes de los sistemas de IA generativa en medicina",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito: Entrenamiento conjunto de codificadores visual y textual",
+      "attrs": ""
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Alucinación visual peligrosa en modelos generativos visión-lenguaje",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Limitaciones inherentes de los sistemas de IA generativa en medicina",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\text{sim}(\\mathbf{v}, \\mathbf{t}) = \\frac{\\mathbf{v} \\cdot \\mathbf{t}}{\\|\\mathbf{v}\\| \\, \\|\\mathbf{t}\\|}"
+  ],
+  "visual_and_table_ids": [
+    "fig-alineacion-contrastiva",
+    "fig-cbir-medical",
+    "fig-convergencia-semiologica",
+    "fig-lmms-arquitectura",
+    "fig-vid-what-is-multimodal-ai-how-llms-proce",
+    "tbl-modelos-vlm"
+  ],
+  "citation_keys": [
+    "Li2023",
+    "Lotfinia2026",
+    "Mall2026",
+    "Radford2021",
+    "Rajendran2027",
+    "Yang2024"
+  ],
+  "key_concepts": [
+    "multimodal",
+    "signo observable",
+    "interpretación clínica",
+    "alineación contrastiva",
+    "CLIP",
+    "dos codificadores paralelos",
+    "codificador visual",
+    "codificador textual",
+    "espacio latente común",
+    "similitud del coseno",
+    "bioquímica y la biología celular",
+    "isomorfismo muy ilustrativo con la interacción ligando-receptor",
+    "límite de esta analogía",
+    "Recuperación de casos basada en contenido (CBIR)",
+    "aplicados a medicina, como",
+    "[@Li2023]",
+    "[@Yang2024] y variantes clínicas de",
+    "proyector visual",
+    "Generación estructurada de informes radiológicos",
+    "Alineación contrastiva (CLIP)",
+    "LMM Generativo (LLaVA-Med / Med-Gemini)"
+  ]
+}

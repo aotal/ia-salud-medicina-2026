@@ -1,0 +1,56 @@
+---
+title: "Práctica 3: Orquestación Multi-Herramienta MCP y Sistemas Multi-Agente"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo estandariza MCP la conexión entre un orquestador, servidores de solo lectura y calculadoras deterministas (`@sec-c03-ampliacion-mcp-orquestacion-multiherramienta`, `@fig-orquestacion-mcp-multiagente` y `@fig-secuencia-orquestacion-mcp`).
+2. Por qué resulta obligatorio delegar cálculos numéricos exactos a herramientas deterministas en lugar de al modelo lingüístico.
+3. Cómo colaboran roles especializados en un sistema multi-agente y por qué deben mostrarse sus discrepancias (`@sec-c03-sistemas-multiagente-mas-a2a` y `@tbl-unico-vs-multiagente`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Adaptador USB-C y contratos tipados (Bloom 2):** Explicad con `@fig-orquestacion-mcp-multiagente` por qué una descripción ambigua de herramienta en MCP puede provocar errores de parámetros, incluso cuando la pasarela de permisos funciona correctamente.
+2. **Separación de cálculo determinista (Bloom 3):** Si un modelo estima una cifra aproximada en texto libre sin llamar a la calculadora MCP, ¿por qué el agente verificador debe rechazar la propuesta aunque la redacción parezca coherente?
+3. **Orquesta frente a agente monolítico (Bloom 1–2):** Comparad `@tbl-unico-vs-multiagente` con la especialización celular descrita en `@sec-c03-conexion-ciencias-basicas`: ¿qué ventaja aporta separar un recuperador de un verificador?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. El modelo elige qué función invocar leyendo las descripciones y esquemas de MCP; si la descripción es ambigua o incompleta, puede enviar parámetros erróneos o seleccionar una herramienta inadecuada.
+2. Porque un modelo lingüístico calcula probabilidades de texto y no aritmética exacta ni umbrales clínicos verificables; delegar cálculos al servidor determinista garantiza trazabilidad y reproducibilidad.
+3. Separar el recuperador (solo lectura con citas) del verificador independiente evita que una única ventana de contexto mezcle instrucciones y permite detectar discrepancias o datos incompletos antes de pasar la propuesta al supervisor humano.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre `solicitudes_mcp_sinteticas.csv` (8 solicitudes simuladas con cálculo determinista frente a estimaciones textuales). Completad los tres `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+python3 lab_actividad.py
+```
+
+- **`# TODO 1` (`calcular_indice_renal_determinista`):** aplicad la fórmula determinista exacta redondeada a 2 decimales.
+- **`# TODO 2` (`dosis_determinista_por_indice`):** devolved `250`, `350` o `500` según los umbrales `35.0` y `60.0`.
+- **`# TODO 3` (`procesar_solicitud_mas`):** detectad cualquier discrepancia entre el agente recuperador y el verificador.
+
+::: {.callout-note collapse="true"}
+## Salida de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` con semilla `SEED = 42` se obtiene determinísticamente (`solucion_referencia.json`):
+
+- `total_solicitudes`: `8`.
+- `errores_calculo_llm_evitados`: `5` (`SOL-001`, `SOL-003`, `SOL-005`, `SOL-006`, `SOL-008`).
+- `casos_escalados_revision_humana`: `6` (`SOL-001`, `SOL-003`, `SOL-004`, `SOL-005`, `SOL-006`, `SOL-008`).
+:::

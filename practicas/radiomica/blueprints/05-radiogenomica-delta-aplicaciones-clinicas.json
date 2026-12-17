@@ -1,0 +1,138 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/radiomica/quarto_book/05-radiogenomica-delta-aplicaciones-clinicas.qmd",
+  "title": "Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas",
+  "language": "es",
+  "word_count": 1593,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas",
+      "id": "sec-c04-05-radiogenomica-radio-genomica-delta-radiomica-aplic"
+    },
+    {
+      "level": 2,
+      "title": "Radio-genómica: la «biopsia virtual» del microambiente y las mutaciones",
+      "id": "sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro"
+    },
+    {
+      "level": 3,
+      "title": "Cáncer de pulmón: `EGFR`, `ALK` e inmunoterapia (`PD-L1` y TILs)",
+      "id": "sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap"
+    },
+    {
+      "level": 2,
+      "title": "Los modelos radiómicos predicen probabilidades, no sustituyen la confirmación molecular",
+      "id": null
+    },
+    {
+      "level": 3,
+      "title": "Neuro-oncología (Glioblastoma): `IDH` y metilación del promotor `MGMT`",
+      "id": "sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met"
+    },
+    {
+      "level": 2,
+      "title": "Delta-Radiómica: seguir la evolución del tumor bajo tratamiento",
+      "id": "sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum"
+    },
+    {
+      "level": 2,
+      "title": "Armonización obligatoria entre escáneres antes de calcular Δ-radiómica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Casos de uso clínico en próstata y mama",
+      "id": "sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama"
+    },
+    {
+      "level": 3,
+      "title": "Cáncer de próstata: reclasificación de lesiones equívocas PI-RADS 3",
+      "id": "sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi"
+    },
+    {
+      "level": 3,
+      "title": "Cáncer de mama: imitadores benignos y respuesta patológica completa",
+      "id": "sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp"
+    },
+    {
+      "level": 2,
+      "title": "Horizonte hacia la integración multi-ómica",
+      "id": "sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om"
+    },
+    {
+      "level": 2,
+      "title": "Validación prospectiva como condición regulatoria para la integración multi-ómica",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Los modelos radiómicos predicen probabilidades, no sustituyen la confirmación molecular",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Armonización obligatoria entre escáneres antes de calcular Δ-radiómica",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Validación prospectiva como condición regulatoria para la integración multi-ómica",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\Delta F_{\\text{rel}} = \\frac{F(t_1) - F(t_0)}{F(t_0)}"
+  ],
+  "visual_and_table_ids": [
+    "fig-delta-radiomica-flujo",
+    "fig-flujo-decision-prostata-pirads3",
+    "fig-flujo-radiogenomica",
+    "fig-integracion-multiomica",
+    "tbl-aplicaciones-clinicas"
+  ],
+  "citation_keys": [
+    "Aerts2014",
+    "Flaiban2025",
+    "Hua2026",
+    "Kocak2025",
+    "Kocher2020",
+    "Li2021",
+    "Li2022",
+    "Liu2019a",
+    "Liu2023",
+    "Mei2018",
+    "Pozzi2026",
+    "Sasaki2019"
+  ],
+  "key_concepts": [
+    "radio-genómica",
+    "`EGFR`",
+    "`ALK`",
+    "inmunoterapia",
+    "linfocitos T citotóxicos (TILs, especialmente células `CD8+`)",
+    "`PD-L1`",
+    "Metilación del promotor `MGMT`",
+    "delta-radiómica",
+    "glioblastoma",
+    "cáncer de pulmón",
+    "SBRT",
+    "Pseudoprogresión / Radionecrosis",
+    "Recidiva o progresión tumoral real",
+    "PI-RADS v2.1",
+    "PI-RADS 3 representa una «zona gris» indeterminada",
+    "quimioterapia neoadyuvante",
+    "respuesta patológica completa (pCR)",
+    "Pulmón (`EGFR`, `PD-L1`/TILs)",
+    "Glioblastoma (`IDH`, `MGMT`, AI-RANO)",
+    "Próstata (PI-RADS 3)",
+    "Mama (neoadyuvancia)",
+    "integración multi-ómica",
+    "Radiómica (escala macroscópica del órgano y hábitats)",
+    "Datos clínicos longitudinales"
+  ]
+}

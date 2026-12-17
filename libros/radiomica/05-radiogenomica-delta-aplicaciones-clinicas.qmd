@@ -1,0 +1,152 @@
+# Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas {#sec-c04-05-radiogenomica-radio-genomica-delta-radiomica-aplic}
+
+Una vez comprendido cómo se extraen, estandarizan y auditan los biomarcadores cuantitativos, surge la pregunta decisiva para cualquier estudiante de Medicina: **¿en qué escenarios clínicos concretos aporta la radiómica información que cambie el manejo del paciente?** A diferencia de una biopsia invasiva —que obtiene apenas un fragmento milimétrico de un único punto del tumor en un momento aislado—, la imagen médica observa el **tumor completo en tres dimensiones y de forma repetida a lo largo del tiempo** sin pinchar al paciente [@Aerts2014; @Liu2023].
+
+## Radio-genómica: la «biopsia virtual» del microambiente y las mutaciones {#sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro}
+
+La **radio-genómica** estudia la asociación entre los patrones cuantitativos visibles en la imagen médica (el fenotipo radiológico) y las alteraciones moleculares o inmunológicas del tejido (el genotipo y el transcriptoma) [@Liu2023]. Su meta no es reemplazar la biología molecular cuando se dispone de tejido, sino ofrecer una «biopsia virtual» no invasiva que oriente decisiones cuando biopsiar es arriesgado, cuando el tumor es inaccesible o cuando sospechamos heterogeneidad entre distintas metástasis (véase @fig-flujo-radiogenomica).
+
+::: {#fig-flujo-radiogenomica .column-body-outset}
+```{mermaid}
+graph LR
+    subgraph Imagen_Medica ["Imagen Médica (Fenotipo)"]
+        A[TAC / RM] --> B[Segmentación de ROI]
+        B --> C["Extracción de Características\n(Textura, Forma, Intensidad)"]
+    end
+    subgraph Analisis_Radiomico ["Modelos Computacionales"]
+        C --> D{Firmas Radiómicas}
+        D -->|Entrenamiento/Validación| E[Correlación Genómica]
+    end
+    subgraph Biopsia_Virtual ["Salidas Clínicas (Genotipo)"]
+        E --> F[Estado EGFR / ALK]
+        E --> G[Expresión PD-L1 / TILs]
+        E --> H[Metilación MGMT / IDH]
+    end
+    style Imagen_Medica fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Analisis_Radiomico fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style Biopsia_Virtual fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+```
+
+Flujo conceptual de la radio-genómica: desde la imagen médica cuantitativa hasta la inferencia de biomarcadores moleculares (biopsia virtual).
+:::
+
+### Cáncer de pulmón: `EGFR`, `ALK` e inmunoterapia (`PD-L1` y TILs) {#sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap}
+
+::: {.callout-caution}
+## Los modelos radiómicos predicen probabilidades, no sustituyen la confirmación molecular
+
+Verificar siempre el resultado de la firma radiómica frente al ensayo molecular estándar (NGS o PCR) antes de iniciar una terapia dirigida. Un falso negativo radiómico puede privar al paciente de un tratamiento altamente eficaz, y un falso positivo puede exponerle a toxicidad indeseada sin beneficio real.
+:::
+
+En el adenocarcinoma pulmonar, identificar mutaciones accionables como **`EGFR`** o reordenamientos **`ALK`** determina si el paciente puede recibir terapias dirigidas orales altamente eficaces. Diversos estudios demuestran que los tumores con mutación `EGFR` tienden a mostrar patrones texturales distintivos en TC (como componentes en vidrio deslustrado mezclados con áreas sólidas y menor heterogeneidad necrótica central en estadios tempranos), capturados por firmas radiómicas que complementan la sospecha clínica antes o cuando falta muestra genética suficiente [@Mei2018; @Liu2023].
+
+En paralelo, la revolución de la **inmunoterapia** (inhibidores de puntos de control inmunitario como anti-PD-1 / anti-PD-L1) exige saber si el microambiente tumoral está «inflamado» —es decir, infiltrado por **linfocitos T citotóxicos (TILs, especialmente células `CD8+`)**— o si es un «desierto inmunitario» que apenas responderá al fármaco. La radiómica permite inferir de forma no invasiva patrones de textura asociados tanto con la densidad de infiltrado inmunitario (linfocitos y macrófagos asociados al tumor) como con la expresión de **`PD-L1`**, ayudando a estratificar qué pacientes obtendrán mayor beneficio de la inmunoterapia [@Liu2023; @Li2022].
+
+### Neuro-oncología (Glioblastoma): `IDH` y metilación del promotor `MGMT` {#sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met}
+
+En los gliomas difusos y el glioblastoma, dos marcadores moleculares gobiernan el pronóstico y el tratamiento desde la clasificación moderna de la OMS:
+
+- **Estado mutacional de `IDH` (*isocitrato deshidrogenasa*):** en bioquímica celular, la mutación de `IDH` produce un oncometabolito (2-hidroxiglutarato) que altera la epigenética y frena en parte la angiogénesis explosiva frente al glioblastoma `IDH` *wild-type*. En RM multiparamétrica, los gliomas `IDH`-mutados suelen exhibir bordes mejor definidos, menor realce anular necrótico y patrones texturales más uniformes, lo que permite estimar el estado `IDH` de forma no invasiva antes de la resección quirúrgica [@Liu2023; @Kocher2020].
+- **Metilación del promotor `MGMT`:** la enzima MGMT repara el daño causado por la quimioterapia con temozolomida en el ADN tumoral; cuando su promotor está metilado (silenciado), la célula tumoral no puede reparar ese daño y responde mejor al fármaco. Los modelos radiómicos sobre RM preoperatoria extraen diferencias sutiles de textura en el componente realzante y en el edema peritumoral que ayudan a predecir la metilación de `MGMT` y la supervivencia global [@Sasaki2019; @Li2022].
+
+## Delta-Radiómica: seguir la evolución del tumor bajo tratamiento {#sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum}
+
+Mientras que la radiómica clásica toma una «foto fija» antes de empezar la terapia, la **delta-radiómica** ($\Delta$-radiómica) mide **cómo cambia la textura del mismo tumor entre dos o más momentos del tratamiento** (por ejemplo, antes y durante las primeras semanas de radioterapia, o tras inmunoterapia) [@Kocher2020; @Kocak2025]:
+
+$$
+\Delta F_{\text{rel}} = \frac{F(t_1) - F(t_0)}{F(t_0)}
+$$
+
+donde $F(t_0)$ es una característica radiómica basal y $F(t_1)$ es esa misma característica medida tras iniciar la terapia (idealmente tras comprobar estabilidad longitudinal y armonización entre escáneres). Su valor clínico brilla al resolver uno de los dilemas más angustiosos de la oncología moderna: **distinguir la pseudoprogresión o radionecrosis de la recidiva tumoral real**.
+
+Cuando un paciente con **glioblastoma** tratado con radioquimioterapia o un paciente con **cáncer de pulmón** tratado con radioterapia estereotáxica corporal (**SBRT**) presenta un aparente aumento del tamaño o del realce con contraste en el control de imagen, el ojo clínico suele dudar entre dos escenarios opuestos:
+
+- **Pseudoprogresión / Radionecrosis:** inflamación intensa, respuesta inmunitaria eficaz o daño vascular benigno inducido por la radiación; requiere mantener la calma y tratamiento sintomático, evitando cambiar erróneamente de línea terapéutica o reintervenir sin necesidad.
+- **Recidiva o progresión tumoral real:** células neoplásicas activas que vuelven a proliferar y exigen cambiar de estrategia terapéutica de inmediato.
+
+Al analizar los cambios seriados de textura en RM multiparamétrica o TC —donde la proliferación celular densa altera la entropía, el contraste local y la heterogeneidad espacial de forma distinta a la necrosis inflamatoria—, la delta-radiómica mejora de manera significativa la diferenciación entre radionecrosis y progresión real respecto a la medición simple del diámetro [@Kocak2025; @Kocher2020] (véase @fig-delta-radiomica-flujo).
+
+::: {#fig-delta-radiomica-flujo .column-body-outset}
+```{mermaid}
+flowchart TD
+    A[Escaneo basal t0] --> B[Extracción de características F t0]
+    C[Escaneo de seguimiento t1] --> D[Extracción de características F t1]
+    B & D --> E[Armonización de escáneres y protocolos]
+    E --> F["Cálculo de ΔF_rel = (F t1 - F t0) / F t0"]
+    F --> G{Análisis de cambios texturales}
+    G -->|Cambios compatibles con inflamación/necrosis| H[Pseudoprogresión / Radionecrosis]
+    G -->|Cambios compatibles con proliferación celular| I[Recidiva o progresión tumoral real]
+    H --> J[Mantener tratamiento y vigilancia]
+    I --> K[Cambiar estrategia terapéutica]
+```
+
+Flujo de trabajo de la delta-radiómica para la diferenciación entre pseudoprogresión/radionecrosis y progresión tumoral real.
+:::
+
+::: {.callout-caution}
+## Armonización obligatoria entre escáneres antes de calcular Δ-radiómica
+
+Asegurar que los escáneres, protocolos y parámetros de adquisición sean comparables entre $t_0$ y $t_1$. Las variaciones de hardware y secuencia introducen deriva no biológica que puede falsear la detección de cambios texturales y llevar a una reclasificación errónea entre radionecrosis y progresión tumoral.
+:::
+
+## Casos de uso clínico en próstata y mama {#sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama}
+
+Dos órganos en los que la biopsia repetida o la sobretratamiento tienen un impacto directo en la calidad de vida ilustran el potencial práctico de la radiómica:
+
+### Cáncer de próstata: reclasificación de lesiones equívocas PI-RADS 3 {#sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi}
+
+En la resonancia magnética multiparamétrica o biparamétrica de próstata, el sistema **PI-RADS v2.1** clasifica las lesiones del $1$ al $5$. Mientras que las categorías $1$–$2$ sugieren benignidad y las $4$–$5$ indican alta sospecha de cáncer clínicamente significativo, la categoría **PI-RADS 3 representa una «zona gris» indeterminada**: muchos varones con PI-RADS 3 se someten a biopsias prostáticas invasivas —con riesgo de infección, sangrado y ansiedad— que finalmente resultan negativas o detectan tumores indolentes. La radiómica aplicada sobre las secuencias T2 y difusión (ADC) dentro de la lesión PI-RADS 3 cuantifica la microarquitectura glandular y la restricción celular para **reclasificar qué lesiones equívocas albergan realmente cáncer significativo** (grado ISUP $\ge 2$) y cuáles pueden vigilarse sin biopsia inmediata [@Li2021; @Hua2026] (véase @fig-flujo-decision-prostata-pirads3).
+
+::: {#fig-flujo-decision-prostata-pirads3 .column-body-outset}
+```{mermaid}
+graph TD
+    A[Paciente con Lesión PI-RADS 3] --> B[RM Multiparamétrica: T2 y Difusión/ADC]
+    B --> C[Análisis Radiómico: Microarquitectura y Restricción Celular]
+    C --> D{Reclasificación del Riesgo}
+    D -->|Alta Probabilidad| E["Cáncer Significativo (ISUP ≥ 2)"]
+    D -->|Baja Probabilidad| F[Lesión Indolente/Benigna]
+    E --> G[Biopsia Prostática Guiada]
+    F --> H["Vigilancia Activa (Evitar Biopsia Invasiva)"]
+    style A fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style D fill:#fff2cc,stroke:#d6b656,stroke-width:2px
+    style E fill:#f8cecc,stroke:#b85450,stroke-width:2px
+    style F fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+    style G fill:#f8cecc,stroke:#b85450,stroke-width:2px
+    style H fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+```
+
+Flujo de decisión clínica asistido por radiómica para la reclasificación de lesiones equívocas PI-RADS 3 en RM de próstata.
+:::
+
+### Cáncer de mama: imitadores benignos y respuesta patológica completa {#sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp}
+
+En la mama, lesiones benignas como los fibroadenomas complejos o cambios fibroquísticos focales pueden imitar carcinomas en RM dinámica con contraste, provocando biopsias innecesarias. Además, en pacientes con carcinoma de mama localmente avanzado que reciben **quimioterapia neoadyuvante** (antes de la cirugía), saber con antelación quién alcanzará una **respuesta patológica completa (pCR)** —desaparición total de tumor infiltrante viable en la pieza quirúrgica— permite personalizar la intensidad quirúrgica y evitar toxicidad inútil. Modelos multicéntricos que combinan características texturales intratumorales y de la región peritumoral inmediata en RM multiparamétrica basal y de seguimiento precoz han mostrado capacidad predictiva sólida de la pCR frente a modelos puramente clínicos [@Liu2019a; @Flaiban2025].
+
+| Dominio clínico | Modalidad principal | Pregunta clínica que resuelve | Ejemplo de aporte radiómico |
+| :--- | :--- | :--- | :--- |
+| **Pulmón (`EGFR`, `PD-L1`/TILs)** | TC torácica | ¿Qué perfil molecular/inmunitario predomina sin biopsia repetida? | Diferenciación no invasiva de `EGFR` y estimación de infiltrado linfocitario `CD8+` [@Mei2018; @Liu2023] |
+| **Glioblastoma (`IDH`, `MGMT`, AI-RANO)** | RM multiparamétrica | ¿Mutación `IDH` / metilación `MGMT`? ¿Radionecrosis o recidiva? | Clasificación molecular basal y delta-radiómica longitudinal post-tratamiento [@Sasaki2019; @Kocak2025] |
+| **Próstata (PI-RADS 3)** | RM T2 + difusión (ADC) | ¿Biopsiar o vigilar una lesión indeterminada PI-RADS 3? | Reducción de biopsias innecesarias discriminando tumores ISUP $\ge 2$ [@Li2021; @Hua2026] |
+| **Mama (neoadyuvancia)** | RM dinámica con contraste | ¿Alcanzará respuesta patológica completa (pCR) tras quimioterapia? | Predicción precoz combinando textura intratumoral y anillo peritumoral [@Liu2019a; @Flaiban2025] |
+
+: Síntesis de aplicaciones clínicas representativas de la radio-genómica y la delta-radiómica en oncología {#tbl-aplicaciones-clinicas}
+
+## Horizonte hacia la integración multi-ómica {#sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om}
+
+Ninguna prueba aislada contiene toda la verdad de una enfermedad tan compleja como el cáncer. El futuro cercano de la oncología computacional avanza hacia la **integración multi-ómica**, uniendo datos generados a distintas escalas espaciales y moleculares [@Flaiban2025; @Liu2023]:
+
+- **Radiómica (escala macroscópica del órgano y hábitats):** fotografía tridimensional completa del tumor primario, las metástasis y el estroma peritumoral en cada visita.
+- **Patómica (*Pathomics*, escala microscópica celular):** cuantificación automatizada de morfología nuclear, mitosis y arquitectura del estroma sobre láminas histológicas digitalizadas (*Whole Slide Imaging*).
+- **Genómica y biopsia líquida (*ctDNA*):** secuenciación de mutaciones en tejido y seguimiento dinámico del ADN tumoral circulante en sangre periférica.
+- **Datos clínicos longitudinales:** edad, comorbilidades, función orgánica y tratamientos previos.
+
+Al fusionar estas cuatro fuentes mediante modelos multimodales bien calibrados y auditados, el médico dispondrá de un retrato biológico coherente desde el gen hasta el vóxel, manteniendo siempre la validación clínica prospectiva y la decisión humana en el centro del cuidado del paciente [@Flaiban2025; @Pozzi2026] (véase @fig-integracion-multiomica).
+
+![Integración multi-ómica en oncología computacional: fusión de radiómica, patómica, genómica/ctDNA y datos clínicos longitudinales en un modelo multimodal para construir un retrato biológico coherente desde el gen hasta el vóxel.](images/fig-integracion-multiomica.png){#fig-integracion-multiomica .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Validación prospectiva como condición regulatoria para la integración multi-ómica
+
+Los modelos multi-ómicos que aspiren a uso clínico requieren ensayos prospectivos y cumplimiento del marco MDR / FDA SaMD. La fusión de radiómica, patómica, genómica y datos clínicos multiplica el espacio de sobreajuste; sin validación externa independiente, el riesgo de decisiones automatizadas erróneas crece de forma no lineal.
+:::
+

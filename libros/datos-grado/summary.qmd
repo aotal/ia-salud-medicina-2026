@@ -1,0 +1,15 @@
+# Síntesis Integradora para Futuros Médicos {.unnumbered}
+
+Al completar estos seis capítulos de **Auscultar el Dato Clínico**, habéis recorrido todo el ciclo fundacional que convierte una huella asistencial heterogénea en un dato sanitario seguro, trazable y listo para la ciencia médica: desde el archivo hospitalario y la legislación europea hasta la limpieza estadística y la anotación experta.
+
+## Cinco Ideas Clave para Llevar a la Práctica {.unnumbered}
+
+1. **El volumen sin gobernanza genera ruido, no conocimiento:** un hospital con petabytes de datos sucios sufre el síndrome DRIP. Aplicar los principios FAIR, documentar las cohortes mediante *Datasheets* y mantener el linaje del dato es tan indispensable como rotular correctamente una muestra biológica.
+2. **Cada tipo de dato exige una arquitectura y un estándar propios:** la historia clínica combina tablas estructuradas, narrativa libre, archivos DICOM jerárquicos y señales bioeléctricas continuas; conectar esa diversidad requiere estándares como HL7 FHIR y OMOP CDM junto a bases SQL, NoSQL, de grafos o vectoriales elegidas según la tarea.
+3. **Seudonimizar no es anonimizar:** cambiar un nombre por un código mantiene el dato bajo el ámbito del RGPD. Proteger de verdad al paciente exige evaluar cuasi-identificadores (*k*-anonimato), auditar cabeceras DICOM PS 3.15 Anexo E y respetar los marcos de uso primario y secundario del EHDS.
+4. **La calidad metodológica evita espejismos peligrosos:** confundir una emergencia real con un error de tecleo, imputar sin analizar si la ausencia es MNAR o mezclar visitas del mismo paciente entre entrenamiento y prueba (*data leakage*) arruina cualquier modelo antes de empezar, igual que entrenar sobre proxies económicos sesgados como en el caso Obermeyer.
+5. **El criterio médico sigue siendo irremplazable en la etiqueta:** detrás de cada algoritmo fiable hay médicos que acuerdan definiciones (Kappa de Cohen, consenso Delphi), enlazan síntomas con ontologías como SNOMED CT y supervisan mediante *Active Learning* los casos más dudosos.
+
+## Prácticas Guiadas y Mini-Laboratorios {.unnumbered}
+
+En la carpeta `practicas/` del proyecto disponéis de seis cuadernos de actividades y seis mini-laboratorios Python guiados con semilla `SEED = 42`, construidos exclusivamente sobre **cohortes sintéticas libres de datos reales de pacientes** para que practiquéis paso a paso sin necesidad de experiencia previa programando.

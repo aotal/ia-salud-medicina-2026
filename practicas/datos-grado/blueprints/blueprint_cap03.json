@@ -1,0 +1,154 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/03-etica-ley-privacidad-registros.qmd",
+  "title": "Ética, Ley, Privacidad y Registros Sanitarios",
+  "language": "es",
+  "word_count": 2052,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Ética, Ley, Privacidad y Registros Sanitarios",
+      "id": "sec-c04-03-etica-etica-ley-privacidad-registros-sanit"
+    },
+    {
+      "level": 2,
+      "title": "De la carpeta de papel a la inteligencia distribuida",
+      "id": "sec-c04-03-etica-carpeta-papel-a-inteligencia-distrib"
+    },
+    {
+      "level": 2,
+      "title": "Marco legal: el RGPD sanitario frente a HIPAA",
+      "id": "sec-c04-03-etica-marco-legal-rgpd-sanitario-frente-a"
+    },
+    {
+      "level": 2,
+      "title": "Requisito legal previo: cumplimiento del RGPD para datos de salud",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Requisito legal previo: cumplimiento de HIPAA para datos de salud en EE.UU.",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Seudonimización, anonimización, *k*-anonimato y privacidad diferencial",
+      "id": "sec-c04-03-etica-seudonimizacion-anonimizacion-k-anon"
+    },
+    {
+      "level": 2,
+      "title": "Confusión peligrosa: seudonimización vs. anonimización",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Requisito técnico previo: desidentificación de imágenes DICOM",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Casos reales de re-identificación: Gobernador Weld y Medicare Australia",
+      "id": "sec-c04-03-etica-casos-reales-re-identificacion-gober"
+    },
+    {
+      "level": 2,
+      "title": "Ejemplo histórico: re-identificación mediante cuasi-identificadores",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Silos, etiquetas de seguridad y gestión dinámica del consentimiento",
+      "id": "sec-c04-03-etica-silos-etiquetas-seguridad-gestion-di"
+    },
+    {
+      "level": 2,
+      "title": "Ejemplo práctico: gestión dinámica del consentimiento con FHIR",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El futuro europeo: el Espacio Europeo de Datos de Salud (EHDS)",
+      "id": "sec-c04-03-etica-futuro-europeo-espacio-europeo-datos"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito legal previo: cumplimiento del RGPD para datos de salud",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito legal previo: cumplimiento de HIPAA para datos de salud en EE.UU.",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Confusión peligrosa: seudonimización vs. anonimización",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito técnico previo: desidentificación de imágenes DICOM",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Ejemplo histórico: re-identificación mediante cuasi-identificadores",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Ejemplo práctico: gestión dinámica del consentimiento con FHIR",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-ehds-diagrama-completo",
+    "fig-gestion-consentimiento-fhir",
+    "fig-privacidad-tecnicas",
+    "fig-rgpd-hipaa-comparison",
+    "fig-vid-3-5-safeguarding-health-data-hipaa-g",
+    "fig-vid-pii-safety-for-ai-datasets-sql-lab-d",
+    "tbl-privacidad-tecnicas"
+  ],
+  "citation_keys": [
+    "ElEmam2008",
+    "Hussein2024",
+    "Murgia2025",
+    "SWEENEY2002"
+  ],
+  "key_concepts": [
+    "inteligencia distribuida y los espacios de datos federados",
+    "confidencialidad",
+    "beneficencia y progreso científico",
+    "Reglamento General de Protección de Datos (RGPD / GDPR)",
+    "categorías especiales de datos personales",
+    "Artículo 9 (Categorías especiales de datos)",
+    "Artículo 89 (Garantías para investigación científica)",
+    "Considerando 26 (Recital 26 — Criterio de anonimización)",
+    "deja de aplicarse",
+    "anónima",
+    "exige eliminar explícitamente",
+    "Seudonimización",
+    "Atención",
+    "sigue siendo un dato personal",
+    "Anonimización basada en riesgo",
+    "cuasi-identificadores",
+    "$k$ pacientes indistinguibles",
+    "Privacidad diferencial",
+    "ruido aleatorio controlado",
+    "DICOM PS 3.15 Anexo E",
+    "El caso del Gobernador William Weld (Massachusetts, 1997)",
+    "El caso de Medicare Australia (2016)",
+    "silos de datos",
+    "Gestión dinámica del consentimiento mediante `FHIR Consent`",
+    "Uso primario"
+  ]
+}

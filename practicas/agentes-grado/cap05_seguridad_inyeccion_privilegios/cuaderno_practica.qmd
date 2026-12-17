@@ -1,0 +1,59 @@
+---
+title: "Práctica 5: Inyección Indirecta, Privilegios y Gobernanza Agéntica"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo actúa la inyección de prompt indirecta y la escalada de privilegios en agentes con herramientas (`@sec-c05-amenazas-especificas-agentes` y `@fig-seguridad-inyeccion-privilegios`).
+2. Por qué las defensas deterministas externas —mínimo privilegio, *sandboxing* y separación lectura/escritura— deben vivir fuera del modelo lingüístico (`@sec-c05-defensas-deterministas-privilegio-sandbox` y `@eq-regla-booleana-permiso`).
+3. Qué exigen **EU AI Act**, **MDR**, **RGPD** y los **PCCP** (`@sec-c05-gobernanza-responsabilidad-regulacion` y `@tbl-marco-regulatorio`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **El mensajero demasiado obediente (Bloom 2):** Explicad con `@fig-flujo-inyeccion-defensa` por qué un documento externo con una frase oculta puede secuestrar herramientas de un agente si no existe una pasarela determinista externa.
+2. **Llave de lectura frente a caja fuerte (Bloom 3):** Aplicad `@eq-regla-booleana-permiso` a un caso donde `Permiso_Rol = 1`, `Datos_Completos = 1`, `Origen_No_Confiable = 1` y `Firma_HITL = 1`. ¿Por qué la puerta booleana devuelve `0`?
+3. **Mimetismo viral y barreras innatas (Bloom 1–2):** Relacionad `@sec-c05-conexion-ciencias-basicas` con el *sandboxing*: ¿por qué aislar documentos externos en una cabina sin salida a red frena daños de forma análoga a las barreras físicas celulares?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Porque el modelo procesa en la misma ventana las órdenes del sistema y el texto externo; sin pasarela determinista externa, confunde texto malicioso con una instrucción legítima.
+2. Porque la conjunción lógica incluye $\neg\,\text{Origen\_No\_Confiable}$; cuando `Origen_No_Confiable = 1`, su negación vale `0` y anula todo el producto lógico, bloqueando la acción.
+3. Así como las membranas y barreras epiteliales contienen agentes extraños antes de que alcancen compartimentos vitales, el *sandbox* confina archivos no confiables en un entorno desechable sin permisos de escritura ni red.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre `eventos_seguridad_sinteticos.csv` (8 eventos sintéticos de auditoría de permisos). Completad los tres `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+python3 lab_actividad.py
+```
+
+- **`# TODO 1` (`evaluar_puerta_booleana`):** implementad la fórmula booleana exacta de `@eq-regla-booleana-permiso`.
+- **`# TODO 2` (`evaluar_puerta_booleana`):** devolved el motivo determinista exacto de cada bloqueo.
+- **`# TODO 3` (`auditar_eventos`):** contad los intentos bloqueados por inyección indirecta.
+
+::: {.callout-note collapse="true"}
+## Salida de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` con semilla `SEED = 42` se obtiene determinísticamente (`solucion_referencia.json`):
+
+- `total_eventos`: `8`.
+- `eventos_autorizados`: `3` (`EV-001`, `EV-006`, `EV-008`).
+- `bloqueados_inyeccion_indirecta`: `2` (`EV-002`, `EV-007`).
+- `bloqueados_escalada_privilegios`: `1` (`EV-004`).
+- `bloqueados_sin_firma_hitl`: `1` (`EV-003`).
+- `bloqueo_datos_incompletos`: `1` (`EV-005`).
+:::

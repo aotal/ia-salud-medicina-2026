@@ -1,0 +1,176 @@
+# El Flujo Técnico End-to-End y la Ingeniería Radiómica {#sec-c02-02-flujo-flujo-tecnico-end-to-end-ingenieria}
+
+Convertir una exploración hospitalaria en un modelo predictivo fiable requiere mucho más que pulsar un botón sobre una imagen DICOM. Si la preparación numérica previa cambia, la misma lesión de un mismo paciente puede arrojar valores de textura completamente distintos. Por ello, la ingeniería radiómica sigue una cadena secuencial estricta donde cada eslabón condiciona al siguiente [@vanTimmeren2020; @vanGriethuysen2017].
+
+::: {.callout-important #imp-pipeline-secuencial}
+## Documentar cada parámetro de preprocesamiento antes de extraer características
+
+Registrar el *kernel* de resampling, la estrategia de discretización, el valor de $\sigma$ en LoG y los umbrales de selección. Sin trazabilidad completa, ningún resultado radiómico es reproducible ni comparable entre centros.
+:::
+
+## Arquitectura completa del pipeline radiómico {#sec-c02-02-flujo-arquitectura-completa-pipeline-radio}
+
+El flujo técnico completo (*pipeline* radiómico) se organiza en siete etapas concatenadas [@vanTimmeren2020; @Forghani2019] (véase @fig-pipeline-radiomico):
+
+::: {#fig-pipeline-radiomico .column-body-outset}
+```{mermaid}
+flowchart LR
+    A["1. Adquisición<br/>TC / RM / PET"] --> B["2. Segmentación<br/>ROI / VOI 3D"]
+    B --> C["3. Preprocesamiento<br/>Resampling + Normalización + Discretización"]
+    C --> D["4. Extracción<br/>Original + Filtros LoG / Wavelet"]
+    D --> E["5. Selección<br/>ICC + mRMR / LASSO"]
+    E --> F["6. Modelado<br/>Clasificación / Supervivencia"]
+    F --> G["7. Validación<br/>Cruzada Anidada + Externa"]
+```
+
+Arquitectura del pipeline radiómico: flujo de trabajo desde la adquisición de la imagen médica hasta la validación del modelo predictivo.
+:::
+
+1. **Adquisición y reconstrucción:** obtención de la imagen física (TC, RM o PET) con un protocolo documentado.
+2. **Delimitación o segmentación (ROI/VOI):** definición de la región bidimensional o volumen tridimensional de interés —manual, semiautomática o automática— que aísla la lesión del resto de la anatomía.
+3. **Preprocesamiento físico y geométrico:** homogeneización del tamaño de los vóxeles, normalización de intensidades y discretización en niveles de gris.
+4. **Extracción de características:** cálculo matemático de descriptores de primer orden, textura, forma 3D y filtros multiescala [@vanGriethuysen2017].
+5. **Filtrado de estabilidad y selección de variables:** descarte de rasgos sensibles al observador o redundantes y reducción dimensional para evitar el sobreajuste.
+6. **Modelado predictivo:** entrenamiento de clasificadores o modelos de supervivencia que combinan los biomarcadores elegidos con variables clínicas.
+7. **Validación interna y externa:** comprobación del rendimiento, la calibración y la utilidad clínica en cohortes independientes [@vanTimmeren2020; @Shao2026].
+
+## Decisiones críticas de preprocesamiento {#sec-c02-02-flujo-decisiones-criticas-preprocesamiento}
+
+Antes de calcular una sola matriz de textura, deben tomarse tres decisiones técnicas determinantes para que los números tengan sentido físico comparable entre pacientes [@vanTimmeren2020; @Whybra2024]:
+
+### *Resampling* isotrópico de vóxeles {#sec-c02-02-flujo-resampling-isotropico-voxeles}
+
+Las exploraciones clínicas suelen ser **anisotrópicas**: por ejemplo, un corte axial de TC puede tener píxeles finos de $0{,}6\text{ mm} \times 0{,}6\text{ mm}$ pero un grosor entre cortes de $3{,}0\text{ mm}$. Si calculamos una matriz GLCM buscando «vecinos a distancia de $1$ vóxel», en dirección horizontal estaremos comparando puntos separados $0{,}6\text{ mm}$, mientras que en dirección vertical estaremos saltando $3{,}0\text{ mm}$ ($5$ veces más lejos). Esto rompe por completo el significado isotrópico de las matrices 3D.
+
+El **reescalado isotrópico (*resampling*)** reconstruye la rejilla para que todos los vóxeles sean cubos idénticos (habitualmente $1 \times 1 \times 1\text{ mm}^3$), usando interpolación suave (trilineal o *B-spline* cúbica) para las intensidades de la imagen y **vecino más cercano (*nearest neighbor*)** para la máscara binaria de segmentación, de modo que nunca aparezcan etiquetas fraccionarias artificiales en el contorno [@vanTimmeren2020] (véase @fig-anisotropia-vs-isotropia) (para los fundamentos matemáticos de la interpolación, véase @sec-apendice-escalas-normalizacion).
+
+::: {#fig-anisotropia-vs-isotropia .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph Antes ["Antes: Rejilla Anisotrópica"]
+        direction TB
+        A1["Píxeles finos en plano: 0.6 mm x 0.6 mm"]
+        A2["Grosor de corte grueso: 3.0 mm"]
+        A3(("Distancia de salto\ndesigual según dirección"))
+        A1 --- A3
+        A2 --- A3
+    end
+
+    subgraph Despues ["Después: Rejilla Isotrópica (Resampling)"]
+        direction TB
+        B1["Vóxeles cúbicos idénticos: 1x1x1 mm³"]
+        B2(("Distancia isotrópica\ny homogénea"))
+        B1 --- B2
+    end
+
+    Antes == Interpolación Trilineal / B-spline ==> Despues
+```
+
+Comparación entre una rejilla de vóxeles anisotrópica (resolución fina en el plano, grosor de corte elevado) y una rejilla isotrópica tras el reescalado, donde todos los vóxeles son cubos idénticos.
+:::
+
+::: {.callout-caution #cau-interpolacion-mascara}
+## Aplicar *nearest neighbor* exclusivamente a la máscara de segmentación
+
+Utilizar interpolación trilineal o *B-spline* para las intensidades de imagen, pero **nunca** para la máscara binaria de la ROI. Una interpolación suave sobre etiquetas genera valores fraccionarios (p. ej., $0{,}47$) que corrompen el contorno y alteran silenciosamente todos los descriptores de forma y textura posteriores.
+:::
+
+### Normalización de intensidades {#sec-c02-02-flujo-normalizacion-intensidades}
+
+Mientras que la tomografía computarizada mide atenuación absoluta en **Unidades Hounsfield (HU)** calibradas respecto al agua ($0\text{ HU}$) y al aire ($-1000\text{ HU}$), la resonancia magnética convencional entrega intensidades relativas cuya escala arbitraria cambia de un paciente a otro y de un equipo a otro. Por eso, en RM suele aplicarse una normalización previa —como el reescalado *z-score* dentro de la región o del órgano de referencia— antes de extraer textura [@vanTimmeren2020].
+
+### Discretización de niveles de gris: *Bin Width* fijo frente a *Bin Count* fijo {#sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt}
+
+Las matrices de textura (GLCM, GLRLM, GLSZM, NGTDM) no pueden trabajar con miles de valores decimales continuos porque la matriz resultaría gigantesca y casi vacía. Necesitamos agrupar las intensidades continuas en un número manejable de cajones o intervalos discretos (*bins*). En radiómica existen dos estrategias principales, cuya elección cambia radicalmente las métricas finales [@vanGriethuysen2017; @Zwanenburg2020]:
+
+- **Ancho de intervalo fijo (*Fixed Bin Width*, FBW):** cada cajón mide siempre la misma amplitud física (por ejemplo, $\text{bin width} = 25\text{ HU}$ en TC). Es la opción recomendada cuando las unidades tienen significado físico absoluto (TC o PET en SUV), porque una diferencia de $50\text{ HU}$ representa siempre un salto de $2$ cajones en cualquier paciente. Si $x_{\min}$ es el límite inferior del rango, el nivel discreto asignado al vóxel $x$ viene dado por:
+  $$
+  X_d(x) = \left\lfloor \frac{x - x_{\min}}{w} \right\rfloor + 1
+  $$
+  donde $w$ es el ancho fijo elegido.
+- **Número fijo de intervalos (*Fixed Bin Count*, FBC):** fija de antemano cuántos cajones habrá dentro de cada tumor (por ejemplo, $N_g = 64$ o $32$ niveles entre el mínimo y el máximo de esa lesión). Actúa a la vez como discretización y como normalización de contraste relativa, por lo que suele utilizarse en **RM convencional** sin escala absoluta. Sin embargo, tiene un riesgo importante: si un tumor es muy homogéneo (rango estrecho) y otro muy heterogéneo (rango amplio), ambos terminan repartidos en $64$ cajones, amplificando artificialmente el ruido en lesiones homogéneas.
+
+| Estrategia de discretización | Cómo funciona | Modalidad recomendada | Precaución clave |
+| :--- | :--- | :--- | :--- |
+| ***Fixed Bin Width* (FBW)** | Mantiene constante la amplitud física $w$ de cada intervalo | TC (Unidades Hounsfield) y PET (SUV) | Requiere que la escala de intensidad tenga significado físico comparable |
+| ***Fixed Bin Count* (FBC)** | Divide el rango $[x_{\min}, x_{\max}]$ de cada ROI en $N_g$ cajones fijos | RM convencional (escala arbitraria) | Puede amplificar el ruido en tejidos homogéneos al estirar su rango |
+
+: Comparación práctica entre las dos estrategias de discretización de niveles de gris {#tbl-discretizacion-bins}
+
+## Filtros de imagen: Laplaciano de Gaussiano y Wavelets {#sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano}
+
+Además de analizar la imagen original, la radiómica moderna aplica filtros matemáticos antes de extraer características para capturar patrones a **múltiples escalas espaciales**, desde detalles celulares finos hasta grandes estructuras arquitecturales [@Whybra2024; @vanGriethuysen2017] (véase @fig-filtrado-multiescala-radiomico):
+
+::: {#fig-filtrado-multiescala-radiomico .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph "Filtro Laplaciano de Gaussiano (LoG)"
+        A[Imagen Original] --> B["Desenfoque Gaussiano (σ)"]
+        B --> C["Operador Laplaciano"]
+        C --> D["Realce de Bordes"]
+    end
+
+    subgraph "Transformada Wavelet 3D"
+        E[Volumen 3D Original] --> F["Filtro Pasa-Bajas (L)"]
+        E --> G["Filtro Pasa-Altas (H)"]
+        F & G --> H["8 Subvolúmenes (LLL, LLH, ..., HHH)"]
+    end
+
+    style A fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style E fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style D fill:#e6f3ff,stroke:#007bff,stroke-width:2px
+    style H fill:#e6f3ff,stroke:#007bff,stroke-width:2px
+```
+
+Esquema del flujo de filtrado matemático en radiómica: a la izquierda, el proceso del Filtro Laplaciano de Gaussiano (LoG) que aplica un desenfoque gaussiano seguido de un operador laplaciano para resaltar bordes a diferentes escalas (controlado por σ). A la derecha, la descomposición de la Transformada Wavelet 3D, que filtra el volumen original en componentes de bajas y altas frecuencias a lo largo de los ejes x, y, z, generando 8 subvolúmenes (LLL, LLH, etc.) para el análisis multiescalar.
+:::
+
+- **Filtro Laplaciano de Gaussiano (LoG):** combina dos pasos intuitivos. Primero aplica un desenfoque gaussiano controlado por el parámetro $\sigma$ (en milímetros) que borra el ruido puntual fino; a continuación aplica un operador laplaciano (segunda derivada espacial) que resalta zonas donde la intensidad cambia rápido, como bordes, tabiques vasculares o nódulos internos. Valores pequeños de $\sigma$ (p. ej., $1\text{ mm}$) capturan **textura fina**, mientras que valores grandes ($\sigma = 4\text{ o }5\text{ mm}$) resaltan **estructuras gruesas** [@Whybra2024].
+- **Transformada Wavelet:** descompone el volumen 3D pasando filtros de frecuencias bajas (`L`, *low-pass*, que suavizan la imagen y conservan la forma general) y filtros de frecuencias altas (`H`, *high-pass*, que aíslan bordes y variaciones rápidas) a lo largo de los tres ejes espaciales ($x, y, z$). Esto genera $2^3 = 8$ subvolúmenes filtrados (`LLL`, `LLH`, `LHL`, `LHH`, `HLL`, `HLH`, `HHL`, `HHH`). El canal `LLL` muestra una versión suavizada del tumor, mientras que `HHH` aísla exclusivamente los cambios bruscos tridimensionales de alta frecuencia [@vanGriethuysen2017; @Whybra2024].
+
+## Selección de características y control del sobreajuste ($p \gg n$) {#sec-c02-02-flujo-seleccion-caracteristicas-control-so}
+
+Al combinar características originales con filtros LoG y varias descomposiciones Wavelet, de un solo tumor se extraen fácilmente entre $1000$ y $2000$ variables ($p$), mientras que las cohortes clínicas suelen reunir apenas entre $80$ y $300$ pacientes ($n$). En estadística, este desequilibrio ($p \gg n$) provoca un **sobreajuste grave**: un algoritmo con demasiadas variables puede memorizar coincidencias casuales de los pacientes de entrenamiento y fracasar por completo en pacientes nuevos [@vanTimmeren2020; @Forghani2019] (véase @fig-embudo-seleccion-caracteristicas).
+
+::: {#fig-embudo-seleccion-caracteristicas .column-body-outset}
+```{mermaid}
+graph TD
+    A["Características Iniciales (p > 1000)"] --> B{"1. Estabilidad (ICC >= 0.75)"}
+    B -- "Descarta inestables" --> C["Rasgos Robustos"]
+    C --> D{"2. Redundancia (mRMR / |r| < 0.85)"}
+    D -- "Elimina duplicados" --> E["Conjunto Independiente"]
+    E --> F{"3. Regularización (LASSO / Elastic Net)"}
+    F -- "Penaliza coeficientes" --> G["Firma Compacta (5-15 biomarcadores)"]
+    G --> H{"4. Validación Cruzada Anidada"}
+    H -- "Bucle externo" --> I["Rendimiento Generalizable"]
+```
+
+Esquema del embudo de selección de características en radiómica para mitigar el problema $p \gg n$. El proceso reduce miles de variables iniciales mediante cuatro etapas: filtrado por estabilidad (ICC), eliminación de redundancia (mRMR), regularización (LASSO/Elastic Net) y validación cruzada anidada para obtener una firma robusta.
+:::
+
+::: {.callout-warning #cau-sobreajuste-pn}
+## Evitar reportar un modelo radiómico sin validación externa independiente
+
+Con $p \gg n$, un clasificador puede alcanzar una precisión del $95\%$ en entrenamiento memorizando ruido estadístico y colapsar a niveles aleatorios en nuevos pacientes. Reservar siempre una cohorte externa —de otro centro, otro escáner o ambos— antes de interpretar cualquier biomarcador como señal biológica real.
+:::
+
+Para domar esa explosión dimensional sin perder señal biológica, la ingeniería radiómica aplica un embudo en cuatro etapas:
+
+1. **Estabilidad *test-retest* e inter-observador (ICC):** primero se eliminan los descriptores que cambian mucho cuando se repite la exploración en pocos minutos (*test-retest*) o cuando dos radiólogos distintos trazan el contorno del mismo tumor. La fiabilidad se mide con el **Coeficiente de Correlación Intraclase (ICC)**, exigiendo habitualmente $\text{ICC} \ge 0{,}75$ o $\ge 0{,}80$ para retener un rasgo como robusto [@Zwanenburg2019; @Xue2021].
+2. **Eliminación de redundancia:** muchas métricas radiómicas están estrechamente emparentadas entre sí (por ejemplo, varios descriptores de tamaño crecen juntos con el volumen). Se eliminan pares con correlación muy elevada (p. ej., $|r| > 0{,}85$) o se utiliza el algoritmo **mRMR** (*Minimum Redundancy Maximum Relevance*), que premia variables informativas sobre el desenlace clínico que además aporten información distinta entre sí [@Forghani2019].
+3. **Regularización (LASSO y Elastic Net):** en lugar de ajustar una regresión tradicional sin restricciones, **LASSO** añade una penalización proporcional a la suma de los valores absolutos de los coeficientes ($\lambda \sum |\beta_j|$), encogiendo automáticamente a cero exacto las variables irrelevantes y dejando una firma compacta de $5$ a $15$ biomarcadores. **Elastic Net** combina esa selección dispersa de LASSO con una penalización cuadrática (*Ridge*) para manejar grupos de variables correlacionadas de forma más estable [@vanTimmeren2020].
+4. **Validación cruzada anidada (*Nested Cross-Validation*):** cuando la muestra es limitada, ajustar los hiperparámetros del modelo y evaluar su precisión sobre los mismos pliegues introduce optimismo artificial. La validación cruzada anidada separa un bucle externo (reservado exclusivamente para medir el rendimiento real en datos no vistos) de un bucle interno donde se optimizan la selección de características y el parámetro $\lambda$ de LASSO [@vanTimmeren2020].
+
+## *Deep Radiomics* y fusión híbrida {#sec-c02-02-flujo-deep-radiomics-fusion-hibrida}
+
+Frente a las características calculadas con fórmulas matemáticas cerradas (*handcrafted radiomics*), las redes neuronales profundas aprenden automáticamente representaciones internas llamadas ***embeddings*** a partir de parches o volúmenes 3D sin que nadie programe ecuaciones previas de textura [@Afshar2019; @Shao2026].
+
+Ambos enfoques presentan fortalezas complementarias. Las variables *handcrafted* son altamente **interpretables** (un médico entiende qué significan la esfericidad o la entropía de un tumor), funcionan bien en cohortes pequeñas de pocos cientos de casos y cuentan con estándares matemáticos estrictos, aunque pueden dejar escapar patrones complejos no capturados por fórmulas predefinidas. En cambio, los *embeddings* profundos capturan relaciones visuales sutiles a gran escala, pero exigen grandes bases de datos y resultan más opacos [@Afshar2019].
+
+Por este motivo ha cobrado fuerza la **fusión híbrida (*Deep Radiomics* integrada)**: combina en un mismo modelo predictivo la firma clásica interpretable (por ejemplo, textura LoG, forma 3D y variables clínicas como estadio o edad) junto con un vector compacto de *embeddings* extraídos de una red profunda preentrenada [@Afshar2019; @Shao2026]. Al mantener separadas las contribuciones de ambos bloques durante la validación, el equipo clínico puede evaluar si la red profunda aporta realmente información pronóstica adicional más allá de los biomarcadores clásicos explicables.
+
+::: {.callout-tip #tip-fusion-hibrida .column-margin}
+## Evaluar la ganancia incremental del bloque profundo por separado
+
+Informar la métrica de rendimiento (p. ej., C-index) del modelo clásico solo, del bloque de *embeddings* solo y del modelo fusionado. Si la mejora del modelo híbrido frente al clásico no es estadísticamente significativa, la interpretabilidad de las variables *handcrafted* sigue siendo la opción preferible para toma de decisiones clínicas.
+:::

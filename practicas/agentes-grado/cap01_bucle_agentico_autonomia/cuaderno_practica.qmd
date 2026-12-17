@@ -1,0 +1,58 @@
+---
+title: "Práctica 1: Bucle Agéntico, Verificación y Niveles de Autonomía"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Qué distingue a una calculadora fija y a un modelo pasivo de un turno frente a un agente orientado a objetivos (`@sec-c01-software-estatico-llm-pasivo-objetivos` y `@tbl-comparacion-generaciones`).
+2. Cómo se encadenan las cuatro fases de percepción, planificación, acción y verificación en la ecuación `@eq-actualizacion-estado` (`@sec-c01-cuatro-fases-bucle-agentico` y `@fig-ciclo-cuatro-fases`).
+3. Cómo asignar niveles seguros de autonomía según la reversibilidad de cada tarea (`@sec-c01-familias-autonomia-supervisada` y `@fig-niveles-autonomia-espectro`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Recetario frente a ayudante atento (Bloom 2):** Explicad con el símil de la cocina y el GPS por qué un modelo generativo pasivo falla cuando falta un dato real en el entorno, mientras que un bucle cerrado lo detecta en la fase de verificación (`@fig-bucle-agentico-cotidiano`).
+2. **Ecuación de actualización de estado (Bloom 3):** Observad $s_{t+1} = F(s_t, a_t, o_{t+1})$. Si al ejecutar la acción $a_t$ la herramienta devuelve $o_{t+1} = \text{«dato vacío»}$, ¿por qué el agente no debe continuar al paso siguiente asumiendo un valor promedio?
+3. **Arco reflejo frente a función ejecutiva (Bloom 1–2):** Conectad `@sec-c01-conexion-ciencias-basicas` con el diseño de agentes híbridos: ¿qué papel cumple la capa reactiva frente a la capa deliberativa y dónde termina el parecido biológico?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Un modelo pasivo genera texto probable en una sola pasada sin consultar herramientas ni comprobar el estado real del entorno; un bucle agéntico lee la observación devuelta y reajusta su plan o escala el caso cuando detecta un dato ausente.
+2. Asumir un valor promedio cuando $o_{t+1}$ está vacío rompe la fidelidad de la memoria de trabajo $s_{t+1}$ e introduce suposiciones no observadas que pueden propagarse a cálculos o propuestas posteriores.
+3. La capa reactiva aplica reglas de bloqueo rápidas y deterministas (equivalente funcional al arco reflejo), mientras la capa deliberativa planifica y revisa pasos complejos (equivalente funcional a la función ejecutiva). La comparación termina en la biología: el software carece de metabolismo, conciencia y responsabilidad moral.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre el archivo sintético `casos_bucle_sinteticos.csv` (8 escenarios ficticios sin datos reales de pacientes). Completad los tres bloques `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+python3 lab_actividad.py
+```
+
+- **`# TODO 1` (`clasificar_nivel_autonomia`):** asignad los niveles `1`, `2` o `3` según si la tarea es meramente informativa, irreversible o rutinaria reversible.
+- **`# TODO 2` (`ejecutar_paso_verificacion`):** si `valor_observado` está vacío, escalad el caso al supervisor humano en lugar de emitir una propuesta.
+- **`# TODO 3` (`resumir_cohorte`):** contad cuántas propuestas listas quedan en Nivel 2 esperando confirmación humana.
+
+::: {.callout-note collapse="true"}
+## Salida de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` con semilla `SEED = 42` sobre `casos_bucle_sinteticos.csv` se obtiene determinísticamente (`solucion_referencia.json`):
+
+- `total_casos_sinteticos`: `8`.
+- `escalados_por_dato_faltante`: `2` (`SIM-003` y `SIM-006`).
+- `propuestas_nivel_1`: `1` (`SIM-001`).
+- `requieren_firma_nivel_2`: `3` (`SIM-002`, `SIM-005`, `SIM-007`).
+- `rutinas_nivel_3`: `2` (`SIM-004`, `SIM-008`).
+:::

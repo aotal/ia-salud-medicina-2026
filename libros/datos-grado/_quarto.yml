@@ -1,0 +1,92 @@
+project:
+  type: book
+  post-render: filters/post_render.py
+number-sections: true
+number-depth: 4
+csl: american-medical-association.csl
+lang: es
+link-citations: true
+execute:
+  echo: false
+filters:
+- filters/qa_polish.lua
+book:
+  favicon: MUdL.png
+  title: 'Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato
+    en Salud'
+  subtitle: Curso de Iniciación en IA en Salud (2026) para 1.º de Grado en Medicina
+  author:
+  - name: Antonio Otal
+  date: '2026-11-29'
+  date-format: MMMM YYYY
+  downloads:
+  - pdf
+  sidebar:
+    style: docked
+  chapters:
+  - index.qmd
+  - 01-ecosistema-gobernanza-dato-salud.qmd
+  - 02-arquitectura-ontologia-datos-clinicos.qmd
+  - 03-etica-ley-privacidad-registros.qmd
+  - 04-arquitectura-informacion-sql-nosql-vectorial.qmd
+  - 05-preprocesamiento-ingenieria-caracteristicas-sinteticos.qmd
+  - 06-anotacion-datos-factor-humano.qmd
+  - summary.qmd
+  - references.qmd
+  appendices:
+  - apendice-fundamentos.qmd
+bibliography: references.bib
+format:
+  html:
+    theme: cosmo
+    css: styles/book_layout.css
+    reference-location: margin
+    toc: true
+    toc-location: right
+    toc-depth: 3
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: xelatex
+    mermaid-format: png
+    papersize: B5
+    fontsize: 11pt
+    link-bibliography: true
+    link-citations: true
+    lof: true
+    lot: true
+    template-partials:
+    - filters/before-body.tex
+    geometry:
+    - top=30mm
+    - left=20mm
+    - right=20mm
+    - bottom=30mm
+    - headsep=10mm
+    - heightrounded
+    hyperrefoptions:
+    - linktoc=all
+    - pdfwindowui
+    - pdfview=FitBH
+    - pdfstartview=FitB
+    include-in-header:
+      text: '\usepackage{ragged2e}
+
+        \usepackage{tocbibind}
+
+        \usepackage{graphicx}
+
+        \usepackage{fancyhdr}
+
+        \pagestyle{fancy}
+
+        \fancyhf{}
+
+        \renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+
+        \renewcommand{\headrulewidth}{0.5pt}
+
+        \fancyhead[R]{\small\leftmark}
+
+        \fancyfoot[R]{\thepage}
+
+        '

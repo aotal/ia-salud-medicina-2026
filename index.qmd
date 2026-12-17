@@ -1,0 +1,136 @@
+---
+title: "Inteligencia Artificial en Salud · 1.º de Grado en Medicina (2026)"
+subtitle: "Portal Unificado del Curso de Iniciación · Universitat de Lleida (UdL)"
+page-layout: full
+toc: true
+---
+
+::: {.hero-portal}
+# Curso de Iniciación en Inteligencia Artificial en Salud (2026)
+
+Material docente completo para **1.º de Grado en Medicina (Universitat de Lleida)**, diseñado desde cero sin requisitos previos de programación ni clínica avanzada. Aquí tenéis acceso directo a los **cinco libros completos** (en formato web interactivo y PDF descargable) y a sus **27 cuadernos de prácticas guiadas** con mini-laboratorios Python y datos sintéticos reproducibles (`SEED = 42`, cero datos reales de pacientes).
+:::
+
+## Colección Completa de Libros (HTML + PDF) {#sec-libros}
+
+::: {.book-grid}
+
+::: {.book-card}
+<div>
+<span class="book-badge">Volumen 1 · Datos</span>
+<h3>Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</h3>
+<p>Ecosistema del dato sanitario, síndrome DRIP, principios FAIR, estándares DICOM/HL7 FHIR/OMOP, RGPD y privacidad, bases SQL/NoSQL/grafos/vectoriales, preprocesamiento y anotación humana.</p>
+</div>
+<div class="book-actions">
+<a class="btn-portal btn-portal-primary" href="libros/datos-grado/index.html">Leer libro HTML</a>
+<a class="btn-portal btn-portal-secondary" href="libros/datos-grado/Auscultar-el-Dato-Cl%C3%ADnico--Arquitectura%2C-Gobernanza-e-Ingenier%C3%ADa-del-Dato-en-Salud.pdf">Descargar PDF</a>
+</div>
+:::
+
+::: {.book-card}
+<div>
+<span class="book-badge">Volumen 2 · Imagen</span>
+<h3>Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</h3>
+<p>Tensores médicos y <em>windowing</em>, CNN y <em>Vision Transformers</em>, modelos generativos (VAE, GAN, difusión), problemas inversos y espacio <em>k</em>, segmentación 3D/registro, explicabilidad y modelos visión-lenguaje.</p>
+</div>
+<div class="book-actions">
+<a class="btn-portal btn-portal-primary" href="libros/imagen-grado/index.html">Leer libro HTML</a>
+<a class="btn-portal btn-portal-secondary" href="libros/imagen-grado/Aprender-a-Mirar-con-Inteligencia-Artificial--Imagenolog%C3%ADa-M%C3%A9dica-y-Visi%C3%B3n-por-Computador.pdf">Descargar PDF</a>
+</div>
+:::
+
+::: {.book-card}
+<div>
+<span class="book-badge">Volumen 3 · Radiómica</span>
+<h3>Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</h3>
+<p>Heterogeneidad tumoral, matrices GLCM/GLRLM/GLSZM, preprocesamiento y control del sobreajuste, estandarización IBSI y armonización ComBat, calidad metodológica (RQS 2.0, METRICS, CLEAR) y radiogenómica.</p>
+</div>
+<div class="book-actions">
+<a class="btn-portal btn-portal-primary" href="libros/radiomica/index.html">Leer libro HTML</a>
+<a class="btn-portal btn-portal-secondary" href="libros/radiomica/Descifrar-la-Textura-Invisible--Radi%C3%B3mica%2C-Armonizaci%C3%B3n-y-Biomarcadores-Cuantitativos.pdf">Descargar PDF</a>
+</div>
+:::
+
+::: {.book-card}
+<div>
+<span class="book-badge">Volumen 4 · LLM</span>
+<h3>La Palabra Calculada: Grandes Modelos de Lenguaje en la Práctica Clínica</h3>
+<p>Tokenización y autoatención, control estocástico, ingeniería de <em>prompts</em> y notas SOAP/FHIR, conocimiento externo (RAG, GraphRAG, LoRA), despliegue local y cuantización, y mitigación de alucinaciones y sesgos.</p>
+</div>
+<div class="book-actions">
+<a class="btn-portal btn-portal-primary" href="libros/llm/index.html">Leer libro HTML</a>
+<a class="btn-portal btn-portal-secondary" href="libros/llm/La-Palabra-Calculada--Grandes-Modelos-de-Lenguaje-en-la-Pr%C3%A1ctica-Cl%C3%ADnica.pdf">Descargar PDF</a>
+</div>
+:::
+
+::: {.book-card}
+<div>
+<span class="book-badge">Volumen 5 · Agentes</span>
+<h3>Agentes Clínicos: De las Herramientas al Razonamiento Supervisado</h3>
+<p>Bucle agéntico (Percepción–Planificación–Acción–Verificación), memoria a corto/largo plazo y grafos acotados, orquestación MCP y sistemas multi-agente, evaluación de trayectorias, riesgos de inyección/privilegios y supervisión HITL.</p>
+</div>
+<div class="book-actions">
+<a class="btn-portal btn-portal-primary" href="libros/agentes-grado/index.html">Leer libro HTML</a>
+<a class="btn-portal btn-portal-secondary" href="libros/agentes-grado/Agentes-Cl%C3%ADnicos--De-las-Herramientas-al-Razonamiento-Supervisado.pdf">Descargar PDF</a>
+</div>
+:::
+
+:::
+
+---
+
+## Cuadernos de Prácticas y Mini-Laboratorios Python (`SEED = 42`, cero PHI) {#sec-practicas}
+
+Cada práctica incluye su **cuaderno interactivo HTML** y enlaces directos de descarga para el **paquete completo `.zip`**, el guion inicial del alumno (`lab_actividad.py`), la solución verificada (`solucion_verificada.py`) y los archivos de datos sintéticos (`.csv`, `.json`, `.npy`, `.png`).
+
+### 1. Datos (`datos-grado`) — 6 Prácticas {#sec-practicas-datos}
+
+| Práctica | Cuaderno HTML | Paquete completo | Archivos clave |
+| :--- | :--- | :--- | :--- |
+| **Cap. 1:** Gobernanza, *Dirty Data* y FAIR | [Abrir HTML](practicas/datos-grado/cap01_gobernanza_dirty_data/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap01_gobernanza_dirty_data/cap01_gobernanza_dirty_data.zip) | [`lab_actividad.py`](practicas/datos-grado/cap01_gobernanza_dirty_data/lab_actividad.py) · [`cohorte_urgencias_sucia_sintetica.csv`](practicas/datos-grado/cap01_gobernanza_dirty_data/cohorte_urgencias_sucia_sintetica.csv) |
+| **Cap. 2:** DICOM, señales bioeléctricas y FHIR | [Abrir HTML](practicas/datos-grado/cap02_dicom_senales_fhir/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap02_dicom_senales_fhir/cap02_dicom_senales_fhir.zip) | [`lab_actividad.py`](practicas/datos-grado/cap02_dicom_senales_fhir/lab_actividad.py) · [`solucion_verificada.py`](practicas/datos-grado/cap02_dicom_senales_fhir/solucion_verificada.py) |
+| **Cap. 3:** RGPD, *k*-anonimato y auditoría DICOM PHI | [Abrir HTML](practicas/datos-grado/cap03_rgpd_k_anonimato_dicom_phi/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap03_rgpd_k_anonimato_dicom_phi/cap03_rgpd_k_anonimato_dicom_phi.zip) | [`lab_actividad.py`](practicas/datos-grado/cap03_rgpd_k_anonimato_dicom_phi/lab_actividad.py) · [`solucion_verificada.py`](practicas/datos-grado/cap03_rgpd_k_anonimato_dicom_phi/solucion_verificada.py) |
+| **Cap. 4:** SQL, grafos biomédicos y vectorial | [Abrir HTML](practicas/datos-grado/cap04_sql_grafos_vectorial/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap04_sql_grafos_vectorial/cap04_sql_grafos_vectorial.zip) | [`lab_actividad.py`](practicas/datos-grado/cap04_sql_grafos_vectorial/lab_actividad.py) · [`solucion_verificada.py`](practicas/datos-grado/cap04_sql_grafos_vectorial/solucion_verificada.py) |
+| **Cap. 5:** Preprocesamiento, *leakage* y sintéticos | [Abrir HTML](practicas/datos-grado/cap05_preprocesamiento_sinteticos/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap05_preprocesamiento_sinteticos/cap05_preprocesamiento_sinteticos.zip) | [`lab_actividad.py`](practicas/datos-grado/cap05_preprocesamiento_sinteticos/lab_actividad.py) · [`datos_cohorte_salud_sintetica.csv`](practicas/datos-grado/cap05_preprocesamiento_sinteticos/datos_cohorte_salud_sintetica.csv) |
+| **Cap. 6:** Anotación, Kappa y concordancia humana | [Abrir HTML](practicas/datos-grado/cap06_anotacion_concordancia/cuaderno_practica.html) | [Descargar .zip](practicas/datos-grado/cap06_anotacion_concordancia/cap06_anotacion_concordancia.zip) | [`lab_actividad.py`](practicas/datos-grado/cap06_anotacion_concordancia/lab_actividad.py) · [`datos_concordancia_sinteticos.csv`](practicas/datos-grado/cap06_anotacion_concordancia/datos_concordancia_sinteticos.csv) |
+
+### 2. Imagen (`imagen-grado`) — 6 Prácticas {#sec-practicas-imagen}
+
+| Práctica | Cuaderno HTML | Paquete completo | Archivos clave |
+| :--- | :--- | :--- | :--- |
+| **Cap. 1:** Tensores médicos y *windowing* | [Abrir HTML](practicas/imagen-grado/cap01_tensores_windowing/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap01_tensores_windowing/cap01_tensores_windowing.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap01_tensores_windowing/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap01_tensores_windowing/solucion_verificada.py) |
+| **Cap. 2:** Espacio latente generativo | [Abrir HTML](practicas/imagen-grado/cap02_espacio_latente_generativo/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap02_espacio_latente_generativo/cap02_espacio_latente_generativo.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap02_espacio_latente_generativo/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap02_espacio_latente_generativo/solucion_verificada.py) |
+| **Cap. 3:** Problemas inversos y espacio *k* | [Abrir HTML](practicas/imagen-grado/cap03_problemas_inversos_kspace/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap03_problemas_inversos_kspace/cap03_problemas_inversos_kspace.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap03_problemas_inversos_kspace/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap03_problemas_inversos_kspace/solucion_verificada.py) |
+| **Cap. 4:** Segmentación, Dice, HD95 y registro | [Abrir HTML](practicas/imagen-grado/cap04_segmentacion_metricas_registro/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap04_segmentacion_metricas_registro/cap04_segmentacion_metricas_registro.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap04_segmentacion_metricas_registro/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap04_segmentacion_metricas_registro/solucion_verificada.py) |
+| **Cap. 5:** Auditoría XAI y privacidad DICOM | [Abrir HTML](practicas/imagen-grado/cap05_auditoria_xai_dicom_phi/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap05_auditoria_xai_dicom_phi/cap05_auditoria_xai_dicom_phi.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap05_auditoria_xai_dicom_phi/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap05_auditoria_xai_dicom_phi/solucion_verificada.py) |
+| **Cap. 6:** Modelos visión-lenguaje (CLIP y *grounding*) | [Abrir HTML](practicas/imagen-grado/cap06_vlm_clip_zeroshot_grounding/cuaderno_practica.html) | [Descargar .zip](practicas/imagen-grado/cap06_vlm_clip_zeroshot_grounding/cap06_vlm_clip_zeroshot_grounding.zip) | [`lab_actividad.py`](practicas/imagen-grado/cap06_vlm_clip_zeroshot_grounding/lab_actividad.py) · [`solucion_verificada.py`](practicas/imagen-grado/cap06_vlm_clip_zeroshot_grounding/solucion_verificada.py) |
+
+### 3. Radiómica (`radiomica`) — 5 Prácticas {#sec-practicas-radiomica}
+
+| Práctica | Cuaderno HTML | Paquete completo | Archivos clave |
+| :--- | :--- | :--- | :--- |
+| **Cap. 1:** Primer orden y textura en fantoma 3D | [Abrir HTML](practicas/radiomica/cap01_primer_orden_textura_fantoma/cuaderno_practica.html) | [Descargar .zip](practicas/radiomica/cap01_primer_orden_textura_fantoma/cap01_primer_orden_textura_fantoma.zip) | [`lab_actividad.py`](practicas/radiomica/cap01_primer_orden_textura_fantoma/lab_actividad.py) · [`fantoma_3d_sintetico.npy`](practicas/radiomica/cap01_primer_orden_textura_fantoma/fantoma_3d_sintetico.npy) |
+| **Cap. 2:** Discretización e ICC | [Abrir HTML](practicas/radiomica/cap02_pipeline_discretizacion_icc/cuaderno_practica.html) | [Descargar .zip](practicas/radiomica/cap02_pipeline_discretizacion_icc/cap02_pipeline_discretizacion_icc.zip) | [`lab_actividad.py`](practicas/radiomica/cap02_pipeline_discretizacion_icc/lab_actividad.py) · [`datos_estabilidad_icc_sinteticos.csv`](practicas/radiomica/cap02_pipeline_discretizacion_icc/datos_estabilidad_icc_sinteticos.csv) |
+| **Cap. 3:** Armonización ComBat y ruido Rician | [Abrir HTML](practicas/radiomica/cap03_armonizacion_combat_ruido_rician/cuaderno_practica.html) | [Descargar .zip](practicas/radiomica/cap03_armonizacion_combat_ruido_rician/cap03_armonizacion_combat_ruido_rician.zip) | [`lab_actividad.py`](practicas/radiomica/cap03_armonizacion_combat_ruido_rician/lab_actividad.py) · [`cohorte_multicentro_sintetica.csv`](practicas/radiomica/cap03_armonizacion_combat_ruido_rician/cohorte_multicentro_sintetica.csv) |
+| **Cap. 4:** Auditoría ROC, volumen y calibración | [Abrir HTML](practicas/radiomica/cap04_auditoria_calidad_roc_calibracion/cuaderno_practica.html) | [Descargar .zip](practicas/radiomica/cap04_auditoria_calidad_roc_calibracion/cap04_auditoria_calidad_roc_calibracion.zip) | [`lab_actividad.py`](practicas/radiomica/cap04_auditoria_calidad_roc_calibracion/lab_actividad.py) · [`datos_auditoria_roc_sinteticos.csv`](practicas/radiomica/cap04_auditoria_calidad_roc_calibracion/datos_auditoria_roc_sinteticos.csv) |
+| **Cap. 5:** Radiogenómica y delta-radiómica | [Abrir HTML](practicas/radiomica/cap05_radiogenomica_delta_supervivencia/cuaderno_practica.html) | [Descargar .zip](practicas/radiomica/cap05_radiogenomica_delta_supervivencia/cap05_radiogenomica_delta_supervivencia.zip) | [`lab_actividad.py`](practicas/radiomica/cap05_radiogenomica_delta_supervivencia/lab_actividad.py) · [`datos_delta_radiogenomica_sinteticos.csv`](practicas/radiomica/cap05_radiogenomica_delta_supervivencia/datos_delta_radiogenomica_sinteticos.csv) |
+
+### 4. Grandes Modelos de Lenguaje (`llm`) — 5 Prácticas {#sec-practicas-llm}
+
+| Práctica | Cuaderno HTML | Paquete completo | Archivos clave |
+| :--- | :--- | :--- | :--- |
+| **Cap. 1:** Tokenización e inferencia controlada | [Abrir HTML](practicas/llm/cap01_tokenizacion_inferencia/cuaderno_practica.html) | [Descargar .zip](practicas/llm/cap01_tokenizacion_inferencia/cap01_tokenizacion_inferencia.zip) | [`lab_actividad.py`](practicas/llm/cap01_tokenizacion_inferencia/lab_actividad.py) · [`solucion_verificada.py`](practicas/llm/cap01_tokenizacion_inferencia/solucion_verificada.py) |
+| **Cap. 2:** *Prompts*, JSON y notas SOAP/FHIR | [Abrir HTML](practicas/llm/cap02_prompts_fhir_soap/cuaderno_practica.html) | [Descargar .zip](practicas/llm/cap02_prompts_fhir_soap/cap02_prompts_fhir_soap.zip) | [`lab_actividad.py`](practicas/llm/cap02_prompts_fhir_soap/lab_actividad.py) · [`solucion_verificada.py`](practicas/llm/cap02_prompts_fhir_soap/solucion_verificada.py) |
+| **Cap. 3:** RAG, GraphRAG y adaptación LoRA | [Abrir HTML](practicas/llm/cap03_rag_graphrag_lora/cuaderno_practica.html) | [Descargar .zip](practicas/llm/cap03_rag_graphrag_lora/cap03_rag_graphrag_lora.zip) | [`lab_actividad.py`](practicas/llm/cap03_rag_graphrag_lora/lab_actividad.py) · [`solucion_verificada.py`](practicas/llm/cap03_rag_graphrag_lora/solucion_verificada.py) |
+| **Cap. 4:** Despliegue, VRAM y validación clínica | [Abrir HTML](practicas/llm/cap04_despliegue_vram_validacion/cuaderno_practica.html) | [Descargar .zip](practicas/llm/cap04_despliegue_vram_validacion/cap04_despliegue_vram_validacion.zip) | [`lab_actividad.py`](practicas/llm/cap04_despliegue_vram_validacion/lab_actividad.py) · [`solucion_verificada.py`](practicas/llm/cap04_despliegue_vram_validacion/solucion_verificada.py) |
+| **Cap. 5:** Alucinaciones, *sycophancy* y privacidad | [Abrir HTML](practicas/llm/cap05_alucinaciones_sycophancy_phi/cuaderno_practica.html) | [Descargar .zip](practicas/llm/cap05_alucinaciones_sycophancy_phi/cap05_alucinaciones_sycophancy_phi.zip) | [`lab_actividad.py`](practicas/llm/cap05_alucinaciones_sycophancy_phi/lab_actividad.py) · [`solucion_verificada.py`](practicas/llm/cap05_alucinaciones_sycophancy_phi/solucion_verificada.py) |
+
+### 5. Agentes Clínicos (`agentes-grado`) — 5 Prácticas {#sec-practicas-agentes}
+
+| Práctica | Cuaderno HTML | Paquete completo | Archivos clave |
+| :--- | :--- | :--- | :--- |
+| **Cap. 1:** Bucle agéntico, verificación y autonomía | [Abrir HTML](practicas/agentes-grado/cap01_bucle_agentico_autonomia/cuaderno_practica.html) | [Descargar .zip](practicas/agentes-grado/cap01_bucle_agentico_autonomia/cap01_bucle_agentico_autonomia.zip) | [`lab_actividad.py`](practicas/agentes-grado/cap01_bucle_agentico_autonomia/lab_actividad.py) · [`casos_bucle_sinteticos.csv`](practicas/agentes-grado/cap01_bucle_agentico_autonomia/casos_bucle_sinteticos.csv) |
+| **Cap. 2:** Memoria operativa y grafos acotados | [Abrir HTML](practicas/agentes-grado/cap02_memoria_grafos_acotados/cuaderno_practica.html) | [Descargar .zip](practicas/agentes-grado/cap02_memoria_grafos_acotados/cap02_memoria_grafos_acotados.zip) | [`lab_actividad.py`](practicas/agentes-grado/cap02_memoria_grafos_acotados/lab_actividad.py) · [`trazas_grafo_sinteticas.csv`](practicas/agentes-grado/cap02_memoria_grafos_acotados/trazas_grafo_sinteticas.csv) |
+| **Cap. 3:** Orquestación MCP y sistemas multi-agente | [Abrir HTML](practicas/agentes-grado/cap03_orquestacion_mcp_multiagente/cuaderno_practica.html) | [Descargar .zip](practicas/agentes-grado/cap03_orquestacion_mcp_multiagente/cap03_orquestacion_mcp_multiagente.zip) | [`lab_actividad.py`](practicas/agentes-grado/cap03_orquestacion_mcp_multiagente/lab_actividad.py) · [`solicitudes_mcp_sinteticas.csv`](practicas/agentes-grado/cap03_orquestacion_mcp_multiagente/solicitudes_mcp_sinteticas.csv) |
+| **Cap. 4:** Evaluación de trayectorias y HITL | [Abrir HTML](practicas/agentes-grado/cap04_evaluacion_trayectorias_hitl/cuaderno_practica.html) | [Descargar .zip](practicas/agentes-grado/cap04_evaluacion_trayectorias_hitl/cap04_evaluacion_trayectorias_hitl.zip) | [`lab_actividad.py`](practicas/agentes-grado/cap04_evaluacion_trayectorias_hitl/lab_actividad.py) · [`trayectorias_evaluacion_sinteticas.csv`](practicas/agentes-grado/cap04_evaluacion_trayectorias_hitl/trayectorias_evaluacion_sinteticas.csv) |
+| **Cap. 5:** Inyección indirecta, privilegios y gobernanza | [Abrir HTML](practicas/agentes-grado/cap05_seguridad_inyeccion_privilegios/cuaderno_practica.html) | [Descargar .zip](practicas/agentes-grado/cap05_seguridad_inyeccion_privilegios/cap05_seguridad_inyeccion_privilegios.zip) | [`lab_actividad.py`](practicas/agentes-grado/cap05_seguridad_inyeccion_privilegios/lab_actividad.py) · [`eventos_seguridad_sinteticos.csv`](practicas/agentes-grado/cap05_seguridad_inyeccion_privilegios/eventos_seguridad_sinteticos.csv) |

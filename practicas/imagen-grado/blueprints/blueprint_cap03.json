@@ -1,0 +1,144 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/03-restauracion-reconstruccion-problemas-inversos.qmd",
+  "title": "Restauración, Reconstrucción Acelerada y Problemas Inversos",
+  "language": "es",
+  "word_count": 2065,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Restauración, Reconstrucción Acelerada y Problemas Inversos",
+      "id": "sec-c04-03-restauracion-restauracion-reconstruccion-acelerad"
+    },
+    {
+      "level": 2,
+      "title": "Problemas inversos mal planteados, espacio nulo y regularización",
+      "id": "sec-c04-03-restauracion-problemas-inversos-mal-planteados-es"
+    },
+    {
+      "level": 2,
+      "title": "Super-Resolución e isomorfismo con la farmacocinética poblacional",
+      "id": "sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma"
+    },
+    {
+      "level": 2,
+      "title": "## Advertencia: Riesgo de sobreajuste en Super-Resolución",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "TC de baja dosis (*Low-Dose CT*) y principio ALARA",
+      "id": "sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio"
+    },
+    {
+      "level": 2,
+      "title": "## Importante: Requisito de conformidad con ALARA",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Alucinaciones anatómicas, Información de Fisher e incertidumbre epistémica",
+      "id": "sec-c04-03-restauracion-alucinaciones-anatomicas-informacion"
+    },
+    {
+      "level": 2,
+      "title": "## Advertencia: Alucinación anatómica y riesgo de diagnóstico falso",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "## Nota: Interpretación clínica de la incertidumbre epistémica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Reconstrucción acelerada de RM desde el espacio *k*",
+      "id": "sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es"
+    },
+    {
+      "level": 2,
+      "title": "*Inpainting* profundo y Reducción de Artefactos Metálicos (MAR)",
+      "id": "sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa"
+    },
+    {
+      "level": 2,
+      "title": "## Sugerencia: Validación cruzada con imágenes sin reconstrucción",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Advertencia: Riesgo de sobreajuste en Super-Resolución",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Importante: Requisito de conformidad con ALARA",
+      "attrs": ""
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Alucinación anatómica y riesgo de diagnóstico falso",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Interpretación clínica de la incertidumbre epistémica",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Sugerencia: Validación cruzada con imágenes sin reconstrucción",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\mathbf{y} = \\mathcal{A}(\\mathbf{x}) + \\boldsymbol{\\epsilon}",
+    "\\hat{\\mathbf{x}} = \\arg\\min_{\\mathbf{x}} \\; \\underbrace{\\|\\mathcal{A}(\\mathbf{x}) - \\mathbf{y}\\|_2^2}_{\\text{Fidelidad a los datos medidos}} + \\lambda \\, \\underbrace{\\mathcal{R}(\\mathbf{x})}_{\\text{Conocimiento previo (prior)}}"
+  ],
+  "visual_and_table_ids": [
+    "fig-alucinaciones-anatomicas",
+    "fig-inpainting-metal-artifact-reduction",
+    "fig-problema-inverso-directo",
+    "fig-super-resolucion",
+    "fig-vid-how-to-apply-compressed-sensing-to-2",
+    "fig-vid-uncertainty-quantification-in-medica",
+    "tbl-riesgos-reconstruccion"
+  ],
+  "citation_keys": [
+    "Barbano2025",
+    "DepartamentodeDisenoeImagenUniversidadComplutensedeMadridUCMEspana2019",
+    "Granstedt2025",
+    "Lustig2007",
+    "Singh2023",
+    "Wang2025",
+    "Webber2024"
+  ],
+  "key_concepts": [
+    "inferencia computacional",
+    "problema directo",
+    "problema inverso",
+    "espacio nulo",
+    "regularización",
+    "sobreajuste",
+    "Super-Resolución",
+    "límite de esta analogía",
+    "ALARA",
+    "no sustituye",
+    "TC de baja dosis",
+    "estructuras falsas",
+    "alucinación anatómica",
+    "falso positivo de alta confianza",
+    "Límites de Información de Fisher",
+    "Incertidumbre epistémica",
+    "medida de su ignorancia",
+    "Información de Fisher",
+    "Reducción de Artefactos Metálicos (MAR)",
+    "límite de la analogía"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/radiomica/quarto_book/01-fundamentos-biologicos-textura-fenotipado.qmd",
+  "title": "Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo",
+  "language": "es",
+  "word_count": 2532,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo",
+      "id": "sec-c02-01-fundamentos-fundamentos-biologicos-textura-fenot"
+    },
+    {
+      "level": 2,
+      "title": "Del ojo clínico al biomarcador invisible: heterogeneidad espacial intratumoral",
+      "id": "sec-c02-01-fundamentos-ojo-clinico-al-biomarcador-invisible"
+    },
+    {
+      "level": 2,
+      "title": "Características de Primer Orden: el histograma de intensidades",
+      "id": "sec-c02-01-fundamentos-caracteristicas-primer-orden-histogr"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de inferencia biológica errónea por ceguera espacial del primer orden",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Características de Segundo Orden: matrices de textura espacial",
+      "id": "sec-c02-01-fundamentos-caracteristicas-segundo-orden-matric"
+    },
+    {
+      "level": 2,
+      "title": "Características Morfológicas (Forma 3D) y Dimensión Fractal",
+      "id": "sec-c02-01-fundamentos-caracteristicas-morfologicas-forma-3"
+    },
+    {
+      "level": 2,
+      "title": "Hábitats Tumorales (*Habitat Imaging*)",
+      "id": "sec-c02-01-fundamentos-habitats-tumorales-habitat-imaging"
+    },
+    {
+      "level": 2,
+      "title": "El promediado global puede enmascarar el nicho agresivo más relevante",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Puente entre radiómica y patología molecular",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de inferencia biológica errónea por ceguera espacial del primer orden",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "El promediado global puede enmascarar el nicho agresivo más relevante",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Puente entre radiómica y patología molecular",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\mu = \\frac{1}{N}\\sum_{k=1}^{N} x_k",
+    "\\gamma_1 = \\frac{\\frac{1}{N}\\sum_{k=1}^{N}(x_k - \\mu)^3}{\\sigma^3}",
+    "H = -\\sum_{i=1}^{N_g} p(i)\\log_2\\big(p(i) + \\epsilon\\big), \\qquad E = \\sum_{k=1}^{N} x_k^2",
+    "\\Psi = \\frac{\\sqrt[3]{36\\pi V^2}}{A}"
+  ],
+  "visual_and_table_ids": [
+    "fig-ceguera-espacial",
+    "fig-glcm-matrix-heatmap",
+    "fig-habitats-tumorales",
+    "fig-heterogeneidad-intratumoral",
+    "tbl-familias-radiomicas"
+  ],
+  "citation_keys": [
+    "Aerts2014",
+    "Gillies2016",
+    "Liu2019",
+    "Lofstedt2019",
+    "Waqar2022",
+    "Wu2026",
+    "Zwanenburg2020",
+    "vanGriethuysen2017"
+  ],
+  "key_concepts": [
+    "radiómica",
+    "datos cuantitativos ricos en información biológica",
+    "Proliferación celular densa",
+    "Angiogénesis desorganizada",
+    "Hipoxia y acidosis",
+    "Necrosis y fibrosis estromal",
+    "vóxel",
+    "heterogeneidad espacial intratumoral",
+    "C1 (Subject)",
+    "C2 (Style)",
+    "C3 (Composition)",
+    "C4 (Lighting)",
+    "C5 (Negative)",
+    "primer orden",
+    "ignorando por completo dónde está situado cada vóxel",
+    "histograma de intensidades",
+    "Media ($\\mu$) y Mediana",
+    "Varianza ($\\sigma^2$) y Desviación Estándar ($\\sigma$)",
+    "Entropía ($H$) y Energía ($E$)",
+    "entropía de primer orden",
+    "energía",
+    "ceguera espacial",
+    "segundo orden",
+    "Contraste GLCM",
+    "Homogeneidad (IDM)"
+  ]
+}

@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+  post-render: scripts/assemble_site.py
+
+lang: es
+
+website:
+  title: "Inteligencia Artificial en Salud · 1.º Grado en Medicina (UdL)"
+  favicon: MUdL.png
+  page-navigation: false
+  navbar:
+    background: "#0d2538"
+    foreground: "#ffffff"
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "1. Datos"
+        href: libros/datos-grado/index.html
+      - text: "2. Imagen"
+        href: libros/imagen-grado/index.html
+      - text: "3. Radiómica"
+        href: libros/radiomica/index.html
+      - text: "4. LLM"
+        href: libros/llm/index.html
+      - text: "5. Agentes"
+        href: libros/agentes-grado/index.html
+    right:
+      - icon: github
+        href: https://github.com/aotal/ia-salud-medicina-2026
+        aria-label: "Repositorio GitHub"
+
+format:
+  html:
+    theme: cosmo
+    css: styles/portal.css
+    toc: true
+    toc-location: right
+    toc-depth: 2

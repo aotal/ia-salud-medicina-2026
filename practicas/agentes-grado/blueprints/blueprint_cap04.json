@@ -1,0 +1,99 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/agentes-grado/quarto_book/04-evaluacion-trayectorias-supervision-hitl.qmd",
+  "title": "Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL)",
+  "language": "es",
+  "word_count": 1211,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL)",
+      "id": "sec-c04-evaluacion-trayectorias-supervision-hitl"
+    },
+    {
+      "level": 2,
+      "title": "Más allá de la respuesta final: evaluación de trayectorias",
+      "id": "sec-c04-evaluacion-trayectorias"
+    },
+    {
+      "level": 2,
+      "title": "Qué miden los bancos de prueba agénticos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Supervisión humana obligatoria: HITL, HOTL y *Human-in-Command*",
+      "id": "sec-c04-supervision-hitl-hotl-hic"
+    },
+    {
+      "level": 2,
+      "title": "Puntos de confirmación HITL antes de cualquier escritura o cambio irreversible",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Riesgos humanos en la supervisión: fatiga de alertas, sesgo de automatización y *deskilling*",
+      "id": "sec-c04-riesgos-humanos-supervision"
+    },
+    {
+      "level": 2,
+      "title": "Conexión con ciencias básicas de primer curso",
+      "id": "sec-c04-conexion-ciencias-basicas"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "note",
+      "id": null,
+      "title": "Qué miden los bancos de prueba agénticos",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Puntos de confirmación HITL antes de cualquier escritura o cambio irreversible",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "Q(\\tau) = \\frac{1}{T} \\sum_{t=0}^{T-1} c_t"
+  ],
+  "visual_and_table_ids": [
+    "eq-calidad-trayectoria",
+    "fig-evaluacion-trayectorias-hitl",
+    "fig-regimenes-supervision-hitl",
+    "tbl-riesgos-humanos"
+  ],
+  "citation_keys": [
+    "AlAnezi2026",
+    "DeNicolo2026",
+    "Ghayoumizadeh2026",
+    "Karunanayake2026",
+    "Lee2025",
+    "Liu2025",
+    "Liu2026",
+    "Nelson2026",
+    "Schmidgall2026",
+    "Spieser2026",
+    "Sviridov2025",
+    "Utsho2026",
+    "Wang2025"
+  ],
+  "key_concepts": [
+    "trayectoria completa",
+    "supervisión humana obligatoria",
+    "trayectoria",
+    "caja negra de un avión",
+    "AgentClinic",
+    "FHIR-AgentBench",
+    "3MDBench",
+    "MCPEval",
+    "Fidelidad de verificación y parada segura",
+    "el sistema se detiene obligatoriamente ante un",
+    "doble llave en una caja de seguridad",
+    "semáforo en rojo obligatorio",
+    "Fatiga de alertas",
+    "Sesgo de automatización",
+    "Verificación previa antes de avanzar de fase",
+    "Parada programada ante fallo irreparable"
+  ]
+}

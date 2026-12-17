@@ -1,0 +1,115 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/radiomica/quarto_book/03-estandarizacion-tecnica-armonizacion.qmd",
+  "title": "Estandarización Técnica y Armonización Multicéntrica",
+  "language": "es",
+  "word_count": 1671,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Estandarización Técnica y Armonización Multicéntrica",
+      "id": "sec-c04-03-estandarizacion-estandarizacion-tecnica-armonizacion"
+    },
+    {
+      "level": 2,
+      "title": "La crisis de reproducibilidad: adquisición, reconstrucción y delineación",
+      "id": "sec-c04-03-estandarizacion-crisis-reproducibilidad-adquisicion"
+    },
+    {
+      "level": 2,
+      "title": "La Iniciativa IBSI (*Image Biomarker Standardisation Initiative*)",
+      "id": "sec-c04-03-estandarizacion-iniciativa-ibsi-image-biomarker-stan"
+    },
+    {
+      "level": 2,
+      "title": "Armonización estadística multicéntrica frente a armonización en imagen",
+      "id": "sec-c04-03-estandarizacion-armonizacion-estadistica-multicentri"
+    },
+    {
+      "level": 3,
+      "title": "Armonización en el dominio de las características: ComBat",
+      "id": "sec-c04-03-estandarizacion-armonizacion-dominio-caracteristicas"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Origen genómico de ComBat",
+      "id": null
+    },
+    {
+      "level": 3,
+      "title": "Armonización en el dominio de la imagen",
+      "id": "sec-c04-03-estandarizacion-armonizacion-dominio-imagen"
+    },
+    {
+      "level": 2,
+      "title": "Pitfalls metodológicos críticos: *Data Leakage*, confusión por volumen y validación externa",
+      "id": "sec-c04-03-estandarizacion-pitfalls-metodologicos-criticos-data"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: *Data Leakage* invalida resultados completos",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "note",
+      "id": "nte-combat-origen",
+      "title": "Nota: Origen genómico de ComBat",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "warning",
+      "id": "wrn-data-leakage",
+      "title": "Advertencia: *Data Leakage* invalida resultados completos",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "y_{ijg} = \\alpha_g + \\mathbf{X}_{ij}\\boldsymbol{\\beta}_g + \\gamma_{ig} + \\delta_{ig}\\varepsilon_{ijg}"
+  ],
+  "visual_and_table_ids": [
+    "fig-combat-batch-effect",
+    "fig-flujo-evitar-data-leakage",
+    "fig-fuentes-variabilidad-radiomicas",
+    "fig-ibsi-estandarizacion-caracteristicas",
+    "tbl-armonizacion-comparativa"
+  ],
+  "citation_keys": [
+    "Avanzo2026",
+    "Demircioglu2024",
+    "Orlhac2022",
+    "Shin2025",
+    "Stamoulou2021",
+    "Wang2026",
+    "Whybra2024",
+    "Zwanenburg2019",
+    "Zwanenburg2020"
+  ],
+  "key_concepts": [
+    "crisis de reproducibilidad en radiómica",
+    "Parámetros de adquisición",
+    "Algoritmos de reconstrucción",
+    "Variabilidad en la delineación",
+    "estandarizar cómo calculamos las fórmulas",
+    "armonizar las diferencias entre escáneres",
+    "IBSI",
+    "IBSI 1 (Definiciones matemáticas y fantomas de referencia)",
+    "fantoma digital sintético",
+    "cohorte de validación en TC de cáncer de pulmón",
+    "IBSI 2 (Filtros convolucionales)",
+    "Wavelet",
+    "Gabor",
+    "Riesz",
+    "leyes de textura de Laws",
+    "IBSI 3 / Harmonización de flujos completos",
+    "ComBat",
+    "después de extraer las variables radiómicas",
+    "covariables biológicas conocidas",
+    "Bayes empírico",
+    "ComBat longitudinal",
+    "antes",
+    "ComBat (dominio de características)",
+    "Armonización en imagen (física / DL)",
+    "exclusivamente"
+  ]
+}

@@ -1,0 +1,91 @@
+project:
+  type: book
+  post-render: filters/post_render.py
+number-sections: true
+number-depth: 4
+csl: american-medical-association.csl
+lang: es
+link-citations: true
+execute:
+  echo: false
+filters:
+- filters/qa_polish.lua
+book:
+  favicon: MUdL.png
+  title: 'Agentes Clínicos: De las Herramientas al Razonamiento Supervisado'
+  subtitle: Curso de Iniciación en Inteligencia Artificial en Salud (2026) para 1.º de Grado en Medicina
+  author:
+  - name: Antonio Otal
+  date: '2026-12-17'
+  date-format: MMMM YYYY
+  downloads:
+  - pdf
+  sidebar:
+    style: docked
+  chapters:
+  - index.qmd
+  - 01-bucle-agentico-percepcion-verificacion.qmd
+  - 02-memoria-control-grafos-acotados.qmd
+  - 03-orquestacion-multiherramienta-mcp-multiagente.qmd
+  - 04-evaluacion-trayectorias-supervision-hitl.qmd
+  - 05-riesgos-ciberseguridad-gobernanza-clinica.qmd
+  - summary.qmd
+  - references.qmd
+  appendices:
+  - apendice-fundamentos.qmd
+bibliography: references.bib
+format:
+  html:
+    theme: cosmo
+    css: styles/book_layout.css
+    cover-image: images/cover.png
+    reference-location: margin
+    toc: true
+    toc-location: right
+    toc-depth: 3
+  pdf:
+    documentclass: scrreprt
+    pdf-engine: xelatex
+    mermaid-format: png
+    papersize: B5
+    fontsize: 11pt
+    link-bibliography: true
+    link-citations: true
+    lof: true
+    lot: true
+    template-partials:
+    - filters/before-body.tex
+    geometry:
+    - top=30mm
+    - left=20mm
+    - right=20mm
+    - bottom=30mm
+    - headsep=10mm
+    - heightrounded
+    hyperrefoptions:
+    - linktoc=all
+    - pdfwindowui
+    - pdfview=FitBH
+    - pdfstartview=FitB
+    include-in-header:
+      text: '\usepackage{ragged2e}
+
+        \usepackage{tocbibind}
+
+        \usepackage{graphicx}
+
+        \usepackage{fancyhdr}
+
+        \pagestyle{fancy}
+
+        \fancyhf{}
+
+        \renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+
+        \renewcommand{\headrulewidth}{0.5pt}
+
+        \fancyhead[R]{\small\leftmark}
+
+        \fancyfoot[R]{\thepage}
+
+        '

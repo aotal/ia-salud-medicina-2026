@@ -1,0 +1,133 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/radiomica/quarto_book/04-calidad-metodologica-traslacion-clinica.qmd",
+  "title": "Calidad Metodológica, Guías de Reporte y Traslación Clínica",
+  "language": "es",
+  "word_count": 1798,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Calidad Metodológica, Guías de Reporte y Traslación Clínica",
+      "id": "sec-c03-04-calidad-calidad-metodologica-guias-reporte-t"
+    },
+    {
+      "level": 2,
+      "title": "Evolución de las guías de reporte: de TRIPOD a TRIPOD+AI y CLAIM",
+      "id": "sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri"
+    },
+    {
+      "level": 2,
+      "title": "Herramientas de auditoría y calidad metodológica en radiómica",
+      "id": "sec-c03-04-calidad-herramientas-auditoria-calidad-metod"
+    },
+    {
+      "level": 3,
+      "title": "RQS y RQS 2.0 (*Radiomics Quality Score*)",
+      "id": "sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score"
+    },
+    {
+      "level": 2,
+      "title": "Analogía de los RRL con la madurez tecnológica aeroespacial",
+      "id": null
+    },
+    {
+      "level": 3,
+      "title": "METRICS (*METhodological RadiomICs Score*)",
+      "id": "sec-c03-04-calidad-metrics-methodological-radiomics-sco"
+    },
+    {
+      "level": 3,
+      "title": "CLEAR (*CheckList for EvaluAtion of Radiomics research*)",
+      "id": "sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra"
+    },
+    {
+      "level": 2,
+      "title": "Lectura crítica práctica: cómo detectar estudios con alto riesgo de sesgo",
+      "id": "sec-c03-04-calidad-lectura-critica-practica-como-detect"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de fuga de datos que infla el rendimiento publicado",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El puente de la evidencia: hacia ensayos prospectivos y criterios AI-RANO",
+      "id": "sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp"
+    },
+    {
+      "level": 2,
+      "title": "Aplicación práctica del triángulo IBSI + CLEAR + CLAIM",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "note",
+      "id": null,
+      "title": "Analogía de los RRL con la madurez tecnológica aeroespacial",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de fuga de datos que infla el rendimiento publicado",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Aplicación práctica del triángulo IBSI + CLEAR + CLAIM",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-ai-rano-evidencia",
+    "fig-checklist-sesgo-radiomico",
+    "fig-evolucion-guias-reporte",
+    "fig-radiomics-readiness-levels",
+    "fig-vid-138-machine-learning-in-anesthesiolo",
+    "fig-vid-radiomics-validation-bias",
+    "tbl-guias-calidad"
+  ],
+  "citation_keys": [
+    "Avanzo2026",
+    "Collins2024",
+    "Kocak2023",
+    "Kocak2024",
+    "Kocak2024a",
+    "Lambin2017",
+    "Lambin2025",
+    "Pozzi2026",
+    "Tejani2024",
+    "VillanuevaMeyer2024",
+    "Zwanenburg2020"
+  ],
+  "key_concepts": [
+    "guía de reporte",
+    "TRIPOD",
+    "TRIPOD+AI",
+    "Transparencia algorítmica y reproducibilidad",
+    "Calibración además de discriminación",
+    "Equidad y análisis por subgrupos",
+    "CLAIM",
+    "herramientas de auditoría de calidad",
+    "IBSI + CLEAR + CLAIM",
+    "RQS",
+    "RQS 2.0",
+    "METRICS",
+    "$30$ ítems agrupados en $9$ categorías ponderadas",
+    "CLEAR",
+    "$58$ ítems",
+    "CLEAR-E3",
+    "CLAIM 2024",
+    "RQS / RQS 2.0",
+    "lista de verificación rápida de cinco alertas rojas",
+    "¿La relación variables/eventos es peligrosa ($p \\gg n$)?",
+    "¿Se ha comprobado la confusión por volumen y el valor añadido?",
+    "¿Existe calibración y validación externa independiente?",
+    "¿Se especifican los parámetros IBSI y se comparte el código?",
+    "ensayos clínicos prospectivos",
+    "utilidad clínica"
+  ]
+}

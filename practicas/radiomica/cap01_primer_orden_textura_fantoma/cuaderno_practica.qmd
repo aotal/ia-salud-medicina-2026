@@ -1,0 +1,61 @@
+---
+title: "Práctica 1: Primer Orden, Ceguera Espacial y Forma 3D en Fantoma Sintético"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo los microambientes tumorales dejan su huella en el histograma de primer orden (`@sec-c02-01-fundamentos-caracteristicas-primer-orden-histogr`).
+2. Por qué dos tejidos con histología completamente distinta pueden compartir idéntica media, desviación estándar y entropía de primer orden (**ceguera espacial**) y cómo la matriz **GLCM** separa ambos patrones (`@sec-c02-01-fundamentos-caracteristicas-segundo-orden-matric`).
+3. Cómo refleja la **esfericidad ($\Psi$)** la geometría externa de una lesión frente a una esfera perfecta (`@sec-c02-01-fundamentos-caracteristicas-morfologicas-forma-3`).
+
+# Preguntas Conceptuales (Nivel 1.º de Grado en Medicina)
+
+1. **Histograma y biología tumoral:** Un quiste renal simple contiene líquido uniforme, mientras que un carcinoma sólido presenta zonas hipercelulares mezcladas con focos necróticos y pequeñas calcificaciones. ¿Cuál de los dos tendrá mayor **entropía** y **varianza** de primer orden?
+2. **Ceguera espacial:** Tenéis dos biopsias virtuales con exactamente $50\%$ de vóxeles oscuros y $50\%$ de vóxeles claros. En la primera forman dos mitades separadas y en la segunda están salpicados al azar como «sal y pimienta». ¿Qué métrica cambia de forma drástica entre ambas: la **media del histograma** o el **contraste GLCM**?
+3. **Esfericidad e invasividad:** Un nódulo encapsulado presenta una esfericidad $\Psi = 0{,}94$ y un carcinoma infiltrativo espiculado $\Psi = 0{,}48$. ¿Por qué la relación superficie-volumen crece en la lesión espiculada?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. El carcinoma sólido heterogéneo: la coexistencia de densidades dispares dispersa el histograma (mayor varianza) y reparte los vóxeles entre múltiples niveles de gris (mayor entropía).
+2. Cambia drásticamente el **contraste GLCM** (`0,0` en bandas organizadas frente a `2,6125` en el patrón aleatorio del laboratorio), mientras que la media (`1,5`) y el histograma de primer orden permanecen idénticos.
+3. Porque las espículas e irregularidades multiplican el área superficial ($A$) de contacto con el parénquima sano para un mismo volumen ($V$), reduciendo $\Psi = \sqrt[3]{36\pi V^2}/A$.
+:::
+
+# Mini-Laboratorio Guiado en Python
+
+Este laboratorio emplea un **fantoma 3D sintético reproducible** con semilla `SEED = 42` y cero datos reales de pacientes (`fantoma_3d_sintetico.npy` y `mascara_roi_sintetica.npy`). Completad los tres bloques `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1`:** calculad media, desviación estándar, mediana y energía sobre `roi_vals`.
+- **`# TODO 2`:** calculad la entropía de Shannon discretizada en $32$ intervalos (*bins*).
+- **`# TODO 3`:** calculad la diferencia cuadrática media horizontal en `parche_ordenado` frente a `parche_aleatorio` para comprobar la ceguera espacial.
+
+![Gráfica verificada de referencia: corte central del fantoma 3D sintético con su máscara ROI, histograma de primer orden y contraste local entre patrón organizado y aleatorio.](resultado_verificado_cap01.png){#fig-cap01-ref}
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_referencia.json`)
+
+Resultados deterministas calculados con `radiomics_sim.py` (`SEED = 42`):
+
+- **Vóxeles en ROI:** `5045`
+- **Media:** `100.76679` | **Desviación estándar:** `15.55079` | **Mediana:** `100.39794`
+- **Asimetría (*skewness*):** `0.10335` | **Curtosis:** `2.75317` | **Entropía:** `4.59073` bits
+- **Energía:** `52446670.147` | **Energía del gradiente 3D:** `5409203.3995`
+- **Ceguera espacial:** ambos parches tienen media `1.5`, pero su contraste local salta de `0.0` (ordenado) a `2.6125` (aleatorio).
+- **Esfericidad aproximada de caras discretas:** `0.62666` (`2270` caras expuestas).
+:::

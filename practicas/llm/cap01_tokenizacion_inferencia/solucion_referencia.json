@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "tokens_generalista": 50,
+  "tokens_adaptado": 33,
+  "reduccion_tokens_pct": 34.0,
+  "recetas_con_decimal": 3,
+  "prob_120_tau_02": 0.9994,
+  "prob_error_200_tau_02": 0.0,
+  "prob_error_200_tau_07": 0.0122,
+  "prob_error_200_tau_15": 0.09,
+  "exactitud_arbol": 1.0,
+  "exactitud_texto_ingenuo": 0.8167
+}

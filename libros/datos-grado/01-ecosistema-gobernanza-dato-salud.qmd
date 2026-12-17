@@ -1,0 +1,133 @@
+# El Ecosistema y la Gobernanza del Dato en Salud {#sec-c02-01-ecosistema-ecosistema-gobernanza-dato-salud}
+
+Cuando un médico de cabecera ausculta un tórax con el fonendoscopio, no se limita a escuchar un ruido indistinto: separa el murmullo vesicular normal, los crepitantes o un soplo cardíaco, y sabe en qué contexto clínico interpretar cada sonido. En la medicina contemporánea, el fonendoscopio convive con otro instrumento invisible: los sistemas de información que registran millones de datos por segundo. Antes de que cualquier algoritmo de inteligencia artificial (IA) pueda ayudar en un diagnóstico o en la gestión hospitalaria, el futuro médico debe aprender a «auscultar» el dato digital: entender de dónde nace, por qué suele llegar sucio o desordenado y qué reglas garantizan que pueda usarse con rigor y seguridad [@Wilkinson2016; @Mollaie2026].
+
+## De exabytes a zettabytes: motores de la explosión biomédica {#sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos}
+
+Si nunca habéis trabajado con unidades de almacenamiento informático, conviene construir una escala mental sencilla. Un **megabyte (MB)** equivale aproximadamente a una fotografía comprimida o una novela breve; mil megabytes forman un **gigabyte (GB)**, cercano a una película o a cientos de radiografías; mil gigabytes son un **terabyte (TB)**; mil terabytes alcanzan el **petabyte (PB)**; mil petabytes llegan al **exabyte (EB)**; y mil exabytes forman un **zettabyte (ZB)**, es decir, $10^{21}$ bytes. En términos cotidianos, pasar del exabyte al zettabyte equivale a pasar del archivo completo de una red nacional de bibliotecas al tráfico mundial de vídeo y sensores de todo el planeta (véase @fig-escala-unidades-datos) (véase @fig-vid-every-data-storage-device-explained).
+
+::: {#fig-vid-every-data-storage-device-explained .column-body-outset}
+{{< video https://www.youtube.com/watch?v=0hexdhZOO_M >}}
+
+Explicación clara de todos los dispositivos de almacenamiento de datos, desde unidades básicas hasta almacenamiento de datos de alta capacidad, con enfoque en su relevancia en el contexto de la digitalización biomédica.
+:::
+
+![Escala logarítmica de unidades de almacenamiento de datos sanitarios desde kilobytes hasta zettabytes con ejemplos clínicos cotidianos. (Elaboración propia)](images/fig-escala-unidades-datos.jpg){#fig-escala-unidades-datos .column-body-outset}
+
+::: {.callout-important}
+## Requisito previo: Gobernanza desde el diseño de sistemas de adquisición
+
+Antes de que los datos lleguen a un almacén o lago de datos, es fundamental que los sistemas de adquisición (HCE, dispositivos médicos, laboratorios) estén diseñados con gobernanza integrada. Esto incluye validación de entradas, normalización de unidades y mecanismos de auditoría. Ignorar esta capa de control desde el origen genera *Dirty Data* que no se puede limpiar posteriormente sin riesgo de pérdida de fidelidad clínica.
+:::
+
+El sector sanitario genera hoy una fracción creciente de ese volumen mundial de información debido a cuatro motores simultáneos:
+
+1. **Digitalización de la historia clínica electrónica (HCE / EHR):** cada ingreso, consulta de atención primaria, constante vital, prescripción farmacológica y nota evolutiva queda registrada en bases de datos hospitalarias de forma continua.
+2. **Exploraciones de alta resolución:** un único estudio de tomografía computarizada (TC) multicorte o una preparación histológica digitalizada ocupa cientos de megabytes o varios gigabytes frente a unos pocos kilobytes de una analítica sanguínea clásica.
+3. **Secuenciación genómica y ciencias «ómicas»:** leer el genoma completo de un paciente y sus variantes biológicas genera decenas o cientos de gigabytes de archivos crudos por persona.
+4. **Monitorización continua y dispositivos portátiles:** monitores de cuidados intensivos, electrocardiogramas continuos, relojes inteligentes y sensores domésticos registran miles de puntos por minuto fuera incluso de las paredes del hospital.
+
+Sin embargo, acumular volumen bruto no equivale automáticamente a generar conocimiento médico útil [@Kondylakis2023; @Mollaie2026].
+
+## El problema del *Dirty Data* y el síndrome DRIP {#sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip}
+
+En los sistemas informáticos sanitarios abunda el llamado ***Dirty Data*** («dato sucio»): información clínica real que llega incompleta, duplicada, con erratas tipográficas, unidades de medida inconsistentes o formatos incompatibles. Al igual que una muestra de sangre hemolizada o mal etiquetada en el laboratorio impide interpretar correctamente los electrolitos, un dato digital contaminado conduce a conclusiones falsas cuando alimenta un sistema estadístico o un modelo de IA.
+
+Entre los defectos más frecuentes del *Dirty Data* en un hospital destacan:
+
+- **Duplicidad e inconsistencia de identificadores:** un mismo paciente registrado con dos números de historia clínica distintos tras acudir a urgencias sin tarjeta sanitaria.
+- **Unidades mezcladas sin etiqueta:** valores de hemoglobina expresados en $\text{g/dL}$ junto a registros en $\text{g/L}$, o temperaturas en grados Celsius mezcladas con errores de tecleo imposibles (por ejemplo, `368` en lugar de `36,8`).
+- **Valores faltantes silenciosos:** celdas vacías que unas veces significan «no se midió» y otras veces «el parámetro era normal y nadie lo anotó».
+- **Campos de texto libre usados para todo:** alergias graves o dosis de fármacos escritas en prosa abreviada dentro de un campo de observaciones generales en vez de registrarse en una casilla estructurada.
+
+::: {.callout-caution}
+## Riesgo de DRIP: Costos ocultos de la falta de interoperabilidad
+
+El síndrome DRIP no solo retrasa análisis clínicos, sino que también incrementa costos operativos por duplicación de esfuerzos, errores diagnósticos y reingresos evitables. En hospitales grandes, el costo anual de DRIP puede superar los millones de euros por falta de integración semántica entre sistemas de laboratorio, imágenes y HCE.
+:::
+
+Esta situación da lugar al **síndrome DRIP (*Data Rich, Information Poor*)**: hospitales «ricos en datos, pero pobres en información». El centro almacena petabytes de discos llenos de registros, pero cuando un clínico necesita saber cuántos pacientes con insuficiencia cardíaca han reingresado en los últimos treinta días con función renal deteriorada, el sistema tarda semanas en cruzar tablas incompatibles o arroja cifras contradictorias.
+
+## Gobernanza moderna: principios FAIR, linaje y *Datasheets* {#sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l}
+
+Para transformar un almacén caótico de registros en conocimiento clínico fiable se necesita **gobernanza del dato**, es decir, el conjunto de normas, responsabilidades y procesos técnicos que aseguran quién puede acceder a cada dato, cómo se describe y cómo se comprueba su calidad a lo largo del tiempo.
+
+El marco internacional de referencia para que los datos científicos y biomédicos puedan reutilizarse sin perder su significado son los **principios FAIR** [@Wilkinson2016; @Sinaci2020]:
+
+1. ***Findable* (Localizable):** todo conjunto de datos y cada registro relevante debe tener un identificador único y persistente junto con metadatos descriptivos claros que permitan encontrarlo en un catálogo, igual que cada libro en una biblioteca médica tiene una signatura exacta.
+2. ***Accessible* (Accesible):** una vez localizado, debe existir un protocolo transparente y seguro de acceso (autenticación, autorización y auditoría). «Accesible» en medicina **no significa público ni abierto a cualquiera**, sino obtenible bajo reglas legales y éticas verificables.
+3. ***Interoperable* (Interoperable):** los datos deben usar formatos y vocabularios estándar compartidos para que distintos programas y hospitales «hablen el mismo idioma» sin ambigüedad semántica.
+4. ***Reusable* (Reutilizable):** los datos deben ir acompañados de documentación precisa sobre cómo se recogieron, qué criterios de inclusión se aplicaron, qué licencias tienen y qué limitaciones presentan (véase @fig-fair-principles).
+
+![Principios FAIR (Findable, Accessible, Interoperable, Reusable) ilustrados con un diagrama que muestra su relación con otros marcos como el CARE y la Open Data Charter. (Fuente: Stephanie Russo Carroll, Ibrahim Garba, Oscar L. Figueroa-Rodríguez, Jarita Holbrook, Raymond Lovett, Simeon Materechera, CC BY 4.0)](images/fig-fair-principles.png){#fig-fair-principles .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Contexto histórico: Origen de los principios FAIR
+
+Los principios FAIR fueron introducidos en 2016 por Wilkinson et al. como respuesta a la crisis de reutilización de datos científicos. Su adopción en el ámbito biomédico ha sido impulsada por la necesidad de compartir datos clínicos entre centros de investigación y hospitales, especialmente en estudios multicéntricos de enfermedades raras o pandémicas.
+:::
+
+Para garantizar esa reutilización segura en el ámbito biomédico se emplean dos herramientas prácticas de trazabilidad:
+
+::: {.callout-tip .column-margin}
+## Optimización: Plantillas de *Data Cards* para IA clínica
+
+Existen plantillas estandarizadas de *Data Cards* específicas para IA clínica que incluyen secciones obligatorias como 'Inclusión y exclusión', 'Evaluación de sesgos' y 'Limitaciones clínicas'. Usar estas plantillas reduce el tiempo de revisión por parte de comités éticos y facilita la replicabilidad de estudios.
+:::
+
+- **Linaje de datos (*data lineage*):** es el «árbol genealógico» técnico de cada cifra o cohorte. Permite responder en cualquier momento de dónde salió un valor (qué hospital, qué analizador bioquímico, qué fecha), qué filtros de limpieza se aplicaron y qué transformaciones matemáticas sufrió antes de llegar a un modelo. En clínica funciona de modo análogo a la cadena de custodia de una muestra anatomopatológica desde el quirófano hasta el microscopio.
+- **Documentación de cohortes (*Datasheets for Datasets* / *Data Cards*):** propuesta inspirada en las hojas de especificaciones técnicas de componentes electrónicos [@Gebru2021]. Antes de usar un conjunto de datos para entrenar un algoritmo médico, sus creadores redactan una ficha estandarizada que responde a preguntas clave: con qué propósito asistencial se recogió la cohorte, qué rango de edades o sexos incluye, qué grupos están infrarrepresentados, qué errores conocidos contiene y en qué contextos clínicos **no** debe utilizarse [@Gebru2021].
+
+## Lecciones históricas en IA clínica: el caso IBM Watson {#sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso}
+
+Véase @fig-ibm-watson-oncology.
+
+![Interfaz del sistema IBM Watson en una demostración temprana. Este sistema de inteligencia artificial, aunque exitoso en competencias de conocimiento general, enfrentó desafíos significativos al aplicarse a entornos clínicos sin validación prospectiva. (Fuente: Clockready, CC BY-SA 3.0)](images/fig-ibm-watson-oncology.png){#fig-ibm-watson-oncology .column-body-outset}
+
+::: {.callout-warning}
+## Riesgo crítico: Extrapolación de IA genérica a entornos clínicos sin validación prospectiva
+
+La migración de sistemas de IA genérica (como IBM Watson) a entornos clínicos sin validación prospectiva en pacientes reales puede llevar a recomendaciones terapéuticas peligrosas. En el caso de Watson for Oncology, el sistema recomendó tratamientos inadecuados o contraindicados en más del 90% de los casos revisados por oncólogos independientes.
+:::
+
+Uno de los ejemplos educativos más claros sobre por qué la calidad y gobernanza de los datos importan más que la fama de un algoritmo es la experiencia de **IBM Watson for Oncology**. Tras demostrar en 2011 una gran capacidad para responder preguntas de cultura general en el concurso televisivo *Jeopardy!*, el sistema se presentó como una herramienta capaz de recomendar tratamientos oncológicos personalizados leyendo miles de artículos científicos e historias clínicas.
+
+Sin embargo, cuando se desplegó en hospitales reales de distintos países surgieron problemas graves que enseñaron tres lecciones permanentes a la informática médica:
+
+1. **Entrenamiento sobre casos sintéticos o locales no representativos:** en lugar de aprender de grandes cohortes clínicas reales y multicéntricas gobernadas con rigor, buena parte de las recomendaciones se entrenaron con un número reducido de casos hipotéticos redactados por especialistas de un único centro estadounidense, reflejando protocolos y disponibilidad farmacológica locales que no encajaban en hospitales de Europa o Asia.
+2. **Dificultad para leer historia clínica sucia y heterogénea:** la narrativa clínica real contiene negaciones («se descarta infección»), abreviaturas ambiguas y cronologías fragmentadas que confundían la extracción automática cuando no existía estandarización previa.
+3. **Brecha entre demostración mediática y validación clínica prospectiva:** un sistema de apoyo a la decisión médica debe demostrar seguridad, reproducibilidad y trazabilidad del dato en pacientes reales antes de prometer impacto asistencial.
+
+## Del *Data Warehouse* y *Data Lake* al *Data Lakehouse* {#sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak}
+
+Véase @fig-warehouse-lake-lakehouse (véase @fig-vid-why-a-data-lakehouse-architecture).
+
+::: {#fig-vid-why-a-data-lakehouse-architecture .column-body-outset}
+{{< video https://www.youtube.com/watch?v=N8TFwV4Q_w0 >}}
+
+Explicación sobre la arquitectura Data Lakehouse y su relevancia en la evolución de almacenamiento de datos.
+:::
+
+![Comparación visual entre arquitecturas de *Data Warehouse*, *Data Lake* y *Data Lakehouse* en entornos sanitarios, mostrando el esquema en escritura (*schema-on-write*), el esquema en lectura (*schema-on-read*) y las capas híbridas de gobernanza. (Fuente: Nekouš, CC0)](images/fig-warehouse-lake-lakehouse.png){#fig-warehouse-lake-lakehouse .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Contexto técnico: Evolución de arquitecturas de almacenamiento
+
+La transición de *Data Warehouse* a *Data Lakehouse* refleja la necesidad de equilibrar flexibilidad y gobernanza. Mientras que los primeros se inspiraron en bases de datos relacionales tradicionales, los segundos incorporan tecnologías de almacenamiento distribuido como Apache Hadoop y Spark, con capas de metadatos gestionadas por sistemas como Apache Iceberg o Delta Lake.
+:::
+
+¿Dónde se guardan físicamente todos estos datos dentro de una red sanitaria? A lo largo de las últimas décadas han evolucionado tres arquitecturas principales de almacenamiento analítico. Podéis entenderlas comparándolas con distintas formas de organizar los suministros y archivos de un gran hospital:
+
+- ***Data Warehouse* (Almacén de datos):** equivale a una farmacia hospitalaria con estanterías etiquetadas al milímetro. Antes de guardar cualquier dato, hay que limpiarlo, darle estructura tabular estricta (filas y columnas) y encajarlo en un esquema rígido (*schema-on-write*). Ofrece gran fiabilidad y rapidez para informes administrativos o consultas estadísticas clásicas, pero resulta rígido y costoso cuando queremos guardar notas clínicas de texto libre, trazados continuos de electrocardiograma o archivos de imagen médica.
+- ***Data Lake* (Lago de datos):** equivale a una gran nave logística donde se depositan cajas cerradas de cualquier tamaño y formato tal como llegan (tablas, textos, PDF, señales bioeléctricas, imágenes), posponiendo la organización para el momento en que alguien necesite leerlas (*schema-on-read*). Es flexible y barato para almacenar grandes volúmenes, pero sin gobernanza estricta degenera fácilmente en un **«pantano de datos» (*data swamp*)**, donde nadie sabe qué versión es válida, si existen duplicados o si los archivos cumplen las normas de calidad.
+- ***Data Lakehouse* (Lago-almacén):** combina la capacidad del *Data Lake* para alojar todo tipo de datos heterogéneos con una capa intermedia de gobernanza, metadatos, control transaccional y linaje heredada del *Data Warehouse* [@Kondylakis2023]. Permite que un mismo repositorio alimente de forma ordenada tanto cuadros de mando clínicos como cohortes de investigación reproducible.
+
+| Característica | *Data Warehouse* | *Data Lake* | *Data Lakehouse* |
+| :--- | :--- | :--- | :--- |
+| **Tipos de datos** | Estructurados y tabulares | Estructurados, semiestructurados y no estructurados | Todos los tipos clínicos (tablas, texto, señales, imagen) |
+| **Momento del esquema** | Al escribir (*schema-on-write*) | Al leer (*schema-on-read*) | Híbrido con metadatos y validación continua |
+| **Gobernanza y calidad** | Alta por diseño, pero poco flexible | Baja si no se controla (riesgo de *data swamp*) | Alta mediante catálogos, linaje y transacciones |
+| **Coste de escalado** | Elevado para grandes volúmenes | Bajo en almacenamiento de objetos | Bajo-moderado con alta eficiencia analítica |
+| **Uso sanitario típico** | Cuadros de mando y facturación | Archivo bruto de sensores e investigación exploratoria | Plataforma unificada de analítica e IA clínica |
+
+: Comparación estructural entre las arquitecturas *Data Warehouse*, *Data Lake* y *Data Lakehouse* en entornos sanitarios {#tbl-warehouse-lake-lakehouse}

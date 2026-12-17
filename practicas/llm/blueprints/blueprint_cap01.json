@@ -1,0 +1,126 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/llm/quarto_book/01-fundamentos-ia-generativa-fisiologia-llm.qmd",
+  "title": "Fundamentos de IA Generativa y Fisiología del Modelo de Lenguaje",
+  "language": "es",
+  "word_count": 2586,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Fundamentos de IA Generativa y Fisiología del Modelo de Lenguaje",
+      "id": "sec-c02-01-fundamentos-fundamentos-ia-generativa-fisiologia"
+    },
+    {
+      "level": 2,
+      "title": "Del paradigma discriminativo al modelado generativo autorregresivo",
+      "id": "sec-c02-01-fundamentos-paradigma-discriminativo-al-modelado"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Fluidez estadística no equivale a validez clínica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Tokenización clínica: BPE, adaptaciones biomédicas y riesgo en dosis numéricas",
+      "id": "sec-c02-01-fundamentos-tokenizacion-clinica-bpe-adaptacione"
+    },
+    {
+      "level": 2,
+      "title": "Precaución: Fragmentación numérica en tokenización",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Mecánica del Transformer y autoatención en historias clínicas extensas",
+      "id": "sec-c02-01-fundamentos-mecanica-transformer-autoatencion-hi"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Limitaciones de atención en textos largos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Inferencia, control estocástico y modelos de razonamiento",
+      "id": "sec-c02-01-fundamentos-inferencia-control-estocastico-model"
+    },
+    {
+      "level": 2,
+      "title": "El desafío de los datos tabulares y numéricos en LLMs",
+      "id": "sec-c02-01-fundamentos-desafio-datos-tabulares-numericos-ll"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": "wrn-fluidez-vs-verdad-medica",
+      "title": "Advertencia: Fluidez estadística no equivale a validez clínica",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": "cau-tokenizacion-numeros",
+      "title": "Precaución: Fragmentación numérica en tokenización",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": "nte-limitaciones-atencion",
+      "title": "Nota: Limitaciones de atención en textos largos",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "P_{\\theta}(y \\mid \\mathbf{x}) = \\sigma\\left(f_{\\theta}(\\mathbf{x})\\right)",
+    "P_{\\theta}(\\mathbf{x}) = \\prod_{t=1}^{T} P_{\\theta}\\left(x_t \\mid x_1, x_2, \\dots, x_{t-1}\\right) = \\prod_{t=1}^{T} P_{\\theta}\\left(x_t \\mid x_{<t}\\right)",
+    "\\mathcal{L}_{\\text{CLM}}(\\theta) = -\\frac{1}{T}\\sum_{t=1}^{T} \\log P_{\\theta}(x_t \\mid x_{<t})",
+    "\\operatorname{Attention}(\\mathbf{Q}, \\mathbf{K}, \\mathbf{V}) = \\operatorname{softmax}\\left(\\frac{\\mathbf{Q}\\mathbf{K}^{\\top}}{\\sqrt{d_k}} + \\mathbf{M}\\right)\\mathbf{V}",
+    "P_{\\tau}(x_t = w_i \\mid x_{<t}) = \\frac{\\exp\\left(z_i / \\tau\\right)}{\\sum_{j=1}^{|\\mathcal{V}|} \\exp\\left(z_j / \\tau\\right)}"
+  ],
+  "visual_and_table_ids": [
+    "fig-comparacion-modelos",
+    "fig-desafio-datos-tabulares",
+    "fig-inferencia-control-stocastico",
+    "fig-tokenizacion-bpe",
+    "fig-transformer-mecanica",
+    "fig-vid-harmonic-harnessing-llms-for-tabular",
+    "fig-vid-nlp-pipeline-explained-from-raw-data",
+    "tbl-discriminativo-vs-generativo"
+  ],
+  "citation_keys": [
+    "Brodeur2026",
+    "Chen2026",
+    "Goh2024",
+    "Grinsztajn2022",
+    "Huang2025",
+    "JimenezGutierrez2023",
+    "Lanz2026",
+    "Omiye2024",
+    "Sennrich2016",
+    "Singhal2023",
+    "Vaswani2017"
+  ],
+  "key_concepts": [
+    "enfoque discriminativo",
+    "generativo autorregresivo",
+    "autorregresivo",
+    "entropía cruzada negativa",
+    "fluidez estadística",
+    "Pregunta que responde",
+    "Tipo de entrada",
+    "Criterio de entrenamiento",
+    "Verificación necesaria",
+    "tokens",
+    "fragmentación desigual",
+    "los cortes de BPE sobre cifras decimales y dosis",
+    "Transformer",
+    "etiqueta de posición",
+    "codificación posicional",
+    "logits",
+    "temperatura",
+    "mayor latencia de espera",
+    "mayor consumo computacional y energético",
+    "árboles de decisión",
+    "serialización"
+  ]
+}

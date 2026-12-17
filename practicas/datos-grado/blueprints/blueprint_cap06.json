@@ -1,0 +1,137 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/06-anotacion-datos-factor-humano.qmd",
+  "title": "La Anotación de Datos y el Factor Humano",
+  "language": "es",
+  "word_count": 1752,
+  "headings": [
+    {
+      "level": 1,
+      "title": "La Anotación de Datos y el Factor Humano",
+      "id": "sec-c07-06-anotacion-anotacion-datos-factor-humano"
+    },
+    {
+      "level": 2,
+      "title": "La crisis de la anotación médica",
+      "id": "sec-c07-06-anotacion-crisis-anotacion-medica"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de sobrecarga asistencial en anotación médica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Variabilidad inter-observador, Índice Kappa de Cohen y ruido en la etiqueta",
+      "id": "sec-c07-06-anotacion-variabilidad-inter-observador-indice"
+    },
+    {
+      "level": 2,
+      "title": "Taxonomías y ontologías clínicas para etiquetado estándar",
+      "id": "sec-c07-06-anotacion-taxonomias-ontologias-clinicas-etiqu"
+    },
+    {
+      "level": 2,
+      "title": "Requisito obligatorio: uso de ontologías clínicas normalizadas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Contexto: jerarquía y poscoordinación en ontologías clínicas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Herramientas prácticas de anotación médica",
+      "id": "sec-c07-06-anotacion-herramientas-practicas-anotacion-med"
+    },
+    {
+      "level": 2,
+      "title": "Anotación de texto clínico: NER y enlace de entidades",
+      "id": "sec-c07-06-anotacion-anotacion-texto-clinico-ner-enlace-e"
+    },
+    {
+      "level": 2,
+      "title": "Contexto: importancia de la negación y temporalidad en NER clínico",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Aprendizaje activo (*Active Learning*) y gobernanza *Human-in-the-loop*",
+      "id": "sec-c07-06-anotacion-aprendizaje-activo-active-learning-g"
+    },
+    {
+      "level": 2,
+      "title": "Optimización: estrategia de muestreo por incertidumbre",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de sobrecarga asistencial en anotación médica",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito obligatorio: uso de ontologías clínicas normalizadas",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto: jerarquía y poscoordinación en ontologías clínicas",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto: importancia de la negación y temporalidad en NER clínico",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Optimización: estrategia de muestreo por incertidumbre",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\kappa = \\frac{p_o - p_e}{1 - p_e}"
+  ],
+  "visual_and_table_ids": [
+    "fig-crisis-anotacion-medica",
+    "fig-kappa-cohen",
+    "fig-ner-clinico",
+    "fig-taxonomias-clinicas",
+    "fig-vid-how-to-annotate-3d-medical-images-us",
+    "fig-vid-what-is-human-in-the-loop-with-ai-ho",
+    "tbl-herramientas-anotacion"
+  ],
+  "citation_keys": [
+    "Abdaoui2025",
+    "Abhishek2025",
+    "BobesBascaran2021",
+    "Landis1977"
+  ],
+  "key_concepts": [
+    "Exige alta cualificación clínica",
+    "Consume tiempo asistencial escaso",
+    "Presenta ambigüedad clínica real",
+    "Índice Kappa de Cohen ($\\kappa$)",
+    "consenso Delphi",
+    "ontologías y taxonomías estándar",
+    "3D Slicer e ITK-SNAP",
+    "Label Studio",
+    "texto clínico",
+    "tablas",
+    "series temporales (ECG/EEG)",
+    "negación",
+    "temporalidad",
+    "muestreo por incertidumbre",
+    "exclusivamente sobre esos casos fronterizos más informativos",
+    "3D Slicer / ITK-SNAP",
+    "VIA"
+  ]
+}

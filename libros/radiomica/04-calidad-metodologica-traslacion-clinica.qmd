@@ -1,0 +1,198 @@
+# Calidad Metodológica, Guías de Reporte y Traslación Clínica {#sec-c03-04-calidad-calidad-metodologica-guias-reporte-t}
+
+Cada año se publican miles de artículos que proponen una «firma radiómica» con resultados aparentemente espectaculares en un conjunto de prueba reducido; sin embargo, apenas una fracción minúscula llega a utilizarse en los comités de tumores de un hospital [@Pozzi2026]. Esta brecha entre la promesa académica y la práctica clínica real no se debe solo a la dificultad biológica, sino a fallos de diseño, transparencia y rigor estadístico. Para cerrarla, la comunidad médica y de física médica ha construido un ecosistema sólido de guías de reporte y escalas de auditoría metodológica [@Avanzo2026; @Kocak2024a].
+
+## Evolución de las guías de reporte: de TRIPOD a TRIPOD+AI y CLAIM {#sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri}
+
+Una **guía de reporte** es una lista de verificación que exige a los autores explicar con total claridad qué datos usaron, cómo construyeron su modelo y cómo lo evaluaron, de manera que cualquier investigador independiente pueda reproducirlo y juzgar sus sesgos.
+
+En modelos predictivos clínicos, el estándar histórico fue **TRIPOD** (*Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis*, 2015), pensado inicialmente para regresiones logísticas o de Cox clásicas. Con la irrupción del aprendizaje automático y las firmas de imagen de alta dimensión, en 2024 se publicó la actualización **TRIPOD+AI** [@Collins2024]. Sus aportaciones clave respecto a la versión clásica incluyen (véase @fig-evolucion-guias-reporte) (véase @fig-vid-138-machine-learning-in-anesthesiolo):
+
+::: {#fig-vid-138-machine-learning-in-anesthesiolo .column-body-outset}
+{{< video https://www.youtube.com/watch?v=V6zrSOJPvkw >}}
+
+Video educativo sobre 138🎓 Machine Learning in Anesthesiology Masterclass 🔬 TRIPOD-AI Explained 🚀
+:::
+
+::: {#fig-evolucion-guias-reporte .column-body-outset}
+```{mermaid}
+graph TD
+    subgraph 2015
+        TRIPOD[TRIPOD 2015]
+        T1[Regresión logística/Cox]
+        T2[Enfoque clásico]
+        TRIPOD --- T1
+        TRIPOD --- T2
+    end
+
+    subgraph 2024
+        TRIPODAI[TRIPOD+AI 2024]
+        CLAIM[CLAIM 2024]
+        
+        subgraph Requisitos_Clave_TRIPODAI
+            A1[Transparencia algorítmica]
+            A2[Calibración vs Discriminación]
+            A3[Equidad y subgrupos]
+        end
+        
+        subgraph Requisitos_Clave_CLAIM
+            C1[Origen y adquisición de imagen]
+            C2[Ground truth clínico]
+            C3[Partición por paciente]
+        end
+
+        TRIPODAI --- A1
+        TRIPODAI --- A2
+        TRIPODAI --- A3
+        
+        CLAIM --- C1
+        CLAIM --- C2
+        CLAIM --- C3
+    end
+
+    TRIPOD == Actualización por ML ==> TRIPODAI
+    TRIPOD == Específica Imagen ==> CLAIM
+    
+    style TRIPOD fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style TRIPODAI fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style CLAIM fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+```
+
+Evolución de las guías de reporte para modelos predictivos clínicos: desde TRIPOD (2015) hasta las actualizaciones TRIPOD+AI y CLAIM (2024), destacando los nuevos requisitos de transparencia algorítmica, calibración y equidad.
+:::
+
+- **Transparencia algorítmica y reproducibilidad:** obligación de detallar el preprocesamiento, el manejo de valores perdidos, la selección de hiperparámetros y la disponibilidad de código y pesos o ecuaciones del modelo [@Collins2024].
+- **Calibración además de discriminación:** no basta con reportar un área bajo la curva ROC (AUC) alta; un modelo clínico debe demostrar que cuando predice un $30\%$ de riesgo de malignidad, aproximadamente $30$ de cada $100$ pacientes con esa puntuación presentan realmente el evento (buena calibración) [@Collins2024].
+- **Equidad y análisis por subgrupos:** exigencia de evaluar si el rendimiento cae en grupos concretos por edad, sexo, estadio o centro hospitalario, junto con una participación transparente de los pacientes y profesionales en el diseño clínico [@Collins2024].
+
+De forma complementaria y específica para imagen médica, la guía **CLAIM** (*Checklist for Artificial Intelligence in Medical Imaging*, actualizada en 2024) exige documentar con precisión el origen de las imágenes, los parámetros de adquisición, el estándar de referencia utilizado como verdad clínica (*ground truth*, por ejemplo biopsia frente a seguimiento) y la estrategia de partición por paciente para evitar que cortes del mismo individuo acaben simultáneamente en entrenamiento y prueba [@Tejani2024].
+
+## Herramientas de auditoría y calidad metodológica en radiómica {#sec-c03-04-calidad-herramientas-auditoria-calidad-metod}
+
+Mientras que las guías de reporte verifican si un estudio *está bien explicado*, las **herramientas de auditoría de calidad** puntúan o verifican si el estudio *está bien hecho* desde el punto de vista científico y técnico, alineándose con el triángulo **IBSI + CLEAR + CLAIM** [@Kocak2023; @Tejani2024; @Avanzo2026]:
+
+### RQS y RQS 2.0 (*Radiomics Quality Score*) {#sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score}
+
+En 2017, Lambin y colaboradores propusieron el **RQS** clásico: una escala de $16$ criterios con un máximo de $36$ puntos que premiaba aspectos esenciales como la estabilidad *test-retest*, el ajuste por comparaciones múltiples, la validación multicéntrica, la calibración, el análisis de utilidad clínica y la ciencia abierta [@Lambin2017].
+
+Con la experiencia acumulada tras cientos de revisiones sistemáticas, en 2025 se presentó **RQS 2.0** [@Lambin2025]. Su gran novedad es adaptar los criterios a la radiómica moderna (incluyendo modelos híbridos y aprendizaje profundo) e introducir el concepto de **Niveles de Madurez Radiómica (*Radiomics Readiness Levels*, RRL)**, inspirados en los niveles de madurez tecnológica (TRL): clasifican un biomarcador desde la prueba de concepto exploratoria en fantomas o pequeñas cohortes retrospectivas hasta los ensayos clínicos prospectivos multicéntricos y la aprobación regulatoria para uso hospitalario rutinario [@Lambin2025] (véase @fig-radiomics-readiness-levels).
+
+::: {#fig-radiomics-readiness-levels .column-body-outset}
+```{mermaid}
+graph TD
+    A[RRL 1: Prueba de concepto en fantomas] --> B[RRL 2: Cohortes retrospectivas pequeñas]
+    B --> C[RRL 3: Validación multicéntrica retrospectiva]
+    C --> D[RRL 4: Ensayo clínico prospectivo único]
+    D --> E[RRL 5: Ensayo clínico prospectivo multicéntrico]
+    E --> F[RRL 6: Aprobación regulatoria y uso rutinario]
+```
+
+Progresión de los Niveles de Madurez Radiómica (RRL), desde la prueba de concepto en fantomas hasta la aprobación regulatoria para uso clínico rutinario, inspirados en los Technology Readiness Levels (TRL) de la NASA.
+:::
+
+::: {.callout-note .column-margin}
+## Analogía de los RRL con la madurez tecnológica aeroespacial
+
+Los *Radiomics Readiness Levels* replican la lógica de los *Technology Readiness Levels* (TRL) de la NASA, donde un prototipo debe superar etapas de validación incremental antes del despliegue operativo. Esta progresión escalonada evita que biomarcadores en fase de fantoma salten directamente a la práctica clínica sin evidencia prospectiva.
+:::
+
+### METRICS (*METhodological RadiomICs Score*) {#sec-c03-04-calidad-metrics-methodological-radiomics-sco}
+
+Publicado en 2024 tras un consenso internacional Delphi avalado por la *European Society of Medical Imaging Informatics* (EuSoMII), **METRICS** evalúa la calidad metodológica mediante **$30$ ítems agrupados en $9$ categorías ponderadas** (diseño del estudio, datos de imagen, segmentación, procesamiento y extracción, selección de características, preparación de datos, modelado y evaluación, validación y ciencia abierta) [@Kocak2024]. A diferencia del RQS clásico —que penalizaba con severidad no hacer estudios fantasma o prospectivos desde el inicio y dejaba menos margen a los modelos de *deep learning*—, METRICS asigna pesos calibrados según la importancia real de cada paso y ofrece una puntuación porcentual de $0\%$ a $100\%$ aplicable tanto a radiómica artesanal como a *deep radiomics* [@Kocak2024; @Kocak2024a].
+
+### CLEAR (*CheckList for EvaluAtion of Radiomics research*) {#sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra}
+
+Endosada por la *European Society of Radiology* (ESR) y EuSoMII en 2023, **CLEAR** ofrece una lista de verificación paso a paso de **$58$ ítems** diseñada para acompañar a autores y revisores desde el título hasta la compartición de datos y código [@Kocak2023]. Su versión abreviada (**CLEAR-E3**) facilita la revisión rápida en revistas científicas garantizando que ningún detalle crítico del flujo IBSI, del tamaño muestral ni de la separación de datos quede oculto [@Kocak2023; @Avanzo2026].
+
+| Herramienta | Tipo y año | Qué evalúa / Estructura | Fortaleza distintiva |
+| :--- | :--- | :--- | :--- |
+| **TRIPOD+AI** | Guía de reporte (2024) | $27$ ítems adaptados a modelos predictivos con ML/IA [@Collins2024] | Exige calibración, transparencia de código y análisis de equidad por subgrupos |
+| **CLAIM 2024** | Guía de reporte en imagen (2024) | Lista estructurada de IA en imagen médica [@Tejani2024] | Detalla partición estricta por paciente, estándares de referencia y trazabilidad DICOM |
+| **CLEAR** | Checklist de radiómica (2023) | $58$ ítems específicos del flujo radiómico [@Kocak2023] | Cubre paso a paso preprocesamiento IBSI, discretización, filtros y código abierto |
+| **METRICS** | Puntuación de calidad (2024) | $30$ ítems en $9$ categorías ponderadas ($0$–$100\%$) [@Kocak2024] | Consenso internacional equilibrado para radiómica *handcrafted* y *deep radiomics* |
+| **RQS / RQS 2.0** | Puntuación y madurez (2017 / 2025) | Criterios de calidad + *Radiomics Readiness Levels* [@Lambin2017; @Lambin2025] | Conecta la calidad metodológica con los escalones de traslación clínica y ensayo prospectivo |
+
+: Comparación de las principales guías de reporte y herramientas de auditoría metodológica en radiómica {#tbl-guias-calidad}
+
+## Lectura crítica práctica: cómo detectar estudios con alto riesgo de sesgo {#sec-c03-04-calidad-lectura-critica-practica-como-detect}
+
+Antes de que un servicio de radiología o física médica adopte un biomarcador radiómico, cualquier estudiante o médico puede aplicar una **lista de verificación rápida de cinco alertas rojas** inspirada en CLEAR, METRICS y TRIPOD+AI [@Kocak2023; @Kocak2024; @Collins2024] (véase @fig-checklist-sesgo-radiomico) (véase @fig-vid-radiomics-validation-bias):
+
+::: {#fig-vid-radiomics-validation-bias .column-body-outset}
+{{< video https://www.youtube.com/watch?v=kDLM2-0ix4w >}}
+
+Vídeo educativo sobre validación, sesgos y uso clínico en radiómica. Aborda de forma crítica la validación, la reproducibilidad, la fuga de datos (data leakage) y los desafíos para traducir la investigación radiómica en la práctica clínica, en perfecta alineación con la lista de verificación de alertas rojas presentada en la sección.
+:::
+
+::: {#fig-checklist-sesgo-radiomico .column-body-outset}
+```{mermaid}
+graph TD
+    A[Estudio de Biomarcador Radiómico] --> B{¿Fuga de datos?}
+    B -- Sí --> C[AUC inflado: Rechazar]
+    B -- No --> D{"¿p >> n sin validación?"}
+    D -- Sí --> E[Sobreajuste probable: Rechazar]
+    D -- No --> F{¿Supera a modelo clínico simple?}
+    F -- No --> G[Sin valor añadido: Rechazar]
+    F -- Sí --> H{¿Validación externa e independiente?}
+    H -- No --> I[Nivel exploratorio: Precaución]
+    H -- Sí --> J{¿Parámetros IBSI y código?}
+    J -- No --> K[Irreproducible: Rechazar]
+    J -- Sí --> L[Estudio de alta calidad: Adoptar]
+
+    style C fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#f96,stroke:#333,stroke-width:2px
+    style G fill:#f96,stroke:#333,stroke-width:2px
+    style K fill:#f96,stroke:#333,stroke-width:2px
+    style L fill:#9f9,stroke:#333,stroke-width:2px
+    style I fill:#ff9,stroke:#333,stroke-width:2px
+```
+
+Flujo de decisión para la evaluación crítica de estudios radiómicos. La figura destaca las cinco 'alertas rojas' que indican un alto riesgo de sesgo: desde la fuga de datos en la normalización hasta la falta de validación externa y el incumplimiento de los estándares IBSI.
+:::
+
+::: {.callout-caution}
+## Riesgo de fuga de datos que infla el rendimiento publicado
+
+Antes de evaluar cualquier biomarcador radiómico, verificar que la normalización, la armonización ComBat y la selección de características se hayan calculado exclusivamente sobre el conjunto de entrenamiento. Si cualquier estadístico de ajuste se estimó con la cohorte completa antes de la partición, el AUC reportado queda contaminado y no refleja el rendimiento real ante nuevos pacientes.
+:::
+
+1. **¿Hubo fuga de datos (*data leakage*)?** Comprobad si la normalización, la armonización ComBat o la selección de características se calcularon sobre toda la cohorte antes de separar el conjunto de prueba (véase @sec-c04-03-estandarizacion-armonizacion-dominio-caracteristicas). Si es así, el AUC publicado está inflado artificialmente.
+2. **¿La relación variables/eventos es peligrosa ($p \gg n$)?** Desconfiad de estudios que prueban $1500$ características sobre apenas $40$ pacientes con evento positivo sin validación cruzada anidada ni ajuste por comparaciones múltiples.
+3. **¿Se ha comprobado la confusión por volumen y el valor añadido?** Verificad si la firma radiómica supera de forma estadísticamente significativa a un modelo simple basado solo en el volumen tumoral y en los factores clínicos conocidos (edad, estadio, marcador sérico) (véase @sec-c04-03-estandarizacion-pitfalls-metodologicos-criticos-data).
+4. **¿Existe calibración y validación externa independiente?** Un estudio unicéntrico con partición aleatoria interna (sin cohorte externa de otro centro o periodo temporal, ni curva de calibración) permanece en nivel exploratorio temprano [@Pozzi2026].
+5. **¿Se especifican los parámetros IBSI y se comparte el código?** Si el artículo no declara el tamaño isotrópico del vóxel, el ancho o número de *bins* ni la versión del extractor, el biomarcador es irreproducible fuera del ordenador de los autores [@Zwanenburg2020; @Kocak2023] (véase @sec-c04-03-estandarizacion-iniciativa-ibsi-image-biomarker-stan).
+
+## El puente de la evidencia: hacia ensayos prospectivos y criterios AI-RANO {#sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp}
+
+Superar el «valle de la muerte» traslacional exige pasar de estudios retrospectivos observacionales a **ensayos clínicos prospectivos** donde el biomarcador de imagen demuestre un beneficio real para el paciente —por ejemplo, evitar biopsias innecesarias o ajustar antes un tratamiento ineficaz— evaluado mediante análisis de **utilidad clínica** (como las curvas de decisión neta) y estudios de coste-efectividad [@Lambin2025; @Pozzi2026].
+
+Un ejemplo paradigmático de este puente normativo y clínico se observa en neuro-oncología con la iniciativa **AI-RANO** (*Artificial Intelligence for Response Assessment in Neuro-Oncology*) [@VillanuevaMeyer2024]. Tradicionalmente, evaluar si un glioblastoma responde al tratamiento se basaba en medidas bidimensionales de los criterios RANO clásicos. AI-RANO establece estándares consensuados sobre cómo integrar segmentación volumétrica, características cuantitativas y seguimiento longitudinal en ensayos clínicos prospectivos, definiendo controles estrictos de calidad de imagen, reproducibilidad entre centros y criterios objetivos para validar si una herramienta automatizada mejora la evaluación de la respuesta tumoral frente a la lectura convencional [@VillanuevaMeyer2024]. Solo recorriendo esa escalera de evidencia —desde el fantoma IBSI hasta la validación prospectiva estandarizada— un número extraído de una imagen se convierte en un verdadero instrumento médico (véase @fig-ai-rano-evidencia).
+
+::: {#fig-ai-rano-evidencia .column-body-outset}
+```{mermaid}
+graph TD
+    A[Fantoma IBSI] --> B[Estudios Retrospectivos]
+    B --> C{Validación Externa}
+    C --> D[Ensayo Prospectivo]
+    D --> E[Utilidad Clínica]
+    
+    subgraph "Iniciativa AI-RANO (Neuro-oncología)"
+    C -.-> F[Estándares de Segmentación Volumétrica]
+    F -.-> G[Control de Calidad entre Centros]
+    end
+    
+    E --> H[Decisión Médica: Evitar biopsia o ajustar tratamiento]
+    
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+    style H fill:#bbf,stroke:#333,stroke-width:2px
+```
+
+Flujo de traducción y validación de biomarcadores de imagen radiómica, desde la estandarización técnica hasta la utilidad clínica prospectiva, destacando la iniciativa AI-RANO en neuro-oncología.
+:::
+
+::: {.callout-tip .column-margin}
+## Aplicación práctica del triángulo IBSI + CLEAR + CLAIM
+
+Al diseñar un estudio radiómico, utilizar CLEAR como lista de verificación paso a paso durante la redacción, aplicar METRICS para autoevaluar la puntuación de calidad antes de enviar y contrastar el cumplimiento con TRIPOD+AI y CLAIM para satisfacer a los revisores. Las tres herramientas son complementarias, no sustitutivas.
+:::
+

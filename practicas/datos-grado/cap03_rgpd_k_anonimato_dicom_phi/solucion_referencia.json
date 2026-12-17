@@ -1,0 +1,9 @@
+{
+  "n_pacientes_cohorte_sintetica": 40,
+  "k_minimo_bruto": 1,
+  "k_minimo_generalizado": 2,
+  "patient_name_sin_limpiar": "DOCENTE^PACIENTE^SINTETICO",
+  "patient_name_anonimizado": "ANONIMIZADO",
+  "archivo_dicom_sucio": "dicom_sintetico_sin_limpiar/estudio_docente.dcm",
+  "archivo_dicom_anonimizado": "dicom_sintetico_anonimizado/estudio_docente_anon.dcm"
+}

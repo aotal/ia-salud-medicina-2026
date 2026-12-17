@@ -1,0 +1,160 @@
+# Fundamentos de IA Generativa y Fisiología del Modelo de Lenguaje {#sec-c02-01-fundamentos-fundamentos-ia-generativa-fisiologia}
+
+Cuando abrís una herramienta conversacional y le pedís que resuma unos apuntes de Anatomía o explique por qué sube la frecuencia cardíaca durante el ejercicio, la respuesta aparece palabra tras palabra con una fluidez sorprendente. Sin embargo, debajo de esa interfaz no hay ninguna mente ni ningún conocimiento biológico consciente: un **Gran Modelo de Lenguaje (LLM, *Large Language Model*)** es una calculadora probabilística gigante que estima cuál es el fragmento de texto más verosímil para continuar una secuencia [@Singhal2023; @Omiye2024]. Comprender desde cero cómo trocea las palabras, cómo relaciona unas partes de un texto con otras y cómo decide qué símbolo escribir a continuación resulta indispensable para cualquier futuro médico antes de usar estas herramientas en el estudio o en el hospital.
+
+## Del paradigma discriminativo al modelado generativo autorregresivo {#sec-c02-01-fundamentos-paradigma-discriminativo-al-modelado}
+
+Durante años, la mayoría de los programas de inteligencia artificial en medicina funcionaron bajo el **enfoque discriminativo**. Para entenderlo sin tecnicismos, imaginad la oficina de clasificación automática de una empresa de paquetería: cada caja pasa por una báscula y un escáner que miden tres datos fijos (peso, tamaño y código postal) y la máquina simplemente abre una de dos compuertas posibles («envío urgente» o «envío estándar»). De forma análoga, un modelo discriminativo clásico recibe una ficha fija de mediciones numéricas —por ejemplo, edad, temperatura corporal y recuento de glóbulos blancos— y calcula la probabilidad de una etiqueta concreta dentro de una lista cerrada de opciones:
+
+$$
+P_{\theta}(y \mid \mathbf{x}) = \sigma\left(f_{\theta}(\mathbf{x})\right)
+$$
+
+En esta expresión, $\mathbf{x}$ representa la lista ordenada de datos de entrada del paciente, $y$ es la etiqueta buscada (por ejemplo, «alto riesgo» frente a «bajo riesgo»), $f_{\theta}$ es la fórmula interna ajustada durante el entrenamiento mediante millones de parámetros $\theta$, y $\sigma$ convierte la puntuación calculada en un porcentaje entre $0$ y $1$ (véase @fig-comparacion-modelos).
+
+::: {#fig-comparacion-modelos .column-body-outset}
+```{mermaid}
+flowchart LR
+    subgraph Discriminativo["Modelo discriminativo clásico"]
+        A["Entrada: tabla clínica fija<br/>(edad, temperatura, leucocitos)"] --> B["Clasificador P(y | x)"]
+        B --> C["Salida: categoría cerrada<br/>(riesgo alto / bajo)"]
+    end
+
+    subgraph Generativo["Modelo generativo autorregresivo"]
+        F["Entrada: secuencia de tokens<br/>(x1, x2, ...)"] --> G["Cálculo P(xt | x<t)"]
+        G --> H["Salida: siguiente token<br/>(palabra tras palabra)"]
+    end
+```
+
+Comparación entre modelos discriminativos clásicos y modelos generativos autorregresivos según su tipo de entrada y salida.
+:::
+
+Un modelo **generativo autorregresivo**, en cambio, abandona las casillas fijas y trabaja como quien redacta una carta palabra por palabra mirando únicamente lo que ya hay escrito en el folio. Si dividimos un texto en una secuencia ordenada de piezas llamadas $\mathbf{x} = (x_1, x_2, \dots, x_T)$, el modelo calcula la probabilidad de toda la frase multiplicando la probabilidad de cada pieza siguiente dada la historia previa $x_{<t}$:
+
+$$
+P_{\theta}(\mathbf{x}) = \prod_{t=1}^{T} P_{\theta}\left(x_t \mid x_1, x_2, \dots, x_{t-1}\right) = \prod_{t=1}^{T} P_{\theta}\left(x_t \mid x_{<t}\right)
+$$
+
+El término **autorregresivo** significa precisamente eso: cada nueva pieza generada ($x_t$) pasa a formar parte del texto anterior para calcular la pieza siguiente ($x_{t+1}$). Durante el entrenamiento previo (*pre-training*), el ordenador lee miles de millones de frases e intenta adivinar la palabra oculta en cada posición, recibiendo una penalización matemática —llamada **entropía cruzada negativa**— cada vez que asigna baja probabilidad a la palabra que realmente figuraba en el texto:
+
+$$
+\mathcal{L}_{\text{CLM}}(\theta) = -\frac{1}{T}\sum_{t=1}^{T} \log P_{\theta}(x_t \mid x_{<t})
+$$
+
+Esta ecuación encierra una advertencia clave para la práctica médica: el modelo se entrena para maximizar la **fluidez estadística**, no para contrastar hechos en un laboratorio ni verificar la realidad biológica [@Omiye2024]. Si un texto médico falso está redactado con estilo impecable, la fórmula puede continuarlo con total seguridad aparente aunque carezca de validez clínica.
+
+::: {#wrn-fluidez-vs-verdad-medica .callout-warning}
+## Advertencia: Fluidez estadística no equivale a validez clínica
+
+Los modelos generativos autorregresivos priorizan la coherencia textual sobre la veracidad factual. Un texto médico falso pero bien estructurado puede ser replicado con aparente seguridad. Revisar siempre las afirmaciones críticas con fuentes clínicas independientes.
+:::
+
+| Característica | Modelo discriminativo clásico | Modelo generativo autorregresivo (LLM) | Impacto en primer curso de Medicina |
+| :--- | :--- | :--- | :--- |
+| **Pregunta que responde** | ¿A qué categoría cerrada pertenece este caso? | ¿Cuál es la pieza de texto más probable a continuación? | El LLM redacta texto libre, pero puede inventar datos |
+| **Tipo de entrada** | Ficha numérica de columnas fijas | Secuencia variable de palabras y símbolos | Acepta notas narrativas extensas sin formato rígido |
+| **Criterio de entrenamiento** | Separar correctamente clases definidas | Predecir la siguiente pieza textual en corpus masivos | Fluidez gramatical no equivale a verdad médica |
+| **Verificación necesaria** | Comprobar sensibilidad y especificidad | Revisar omisiones, dosis y fuentes originales | Nunca sustituir la lectura crítica por el tono seguro |
+
+: Comparación introductoria entre clasificación discriminativa clásica y generación autorregresiva de texto {#tbl-discriminativo-vs-generativo}
+
+## Tokenización clínica: BPE, adaptaciones biomédicas y riesgo en dosis numéricas {#sec-c02-01-fundamentos-tokenizacion-clinica-bpe-adaptacione}
+
+Un ordenador no lee letras ni palabras como nuestros ojos; opera exclusivamente con números enteros. Por eso, antes de procesar una frase clínica, el sistema debe trocearla en unidades discretas llamadas ***tokens*** y cambiar cada trozo por su número de catálogo dentro de un diccionario cerrado $\mathcal{V}$ (que suele tener entre $32\,000$ y $128\,000$ entradas).
+
+El método más extendido para fabricar ese diccionario se llama ***Byte-Pair Encoding* (BPE)** [@Sennrich2016]. Su lógica se parece a crear abreviaturas para ahorrar espacio al tomar apuntes: el algoritmo empieza con letras sueltas, busca la pareja de símbolos que más veces aparece junta en miles de libros (por ejemplo, `e` + `s` $\rightarrow$ `es`), la fusiona en un solo bloque nuevo y repite el proceso miles de veces hasta llenar el diccionario.
+
+Como la mayoría de los modelos comerciales se entrenan sobre todo con páginas web, noticias y libros generales, las palabras cotidianas (`casa`, `dolor`, `agua`) caben en un único *token*, pero el vocabulario médico especializado sufre una **fragmentación desigual** [@Lanz2026; @JimenezGutierrez2023]. Términos frecuentes en asignaturas básicas como `colecistectomía`, `electrocardiograma` o nombres de medicamentos compuestos se rompen en múltiples sílabas arbitrarias. Esto ocupa mucho más espacio en la memoria de trabajo del modelo, encarece el cálculo y hace más frágil la representación de palabras médicas raras [@Lanz2026]. Por ese motivo se han desarrollado vocabularios adaptados al entorno sanitario —como ***Medical Tokenization via Byte-Pair Encoding* (MedTPE)** y tokenizadores biomédicos— que conservan enteras raíces griegas y latinas (`hiper-`, `hipo-`, `-itis`, `-ectomía`) para reducir la fragmentación innecesaria [@Lanz2026] (véase @fig-vid-nlp-pipeline-explained-from-raw-data).
+
+::: {#fig-vid-nlp-pipeline-explained-from-raw-data .column-body-outset}
+{{< video https://www.youtube.com/watch?v=RZpGMmbG83g >}}
+
+Explicación del pipeline de NLP, incluyendo tokenización y sus implicaciones en el procesamiento de texto clínico.
+:::
+
+Existe, además, un peligro numérico muy poco intuitivo: **los cortes de BPE sobre cifras decimales y dosis**. En un tokenizador generalista, el número `125` puede corresponder a un único identificador entero, mientras que `12.5` o `0,25` se parten en piezas separadas (`0`, `,`, `25` frente a `0`, `.`, `25`), y escribir `50 mg` con espacio produce códigos distintos a `50mg` sin espacio. El modelo deja de ver una magnitud continua en la recta real y pasa a manipular piezas simbólicas desconectadas (véase @fig-tokenizacion-bpe):
+
+::: {#fig-tokenizacion-bpe .column-body-outset}
+```{mermaid}
+flowchart LR
+    A["Receta escrita: Fármaco X 2,5 mg diarios"] --> B["Tokenizador BPE generalista"]
+    B --> C["Trozos: Fárm · aco · X · 2 · , · 5 · mg"]
+    A --> D["Tokenizador adaptado a texto biomédico"]
+    D --> E["Trozos: Fármaco · X · 2,5 · mg"]
+    C --> F["Peligro: separa la parte entera del decimal"]
+    E --> G["Mantiene mejor la raíz médica y la unidad"]
+```
+
+Comparación entre un tokenizador BPE generalista y un vocabulario biomédico adaptado al procesar una prescripción con decimales.
+:::
+
+Si una coma decimal se pierde o se trocea de forma distinta al copiar una dosis de `0,25 mg` frente a `2,5 mg` o `25 mg`, el cálculo probabilístico sobre símbolos puede multiplicar por diez una cantidad sin percibir el error aritmético. Por eso, en aplicaciones sanitarias reales nunca debe confiarse un cálculo de dosis únicamente a texto tokenizado sin validación numérica independiente.
+
+::: {#cau-tokenizacion-numeros .callout-caution}
+## Precaución: Fragmentación numérica en tokenización
+
+La tokenización BPE puede separar símbolos numéricos críticos (`0,25 mg` $\rightarrow$ `0`, `,`, `25`, `mg`). Esto genera riesgo de error aritmético en dosis. En aplicaciones clínicas, validar siempre las magnitudes numéricas con cálculo independiente.
+:::
+
+## Mecánica del Transformer y autoatención en historias clínicas extensas {#sec-c02-01-fundamentos-mecanica-transformer-autoatencion-hi}
+
+Una vez convertida la historia clínica en una lista de *tokens*, ¿cómo consigue el modelo no perder el hilo cuando un dato importante aparece diez páginas antes de la pregunta final? La arquitectura dominante actual se llama ***Transformer*** (en su variante generativa *decoder-only*) [@Vaswani2017].
+
+Para explicarlo con una analogía cotidiana sin matemáticas previas, imaginad que tenéis que responder a una pregunta consultando un archivador gigante con cientos de folios desordenados. Primero, cada *token* recibe una **etiqueta de posición** (**codificación posicional**, como foliar cada página con un número correlativo) para que el sistema no confunda «fiebre *antes* de tomar el antibiótico» con «fiebre *después* de tomar el antibiótico» [@Vaswani2017]. Sin ese sello de orden, una bolsa de palabras perdería la cronología de cualquier relato clínico. El archivador funciona bien como comparación porque ilustra cómo se etiquetan y consultan registros por similitud, aunque el símil tiene un límite claro: un archivador real busca texto exacto por carpetas, mientras que el *Transformer* mezcla matemáticamente todas las fichas a la vez mediante multiplicaciones de números.
+
+El mecanismo que realiza esa búsqueda simultánea se denomina **autoatención escalada (*Scaled Dot-Product Self-Attention*)** [@Vaswani2017]. Cada posición de la frase fabrica tres listas numéricas (vectores):
+
+1. **Consulta (*Query*, $\mathbf{Q}$):** el anuncio de lo que busca la posición actual (por ejemplo, al llegar al final de la nota, el *token* pregunta: *«¿qué medicamento está contraindicado?»*).
+2. **Clave (*Key*, $\mathbf{K}$):** la etiqueta de índice que muestra cada *token* previo (*«alergia registrada»*, *«fecha»*, *«síntoma»*).
+3. **Valor (*Value*, $\mathbf{V}$):** el contenido informativo que aporta ese *token* si su etiqueta encaja con la búsqueda (véase @fig-transformer-mecanica).
+
+![Mecanismo de autoatención en un modelo Transformer, mostrando cómo se generan los vectores de consulta (Query), clave (Key) y valor (Value), y cómo se calcula el peso de atención mediante el producto punto escalado. (Fuente: Shuang Zhang, Rui Fan, Yuti Liu, Shuang Chen, Qiao Liu, Wanwen Zeng, CC BY 4.0)](images/fig-transformer-mecanica.jpg){#fig-transformer-mecanica .column-body-outset}
+
+Matemáticamente, la matriz de atención compara todas las consultas contra todas las claves previas, escala el resultado y reparte pesos de importancia mediante la función $\operatorname{softmax}$:
+
+$$
+\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^{\top}}{\sqrt{d_k}} + \mathbf{M}\right)\mathbf{V}
+$$
+
+Aunque la fórmula parezca compacta, cada símbolo cumple una función sencilla: $\mathbf{Q}\mathbf{K}^{\top}$ mide cuánto se parecen cada pregunta y cada etiqueta previa (cuanto mayor es el producto, mayor coincidencia); dividir entre $\sqrt{d_k}$ evita que esos números se disparen si las listas son muy largas; $\mathbf{M}$ es una máscara que pone $-\infty$ en las palabras futuras para que el modelo solo mire hacia atrás al redactar; y multiplicar al final por $\mathbf{V}$ produce un resumen ponderado de los fragmentos más relevantes [@Vaswani2017].
+
+En lugar de hacer una sola búsqueda general, los bloques del *Transformer* emplean **atención multicabeza (*Multi-Head Attention*)**: varios «lectores paralelos» revisan el mismo texto con objetivos distintos —un lector vigila las negaciones (*«no refiere dolor»*), otro sigue las fechas y otro conecta fármacos con síntomas—. Tras cada capa de atención actúa una red prealimentada (**bloque *Feed-Forward*, FFN**) sobre cada posición individual para combinar lo encontrado. Conviene recordar una limitación práctica: como cada *token* compara su consulta con todos los anteriores, el coste crece de forma cuadrática ($\mathcal{O}(T^2)$) cuando la historia clínica es larguísima, lo que puede hacer que detalles colocados en mitad de un documento extenso pierdan peso frente al principio y al final.
+
+::: {#nte-limitaciones-atencion .callout-note .column-margin}
+## Nota: Limitaciones de atención en textos largos
+
+La atención multicabeza mejora la comprensión contextual, pero el coste computacional crece cuadráticamente con la longitud del texto. Detalles en el medio de documentos largos pueden perder relevancia durante la inferencia.
+:::
+
+## Inferencia, control estocástico y modelos de razonamiento {#sec-c02-01-fundamentos-inferencia-control-estocastico-model}
+
+Cuando termina el recorrido por todas las capas del *Transformer*, el modelo produce una lista de puntuaciones crudas llamadas ***logits*** $\mathbf{z}$, una puntuación para cada palabra posible de su diccionario. Para elegir el siguiente *token*, primero transforma esos *logits* en probabilidades porcentuales mediante la función $\operatorname{softmax}$ regulada por un parámetro llamado **temperatura** ($\tau > 0$):
+
+$$
+P_{\tau}(x_t = w_i \mid x_{<t}) = \frac{\exp\left(z_i / \tau\right)}{\sum_{j=1}^{|\mathcal{V}|} \exp\left(z_j / \tau\right)}
+$$
+
+Un ejemplo numérico mínimo aclara al instante qué hace $\tau$: supongamos que tras la frase *"La presión arterial normal en reposo ronda los..."*, el modelo asigna puntuaciones crudas $z = (4{,}0,\; 2{,}5,\; 1{,}0)$ a tres continuaciones candidatas (`120`, `110`, `200`). Con una temperatura muy baja ($\tau = 0{,}2$), las diferencias se amplifican y `120` concentra prácticamente el $99{,}9\%$ de la probabilidad, volviendo la respuesta casi determinista. En cambio, con $\tau = 1{,}5$, la curva se aplana y las opciones menos probables (`110` o incluso la cifra errónea `200`) ganan peso, aumentando la variabilidad pero también el riesgo de error factual (véase @fig-inferencia-control-stocastico).
+
+![Efecto de la temperatura ($\tau$) en la distribución de probabilidades softmax para tres *tokens* candidatos (`120`, `110`, `200`) con puntuaciones crudas ($4{,}0$, $2{,}5$, $1{,}0$).](images/fig-inferencia-control-stocastico.png){#fig-inferencia-control-stocastico .column-body-outset}
+
+Para evitar que el sorteo escoja palabras disparatadas de la cola larga del diccionario, se combinan dos filtros antes de elegir:
+
+- **Muestreo *top-k*:** conserva únicamente las $k$ palabras mejor puntuadas (por ejemplo, las $5$ primeras) y descarta todas las demás.
+- **Muestreo *top-p* (o muestreo de núcleo):** ordena las palabras de mayor a menor probabilidad y va sumándolas hasta alcanzar un porcentaje acumulado $p$ (por ejemplo, $p = 0{,}90$, el $90\%$ del peso total), adaptando dinámicamente cuántas opciones deja abiertas según si la frase tiene una respuesta única o admite sinónimos.
+
+En años recientes han ganado protagonismo los **modelos de razonamiento (*Reasoning Models* / *Test-Time Compute*)**, que en lugar de emitir la respuesta de golpe invierten tiempo adicional de cálculo durante la propia consulta (*test-time compute*) para generar cadenas internas de pasos de comprobación antes de mostrar la solución final [@Huang2025; @Brodeur2026]. Esta estrategia mejora el desempeño en problemas diagnósticos complejos que requieren descartar hipótesis paso a paso, pero introduce dos costes reales en un hospital: **mayor latencia de espera** (segundos o minutos frente a milisegundos) y **mayor consumo computacional y energético** por cada consulta [@Huang2025; @Goh2024].
+
+## El desafío de los datos tabulares y numéricos en LLMs {#sec-c02-01-fundamentos-desafio-datos-tabulares-numericos-ll}
+
+Si un LLM maneja miles de millones de palabras con soltura, podría pensarse que también sobresale analizando hojas de cálculo con analíticas de laboratorio. Sin embargo, los estudios empíricos muestran lo contrario: en tablas clínicas típicas de historia clínica electrónica (EHR), los algoritmos clásicos basados en **árboles de decisión** (como *Random Forests* o *Gradient Boosted Trees*) siguen superando con claridad a las redes neuronales profundas y a los LLMs puros [@Grinsztajn2022; @Chen2026] (véase @fig-desafio-datos-tabulares).
+
+![Comparación entre las fronteras ortogonales exactas de un árbol de decisión sobre valores de laboratorio y la fragmentación numérica al serializar filas tabulares para un LLM.](images/fig-desafio-datos-tabulares.png){#fig-desafio-datos-tabulares .column-body-outset}
+
+Para pasar una tabla numérica a un modelo de lenguaje es necesario convertir cada fila en texto mediante **serialización** —por ejemplo, transformar una fila de columnas `Edad=24 | Glucosa=92 | Potasio=4.1` en la oración *"Paciente de 24 años con glucosa de 92 mg/dL y potasio de 4,1 mEq/L"* [@Chen2026]. Al hacerlo surgen tres obstáculos estructurales: primero, la tokenización parte los números decimales en símbolos distintos; segundo, los LLMs tienen dificultades para aplicar cortes matemáticos exactos (como distinguir al instante `5,51` de `5,49` frente a un umbral clínico de `5,5`); y tercero, un árbol de decisión ignora sin esfuerzo columnas irrelevantes trazando fronteras rectas por variable, mientras que un modelo de lenguaje mezcla todas las palabras de la fila dentro del mismo flujo de atención [@Grinsztajn2022]. Por eso, el futuro médico debe entender cada herramienta para su función: los LLMs destacan trabajando con lenguaje clínico narrativo, no sustituyendo el análisis estadístico tabular clásico (véase @fig-vid-harmonic-harnessing-llms-for-tabular).
+
+::: {#fig-vid-harmonic-harnessing-llms-for-tabular .column-body-outset}
+{{< video https://www.youtube.com/watch?v=B4P-_1n0C-o >}}
+
+Video educativo sobre HARMONIC: Harnessing LLMs for Tabular Data Synthesis and Privacy Protection | Yuxin Wang
+:::

@@ -1,0 +1,118 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/agentes-grado/quarto_book/05-riesgos-ciberseguridad-gobernanza-clinica.qmd",
+  "title": "Riesgos Agénticos, Ciberseguridad y Gobernanza Responsable",
+  "language": "es",
+  "word_count": 1186,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Riesgos Agénticos, Ciberseguridad y Gobernanza Responsable",
+      "id": "sec-c05-riesgos-ciberseguridad-gobernanza-clinica"
+    },
+    {
+      "level": 2,
+      "title": "Amenazas específicas de los agentes: inyección indirecta, escalada de privilegios y bucles",
+      "id": "sec-c05-amenazas-especificas-agentes"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo crítico de inyección indirecta y exfiltración mediante herramientas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Defensas deterministas fuera del modelo: mínimo privilegio y *sandboxing*",
+      "id": "sec-c05-defensas-deterministas-privilegio-sandbox"
+    },
+    {
+      "level": 2,
+      "title": "Validación determinista de permisos en pasarelas externas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Gobernanza, responsabilidad y marco regulatorio",
+      "id": "sec-c05-gobernanza-responsabilidad-regulacion"
+    },
+    {
+      "level": 2,
+      "title": "Conformidad regulatoria y prohibición de herramientas no autorizadas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Conexión con ciencias básicas de primer curso",
+      "id": "sec-c05-conexion-ciencias-basicas"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Riesgo crítico de inyección indirecta y exfiltración mediante herramientas",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Validación determinista de permisos en pasarelas externas",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Conformidad regulatoria y prohibición de herramientas no autorizadas",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-flujo-inyeccion-defensa",
+    "fig-seguridad-inyeccion-privilegios",
+    "tbl-marco-regulatorio"
+  ],
+  "citation_keys": [
+    "BeurerKellner2025",
+    "Dabek2026",
+    "Ghayoumizadeh2026",
+    "Gulyamov2026",
+    "Kavathekar2026",
+    "Khan2026",
+    "Kimberger2026",
+    "MohammedYahya2026",
+    "Moor2023",
+    "RodriguezdeLasHerasBallell2025",
+    "Sarangi2026",
+    "Spieser2026",
+    "Stummer2026",
+    "Sun2025",
+    "Vokinger2021",
+    "Wagner2025",
+    "Zhao2026"
+  ],
+  "key_concepts": [
+    "riesgos propios de la agencia autónoma",
+    "datos pasivos",
+    "código ejecutable",
+    "imaginad a un",
+    "llave de la sala de lectura para abrir la caja fuerte",
+    "Bucles infinitos y cascadas multi-agente",
+    "no basta con pedirle amablemente al modelo que sea seguro",
+    "fuera",
+    "Principio de mínimo privilegio",
+    "Separación estricta entre lectura y escritura",
+    "cabina de cristal cerrada sin conexión al exterior",
+    "Trazabilidad y limitación de flujo de datos",
+    "profesional que supervisa y firma",
+    "institución que configura y audita",
+    "fabricante que diseña y valida",
+    "EU AI Act (Reglamento 2024/1689)",
+    "Reglamento MDR (2017/745) / SaMD",
+    "RGPD (Reglamento 2016/679)",
+    "Planes de Cambio Predeterminados (PCCP)",
+    "IA Médica Generalista (GMAI)",
+    "inmunología y biología celular",
+    "Inyección indirecta frente a mimetismo o secuestro viral",
+    "Barreras innatas deterministas y compartimentalización"
+  ]
+}

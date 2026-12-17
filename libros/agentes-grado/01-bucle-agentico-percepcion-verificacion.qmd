@@ -1,0 +1,112 @@
+# Del Modelo Pasivo al Bucle Agéntico: Percepción, Planificación, Acción y Verificación {#sec-c01-bucle-agentico-percepcion-verificacion}
+
+Cuando buscáis una definición en un diccionario en papel o introducís vuestra estatura y peso en la calculadora del teléfono móvil, la herramienta espera en silencio y responde una sola vez. En el libro anterior (*LLM*) estudiasteis cómo un gran modelo de lenguaje predice la palabra más probable a partir de un texto de entrada. Sin embargo, redactar una respuesta elocuente en pantalla no cambia nada en el entorno si nadie consulta un dato actualizado, comprueba una unidad de medida ni verifica si falta información esencial. Pasar de un programa pasivo a un **agente clínico** consiste en rodear ese motor lingüístico de un **bucle operativo cerrado** capaz de percibir señales del entorno, planificar pasos intermedios, accionar herramientas externas autorizadas y verificar los resultados obtenidos antes de someter una propuesta al criterio humano [@Xu2026; @Sapkota2026].
+
+## Del software estático y el LLM pasivo al sistema orientado a objetivos {#sec-c01-software-estatico-llm-pasivo-objetivos}
+
+En la informática sanitaria actual conviven tres generaciones de programas con capacidades y límites muy distintos [@Xu2026; @Dinc2026]:
+
+1. **Reglas fijas y calculadoras deterministas:** siguen instrucciones rígidas escritas de antemano (*si el valor $x$ supera el umbral $u$, mostrar aviso*). Ante idénticos números de entrada devuelven siempre idéntico resultado, lo que aporta transparencia total; sin embargo, se detienen en cuanto falta una casilla o la información llega redactada en texto libre.
+2. **Modelos generativos pasivos (LLM de un solo turno):** reciben un texto (*prompt*) y devuelven otro texto en una única pasada. Aunque su fluidez sorprende, un LLM aislado permanece encerrado en su ventana de texto: no puede comprobar qué ha ocurrido hace cinco minutos en un registro digital, ni ejecutar una calculadora exacta por iniciativa propia, ni corregir una duda consultando una fuente externa [@MadridGarcia2025].
+3. **Agentes orientados a objetivos:** combinan un núcleo de razonamiento con memoria operativa, herramientas externas conectadas mediante reglas claras y un ciclo de verificación continua para alcanzar una meta definida bajo supervisión humana [@Xu2026; @Vatsal2026].
+
+Imaginad la diferencia cotidiana entre consultar un **recetario impreso** y contar con un **ayudante de cocina atento**: el libro contiene cientos de recetas excelentes, pero si al abrir la nevera descubrís que no quedan huevos o que el horno calienta más lento de lo previsto, el papel no puede adaptar los pasos ni comprobar la temperatura real del plato. Un agente, en cambio, revisa primero qué ingredientes hay disponibles, ajusta el plan si falta alguno y comprueba el resultado antes de servir la mesa [@Sapkota2026; @DeNicolo2026] (véase @fig-bucle-agentico-cotidiano).
+
+![Comparación entre un sistema generativo pasivo de una sola pasada (izquierda) y un bucle agéntico cerrado con percepción, planificación, acción mediante herramientas, verificación y puerta de supervisión humana (derecha).](images/fig-bucle-agentico-cotidiano.png){#fig-bucle-agentico-cotidiano .column-body-outset}
+
+::: {.callout-caution}
+## Riesgo de cascada en sistemas con capacidad de acción
+
+Limitar siempre el alcance de las herramientas conectadas a un agente y exigir confirmación humana antes de cualquier cambio irreversible. A diferencia de un chat pasivo cuyo error queda en pantalla, un agente mal acotado puede encadenar varios pasos equivocados sobre herramientas reales antes de que nadie lo detenga.
+:::
+
+La tabla @tbl-comparacion-generaciones resume el salto funcional y los riesgos propios de cada generación.
+
+| Dimensión | Calculadora determinista | LLM pasivo (un turno) | Agente supervisado |
+| :--- | :--- | :--- | :--- |
+| **Entrada procesada** | Campos numéricos fijos | Texto o imagen puntual | Flujo continuo de observaciones |
+| **Capacidad de acción** | Mostrar resultado en pantalla | Redactar texto probable | Consultar herramientas y verificar pasos |
+| **Ante un dato ausente** | Error o bloqueo inmediato | Puede completar el hueco sin aviso | Detecta la ausencia y replanifica o escala |
+| **Riesgo característico** | Rigidez ante casos atípicos | Respuesta plausible pero falsa | Cascada de acciones erróneas sin control |
+
+: Comparación entre calculadoras deterministas, modelos generativos pasivos y agentes supervisados [@Xu2026; @Dinc2026] {#tbl-comparacion-generaciones}
+
+## Las cuatro fases del bucle agéntico: Percepción, Planificación, Acción y Verificación {#sec-c01-cuatro-fases-bucle-agentico}
+
+Todo sistema agéntico funciona repitiendo un ciclo de cuatro etapas encadenadas [@Xu2026; @Yao2022]. Podéis visualizarlo como un **navegador GPS durante un viaje por carretera** cuando aparece un corte de tráfico imprevisto:
+
+1. **Percepción:** el sistema recoge observaciones reales del entorno digital en el instante $t$, representadas como un estado observado $o_t$ (por ejemplo, leer la lista de medicación registrada, comprobar si existe una analítica reciente o detectar un mensaje de error devuelto por un servidor) [@Xu2026]. En el símil del GPS, equivale a recibir la posición actual y el aviso de retención en la autopista.
+2. **Planificación:** con el objetivo asignado y la memoria acumulada $s_t$, el agente descompone la tarea en subobjetivos ordenados (*«primero comprobar si el dato necesario existe; después invocar la herramienta de cálculo exacta»*) [@Yao2022]. El GPS calcula la ruta alternativa paso a paso antes de girar el volante.
+3. **Acción:** el agente emite una llamada estructurada $a_t$ hacia una herramienta autorizada (una consulta de solo lectura o un cálculo determinista), evitando inventar resultados mediante generación libre de texto [@Vatsal2026; @Lee2025].
+4. **Verificación:** tras ejecutar $a_t$, el entorno devuelve una nueva observación $o_{t+1}$. El agente comprueba si el dato es completo, coherente con las unidades esperadas y suficiente para la meta, decidiendo si repite el ciclo, si se detiene por falta de información o si entrega la propuesta al supervisor humano [@DeNicolo2026; @Ghayoumizadeh2026] (véase @fig-ciclo-cuatro-fases).
+
+::: {#fig-ciclo-cuatro-fases .column-body-outset}
+```{mermaid}
+flowchart TD
+    ENV["Entorno digital y registros"] -->|"o_t"| PER["1. Percepción<br/>Lectura de estado actual"]
+    PER --> PLA["2. Planificación<br/>Elección del siguiente paso"]
+    PLA -->|"a_t"| ACC["3. Acción acotada<br/>Llamada a herramienta"]
+    ACC -->|"o_t+1"| VER["4. Verificación<br/>Comprobación del resultado"]
+    VER -->|"Meta incompleta"| PLA
+    VER -->|"Propuesta verificada o duda"| HUM["Supervisión humana obligatoria"]
+```
+
+Ciclo operativo de cuatro fases en un agente clínico supervisado: percepción, planificación, acción mediante herramientas y verificación continua antes de la decisión humana.
+:::
+
+En notación mínima, podemos resumir cada paso del ciclo mediante la relación de actualización de estado:
+
+$$
+s_{t+1} = F(s_t, a_t, o_{t+1})
+$$ {#eq-actualizacion-estado}
+
+donde:
+
+- $t$ indica el número de paso o turno dentro del ciclo (por ejemplo, $t = 0, 1, 2$);
+- $s_t$ representa el estado interno acumulado por el agente hasta ese momento (lo que ya sabe del objetivo y de los pasos previos);
+- $a_t$ es la acción concreta elegida en ese paso (como consultar una tabla o invocar una calculadora);
+- $o_{t+1}$ es la observación real devuelta por el entorno tras ejecutar $a_t$;
+- $F$ simboliza la regla de actualización que integra la nueva observación para obtener el estado siguiente $s_{t+1}$ antes de volver a verificar si se alcanzó el objetivo.
+
+::: {.callout-note .column-margin}
+## Origen cibernético de la realimentación
+
+El bucle cerrado de percepción, acción y verificación adapta el principio de realimentación negativa formulado en la cibernética clásica para corregir desviaciones respecto a una meta definida [@Xu2026; @Yao2022].
+:::
+
+Esta fórmula elemental explica una regla de oro: si $o_{t+1}$ devuelve «dato no disponible» o «error de formato», el agente actualiza $s_{t+1}$ con esa evidencia real en lugar de ignorar el fallo y seguir adelante con suposiciones [@Yao2022; @Lee2025].
+
+## Familias de agentes y espectro de autonomía supervisada {#sec-c01-familias-autonomia-supervisada}
+
+No todos los agentes comparten la misma complejidad interna ni deben disfrutar del mismo margen de maniobra. Según cómo enlazan percepción y acción, distinguimos tres familias [@Sapkota2026; @DeNicolo2026]:
+
+- **Agentes reactivos:** aplican respuestas directas ante un estímulo concreto sin construir planes largos. Un termostato doméstico funciona así: si la temperatura medida baja de $20\,^\circ\text{C}$, enciende la calefacción; si alcanza $22\,^\circ\text{C}$, la apaga. Son veloces, baratos y predecibles, pero incapaces de resolver tareas con múltiples pasos dependientes.
+- **Agentes deliberativos:** mantienen una representación interna del objetivo, comparan secuencias posibles de acciones y eligen el camino que respeta mejor las restricciones dadas [@Xu2026]. Planificar la logística de un viaje con transbordos, horarios y presupuesto limitado requiere deliberación.
+- **Agentes híbridos:** combinan una capa reactiva rápida para reglas de seguridad inviolables con una capa deliberativa más pausada para organizar tareas complejas [@Sapkota2026]. En sistemas sanitarios fiables predomina el diseño híbrido, porque los bloqueos de seguridad no pueden depender de que un modelo genere largas cadenas de texto.
+
+De forma paralela, la literatura científica clasifica los **niveles de autonomía** según dónde interviene la persona responsable y cuán reversible resulta cada acción [@DeNicolo2026; @Ghayoumizadeh2026] (véase @fig-niveles-autonomia-espectro).
+
+::: {#fig-niveles-autonomia-espectro .column-body-outset}
+```{mermaid}
+flowchart TD
+    N0["Nivel 0: Herramienta manual<br/>Solo calcula bajo orden"] --> N1["Nivel 1: Asistente informativo<br/>Resume y sugiere opciones"]
+    N1 --> N2["Nivel 2: Borrador asistido<br/>Prepara acción y espera firma"]
+    N2 --> N3["Nivel 3: Autonomía acotada<br/>Ejecuta rutina bajo vigilancia"]
+    N3 --> N4["Nivel 4: Bucle cerrado estricto<br/>Control físico validado"]
+```
+
+Escala graduada de autonomía desde herramientas manuales hasta sistemas de bucle cerrado sometidos a validación regulatoria máxima.
+:::
+
+::: {.callout-important}
+## Exigencia de validación para autonomía de nivel 3 o superior
+
+Cualquier sistema que ejecute acciones sin aprobación individual previa (niveles 3 y 4) exige validación clínica prospectiva, análisis formal de riesgos y conformidad regulatoria estricta antes de operar. Limitar los asistentes iniciales en entornos docentes y asistenciales generales a niveles 1 o 2 con revisión humana explícita.
+:::
+
+## Conexión con ciencias básicas de primer curso {#sec-c01-conexion-ciencias-basicas}
+
+En fisiología básica de primer curso ya estudiáis dos mecanismos biológicos que reflejan con gran precisión la diferencia entre reactividad, deliberación y control por retroalimentación [@Xu2026; @Sapkota2026]:
+
+1. **Del arco reflejo medular a la función ejecutiva:** al retirar la mano de un objeto muy caliente actúa un **arco reflejo espinal** (receptor sensitivo, interneurona medular y motoneurona efectora) que responde en milisegundos sin deliberar. Ese circuito equivale a un **agente reactivo** o a una regla determinista de bloqueo inmediato. En cambio, cuando organizáis vuestro calendario de estudio mensual evaluando asignaturas, ajustando horas tras cada simulacro y revisando objetivos, interviene la **corteza prefrontal** mediante memoria de trabajo, planificación y ajuste continuo tras la retroalimentación, equivalente a un **agente deliberativo**.
+2. **Homeostasis por retroalimentación negativa:** la regulación térmica o glucémica en fisiología compara de forma continua una variable medida frente a un rango de referencia y activa respuestas correctoras proporcionadas. Sin embargo, debéis recordar el límite exacto de esta comparación: los organismos vivos poseen metabolismo, conciencia y responsabilidad moral, mientras que un agente digital solo procesa símbolos y ejecuta llamadas autorizadas por código humano [@HinostrozaFuentes2025].

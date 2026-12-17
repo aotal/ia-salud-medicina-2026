@@ -1,0 +1,15 @@
+# Síntesis Integradora: De las Herramientas al Razonamiento Supervisado {.unnumbered}
+
+Al completar **Agentes Clínicos: De las Herramientas al Razonamiento Supervisado**, habéis cerrado el recorrido completo del *Curso de Iniciación en Inteligencia Artificial en Salud (2026)* para **1.º de Grado en Medicina**: desde el nacimiento y gobernanza del dato (*Datos*), la visión computacional (*Imagen*), los biomarcadores de textura (*Radiómica*) y el lenguaje calculado (*LLM*), hasta comprender cómo un agente percibe su entorno, organiza su memoria, orquesta herramientas verificadas y rinde cuentas ante la supervisión humana.
+
+## Cinco Principios Permanentes para Vuestra Formación {.unnumbered}
+
+1. **Un bucle cerrado supera a un chat pasivo solo si está acotado:** un agente combina percepción, planificación, acción y verificación continua, pero requiere límites de iteración $B_{\max}$ y máquinas de estados finitos para evitar bucles infinitos y desviaciones de protocolo [@Xu2026; @Spieser2026].
+2. **Cada memoria cumple una función y exige reglas distintas:** separar la memoria de trabajo volátil de la memoria episódica longitudinal protegida por RGPD y de la memoria procedimental versionada previene fugas entre sesiones y decisiones obsoletas [@Hu2025; @Vatsal2026].
+3. **Orquestar por MCP exige herramientas deterministas y trazabilidad:** ni el razonamiento probabilístico debe sustituir a una calculadora exacta, ni un sistema multi-agente debe ocultar desacuerdos entre agentes proponentes y verificadores [@Ziletti2026; @Li2024; @Yao2026].
+4. **La calidad se mide en toda la trayectoria, no solo en la respuesta final:** auditar cada herramienta elegida, cada argumento enviado y cada parada ante dato faltante (*AgentClinic*, *MCPEval*) resulta imprescindible junto a puntos de confirmación **HITL** diseñados contra la fatiga de alertas y el sesgo de automatización [@Schmidgall2026; @Liu2025; @AlAnezi2026].
+5. **La seguridad real vive fuera del modelo lingüístico:** frente a la inyección de prompt indirecta y la escalada de privilegios, la protección efectiva depende de pasarelas deterministas de mínimo privilegio, *sandboxing*, separación lectura/escritura y cumplimiento estricto de **EU AI Act**, **MDR**, **RGPD** y **PCCP** [@BeurerKellner2025; @Kimberger2026; @Dabek2026].
+
+## Prácticas Guiadas y Mini-Laboratorios {.unnumbered}
+
+En la carpeta `practicas/` del proyecto disponéis de cinco cuadernos de actividades —archivos `cuaderno_practica.qmd`— y cinco mini-laboratorios Python —archivos `lab_actividad.py` y `solucion_verificada.py` con semilla reproducible `SEED = 42`—, diseñados específicamente para **1.º de Grado en Medicina** sin requerir experiencia previa programando y basados íntegramente en escenarios sintéticos sin datos reales de pacientes.

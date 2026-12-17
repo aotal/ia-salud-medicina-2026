@@ -1,0 +1,90 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/agentes-grado/quarto_book/03-orquestacion-multiherramienta-mcp-multiagente.qmd",
+  "title": "Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente",
+  "language": "es",
+  "word_count": 1013,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente",
+      "id": "sec-c03-orquestacion-multiherramienta-mcp-multiagente"
+    },
+    {
+      "level": 2,
+      "title": "Ampliación de MCP: contratos tipados y orquestación multi-herramienta",
+      "id": "sec-c03-ampliacion-mcp-orquestacion-multiherramienta"
+    },
+    {
+      "level": 2,
+      "title": "Prohibición de delegar cálculos deterministas al modelo de lenguaje",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Sistemas Multi-Agente (MAS): especialización, protocolo A2A y consenso",
+      "id": "sec-c03-sistemas-multiagente-mas-a2a"
+    },
+    {
+      "level": 2,
+      "title": "Visibilidad de desacuerdos entre agentes",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Conexión con ciencias básicas de primer curso",
+      "id": "sec-c03-conexion-ciencias-basicas"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Prohibición de delegar cálculos deterministas al modelo de lenguaje",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Visibilidad de desacuerdos entre agentes",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-orquestacion-mcp-multiagente",
+    "fig-secuencia-orquestacion-mcp",
+    "tbl-unico-vs-multiagente"
+  ],
+  "citation_keys": [
+    "Fenza2027",
+    "Hasan2026",
+    "Knorr2026",
+    "Lee2025",
+    "Li2024",
+    "Spieser2026",
+    "Wang2025",
+    "Yao2026",
+    "Ziletti2026",
+    "shi2026"
+  ],
+  "key_concepts": [
+    "Protocolo de Contexto de Modelo (MCP)",
+    "múltiples herramientas distintas en secuencia o en paralelo",
+    "varios agentes especializados",
+    "USB-C",
+    "cliente agéntico",
+    "servidores MCP especializados",
+    "Calculadoras y validadores deterministas",
+    "nunca calcula con su red neuronal",
+    "Servidores de repositorio multimedia acotado",
+    "Sistemas Multi-Agente (MAS)",
+    "orquesta sinfónica",
+    "cocina organizada en partidas",
+    "Separación de permisos",
+    "Gestión de contexto",
+    "Control de calidad",
+    "Riesgo específico",
+    "Especialización celular y división del trabajo tisular",
+    "Especificidad ligando-receptor frente a contratos MCP"
+  ]
+}

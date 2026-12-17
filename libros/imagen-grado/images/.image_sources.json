@@ -1,0 +1,20 @@
+{
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Convolutional_Neural_Network.png/1920px-Convolutional_Neural_Network.png": "fig-redes-neuronales-convolucionales.png",
+  "https://upload.wikimedia.org/wikipedia/commons/d/db/CT_Brain_Scan.jpg": "fig-ventaneo-tc.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/f/f5/4D_4-cube_Tesseract_with_Hidden_Lines_Removed.svg": "fig-tensores-imagen-medica.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/8/8f/The-Transformer-model-architecture.png": "fig-vision-transformers.png",
+  "https://upload.wikimedia.org/wikipedia/commons/1/1a/EspacioAf%C3%ADn1c.svg": "fig-espacio-latente.svg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Specimens_referred_and_Mampituba_ecoregion_-_Hartmann_et_al_-_Sociedade_Brasileira_de_Ictiologia_-_001.jpg/1920px-Specimens_referred_and_Mampituba_ecoregion_-_Hartmann_et_al_-_Sociedade_Brasileira_de_Ictiologia_-_001.jpg": "fig-difusion-proceso.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/f/f5/Comparison_chart.jpg": "fig-sintesis-tc-rm.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/5/54/Organic-vs.-Conventional-Impacts-cropped.png": "fig-problema-inverso-directo.png",
+  "https://upload.wikimedia.org/wikipedia/commons/5/5f/Opthalmology_AMD_Super_Resolution_Cremer.png": "fig-super-resolucion.png",
+  "https://upload.wikimedia.org/wikipedia/commons/f/f1/A_manual_of_human_physiology%2C_including_histology_and_microscopical_anatomy%2C_with_special_reference_to_the_requirements_of_practical_medicine_%281885%29_%2814779050924%29.jpg": "fig-alucinaciones-anatomicas.jpg",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Proposed_computer_vision_module%2C_deep_learning-based_image_analysis_module%2C_air_nozzle_module_integrated_system.png/1920px-Proposed_computer_vision_module%2C_deep_learning-based_image_analysis_module%2C_air_nozzle_module_integrated_system.png": "fig-inpainting-metal-artifact-reduction.png",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Studierfenster.png/1920px-Studierfenster.png": "fig-metricas-segmentacion.png",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/The_R%C3%B6ntgen_rays_in_medical_work_%281899%29_%2814754606404%29.jpg/1920px-The_R%C3%B6ntgen_rays_in_medical_work_%281899%29_%2814754606404%29.jpg": "fig-registro-deformable.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/a/af/Figure_1-_Illustrative_Example_of_an_Approved_Credit_Card_Transaction_%2854642518970%29.jpg": "fig-shortcut-learning.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/b/b4/Automation_workflow_map.png": "fig-sesgo-automatizacion.png",
+  "https://upload.wikimedia.org/wikipedia/commons/d/d6/Shift_graph_line_representation.png": "fig-domain-shift.png",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Schematic_representation_of_various_mechanisms_that_have_been_reported_to_regulate_epithelial%E2%80%93mesenchymal_transition_%28EMT%29_in_SACC_patients.png/1920px-Schematic_representation_of_various_mechanisms_that_have_been_reported_to_regulate_epithelial%E2%80%93mesenchymal_transition_%28EMT%29_in_SACC_patients.png": "fig-convergencia-semiologica.png",
+  "https://upload.wikimedia.org/wikipedia/commons/e/ec/Schema_of_content-based_image_retrieval_%28CBIR%29.png": "fig-cbir-medical.png"
+}

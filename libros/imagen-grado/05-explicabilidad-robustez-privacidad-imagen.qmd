@@ -1,0 +1,104 @@
+# Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen {#sec-c06-05-explicabilidad-explicabilidad-visual-robustez-clini}
+
+::: {#wrn-phi-burned-in .callout-warning}
+## Advertencia: Fuga de PHI en texto quemado (*burned-in*)
+
+Evitar asumir que borrar la cabecera DICOM elimina todos los datos identificables. En ecografías, RX antiguas o reconstrucciones 3D, el nombre, fecha o ID del paciente pueden estar "grabados" directamente como píxeles en la imagen. Este texto quemado (*burned-in PHI*) requiere detección automática mediante OCR y enmascarado explícito de las zonas afectadas para cumplir con el RGPD y DICOM PS 3.15 Anexo E.
+:::
+
+Supongamos que un modelo de inteligencia artificial analiza una radiografía de tórax y predice un $94\%$ de probabilidad de patología grave. Como futuro médico, nunca podréis aceptar un número aislado sin haceros tres preguntas fundamentales: *¿en qué zona de la imagen se ha fijado el algoritmo?*, *¿funcionará igual de bien en un paciente de otro hospital?* y *¿está protegida la identidad del paciente en los archivos utilizados?* Este capítulo reúne las herramientas para auditar críticamente los modelos visuales y evitar errores graves antes de llevarlos a la clínica [@Liu2022].
+
+## Explicabilidad Visual (XAI): mapas de saliencia, Grad-CAM y atención {#sec-c06-05-explicabilidad-explicabilidad-visual-xai-mapas-sali}
+
+Para abrir la "caja negra" de una red neuronal se desarrollaron técnicas de **Explicabilidad Visual (XAI)** que superponen un mapa de colores cálidos (rojo-amarillo) sobre la imagen médica para resaltar qué regiones influyeron más en la predicción (véase @fig-xai-grad-cam).
+
+![Ejemplo de mapa de calor Grad-CAM superpuesto a una imagen torácica sintética, mostrando su resolución espacial gruesa sobre la región del nódulo. (Elaboración propia)](images/fig-xai-grad-cam.png){#fig-xai-grad-cam .column-body-outset}
+
+- **Mapas de saliencia:** calculan matemáticamente cuánto cambiaría la puntuación final del modelo si modificáramos ligeramente cada píxel individual. Si oscurecer un píxel apenas altera la salida, ese píxel recibe poca importancia.
+- **Grad-CAM (*Gradient-weighted Class Activation Mapping*):** en lugar de mirar píxeles sueltos, observa los mapas de características de la última capa convolucional —donde ya existen estructuras semánticas— y pondera qué regiones contribuyeron positivamente a la clase predicha [@Selvaraju2020].
+- **Mapas de atención en *Vision Transformers*:** visualizan con qué fuerza interactúan unos parches de la imagen con otros para emitir la decisión final.
+
+::: {#cau-xai-limitaciones .callout-caution}
+## Precaución: Limitaciones de fidelidad espacial en XAI
+
+Las visualizaciones de XAI no sustituyen una evaluación clínica rigurosa. Los mapas de Grad-CAM, por ejemplo, suelen basarse en capas de baja resolución (como $7 \times 7$) que se estiran a imágenes de $512 \times 512$ píxeles, lo que genera regiones borrosas y no milimétricas. Además, estas herramientas explican *dónde miró* el modelo, pero no demuestran causalidad ni garantizan que haya interpretado correctamente la lesión. Combinar siempre estas visualizaciones con validación clínica y auditorías cruzadas.
+:::
+
+Sin embargo, estas visualizaciones presentan **limitaciones severas de fidelidad espacial** que todo estudiante debe conocer. En primer lugar, la última capa convolucional de una CNN suele tener una resolución muy baja (por ejemplo, una rejilla de $7 \times 7$ o $14 \times 14$ bloques que luego se estira sobre una imagen de $512 \times 512$ píxeles); por ello, la mancha roja resultante señala una región aproximada y borrosa, no el contorno exacto de una lesión milimétrica. En segundo lugar, un mapa de calor explica *dónde miró* la red en ese ejemplo concreto, pero **no demuestra causalidad clínica** ni garantiza que haya interpretado bien el hallazgo [@DeGrave2021; @Liu2022].
+
+## *Shortcut Learning* (efecto *Clever Hans*) {#sec-c06-05-explicabilidad-shortcut-learning-efecto-clever-hans}
+
+A principios del siglo XX se hizo famoso el caballo *Clever Hans*, que parecía resolver multiplicaciones golpeando con su casco, hasta que se descubrió que en realidad observaba los gestos involuntarios de alivio en el rostro de su dueño cuando llegaba al número correcto. En inteligencia artificial ocurre exactamente lo mismo con el llamado ***shortcut learning* (aprendizaje por atajos)** [@DeGrave2021] (véase @fig-shortcut-learning) (véase @fig-vid-a-horse-from-1904-taught-us-how-to-t).
+
+::: {#fig-vid-a-horse-from-1904-taught-us-how-to-t .column-body-outset}
+{{< video https://www.youtube.com/watch?v=_jcELYXV1e4 >}}
+
+Este video explica cómo el fenómeno de Clever Hans, un caballo que parecía resolver problemas matemáticos, reveló cómo las IA pueden aprender atajos no deseados. El video conecta esta historia histórica con lecciones para el entrenamiento moderno de IA.
+:::
+
+![Comparación del efecto *Clever Hans* (*shortcut learning*): un modelo sano atiende al nódulo pulmonar mientras el modelo con atajo atiende a la marca textual 'PORTABLE'. (Elaboración propia)](images/fig-shortcut-learning.png){#fig-shortcut-learning .column-body-outset}
+
+::: {#imp-shortcut-validation .callout-important}
+## Importante: Validación cruz-hospitalaria obligatoria
+
+Antes de desplegar un modelo en producción, es obligatorio validar su rendimiento en datasets de otros hospitales o centros. Un modelo entrenado con imágenes de un solo hospital puede haber aprendido atajos como marcas de equipo o textos quemados, no patrones clínicos reales. Utilizar técnicas como Grad-CAM para auditar si el modelo observa realmente la lesión o se basa en artefactos técnicos.
+:::
+
+Si entrenamos una red con radiografías de pacientes graves procedentes de una unidad de cuidados intensivos (donde casi todos se realizan con un **equipo portátil** en la cama y presentan **tubos de drenaje**, electrodos o una marca metálica con la letra `"PORTABLE"` en una esquina) mezcladas con radiografías normales tomadas de pie en consultas externas, la red puede lograr un rendimiento aparentemente brillante sin mirar siquiera el pulmón: le basta con detectar la etiqueta del equipo portátil o los cables externos para predecir gravedad [@DeGrave2021]. Gracias a auditorías con Grad-CAM se han descubierto modelos que basaban sus diagnósticos en marcas escritas por el técnico en la esquina de la placa o en el marco propio del escáner de un hospital concreto.
+
+## Generalización, *Domain Shift* y evaluación en cribado {#sec-c06-05-explicabilidad-generalizacion-domain-shift-evaluaci}
+
+Un algoritmo puede obtener resultados excelentes en el hospital donde se entrenó y fracasar de forma brusca al instalarse en otro centro. Este fenómeno se conoce como ***domain shift* (cambio de dominio)** y aparece por diferencias técnicas muy reales (véase @fig-domain-shift) (véase @fig-vid-test-time-adaptable-neural-networks):
+
+::: {#fig-vid-test-time-adaptable-neural-networks .column-body-outset}
+{{< video https://www.youtube.com/watch?v=HNhs6jEUlfU >}}
+
+Este video explora cómo las redes neuronales adaptables en tiempo de prueba mejoran la segmentación de imágenes médicas bajo cambios de dominio.
+:::
+
+![Comparación entre curva ROC y curva Precisión-Recall cuando la prevalencia desciende del 30 % al 1 % en cribado clínico. (Elaboración propia)](images/fig-domain-shift.png){#fig-domain-shift .column-body-outset}
+
+- **Fabricantes y escáneres distintos:** cada máquina reconstruye los bordes, el ruido o la escala relativa de RM de forma ligeramente diferente.
+- **Protocolos de contraste y postura:** variar el momento en que se adquiere la imagen tras inyectar contraste o usar distinta angulación cambia la apariencia de los tejidos.
+- **Artefactos de movimiento:** pacientes con dificultad respiratoria generan imágenes más movidas que los voluntarios incluidos en estudios piloto limpios.
+
+::: {#tip-roc-vs-pr .callout-tip .column-margin}
+## Consejo: Elegir la métrica correcta según la prevalencia
+
+En cribados poblacionales con baja prevalencia (por ejemplo, 1 caso real por cada 200 estudios), la curva ROC puede ser engañosa. En estos casos, la curva **Precisión-Recall** refleja mejor el impacto clínico real, ya que mide la proporción de alertas positivas que son realmente enfermos. Utilizar ROC para enfermedades comunes y Precisión-Recall para escenarios de detección temprana.
+:::
+
+Además del cambio de entorno, conviene vigilar otros dos conceptos numéricos clave en medicina:
+
+1. **Calibración:** un modelo está bien calibrado si, cuando asigna una probabilidad del $80\%$ a cien pacientes distintos, aproximadamente $80$ de ellos tienen realmente la enfermedad. Las redes neuronales modernas tienden a ser **excesivamente confiadas** (predicen $99\%$ incluso cuando aciertan solo la mitad de las veces) [@Minderer2021].
+2. **Curvas ROC frente a Precisión-Recall en cribado:** para resumir cuántos enfermos detecta un modelo (**sensibilidad** o *recall*) frente a cuántas alarmas falsas genera en sanos, suele usarse la curva **ROC** (que compara sensibilidad frente a tasa de falsos positivos). Sin embargo, en programas de cribado poblacional donde la enfermedad es poco frecuente (por ejemplo, $1$ caso real por cada $200$ exploraciones), la curva ROC puede parecer muy optimista mientras la consulta se inunda de falsos positivos. En esos escenarios de baja prevalencia, la curva **Precisión-Recall** —donde la **precisión** o valor predictivo positivo mide qué fracción de las alertas positivas son realmente enfermos (véase el cálculo bayesiano paso a paso en @sec-apendice-probabilidad-fourier)— refleja mucho mejor el impacto asistencial real.
+
+## Sesgo de automatización y diseño de flujos humano-IA {#sec-c06-05-explicabilidad-sesgo-automatizacion-diseno-flujos-h}
+
+Incluso un algoritmo imperfecto puede inducir errores en médicos bien formados debido al **sesgo de automatización**: la tendencia psicológica humana a confiar demasiado en la sugerencia de un sistema informático y rebajar la atención propia, especialmente bajo fatiga o sobrecarga asistencial. Si la IA falla en un caso sutil, un médico que lee el informe sugerido antes de revisar la imagen puede dejarse arrastrar por el error; al revés, la IA puede aportar mayor valor actuando como segundo lector independiente o priorizando estudios urgentes en listas largas de trabajo [@Liu2022] (véase @fig-sesgo-automatizacion).
+
+![Comparación entre flujo vulnerable al sesgo de automatización y flujos humano-IA con control clínico independiente. (Elaboración propia)](images/fig-sesgo-automatizacion.png){#fig-sesgo-automatizacion .column-body-outset}
+
+## Privacidad específica en imagen médica {#sec-c06-05-explicabilidad-privacidad-especifica-imagen-medica}
+
+::: {#imp-dicom-anonimizacion .callout-important}
+## Importante: Anonimización DICOM conforme a estándares
+
+La desidentificación de imágenes médicas no se limita a borrar el nombre. Debe seguirse un perfil estándar como el de DICOM PS 3.15 Anexo E, que incluye la eliminación sistemática de más de 30 etiquetas sensibles (como número de historia clínica, fecha de nacimiento o nombre del médico). Herramientas como `audit-phi` automatizan este proceso y evitan fugas accidentales de PHI.
+:::
+
+La protección de datos en imagen médica va mucho más allá de ocultar el nombre en una hoja de cálculo, y se rige por marcos legales como el **RGPD** europeo y estándares técnicos internacionales como **DICOM PS 3.15 Anexo E** [@DICOMPS315]:
+
+- **Metadatos DICOM ocultos:** cada imagen hospitalaria en formato DICOM guarda en su cabecera decenas de etiquetas invisibles a simple vista (nombre completo, número de historia clínica, fecha de nacimiento, institución, médico solicitante). Desidentificar un estudio exige auditar sistemáticamente estas etiquetas siguiendo perfiles estándar (como `audit-phi` bajo DICOM PS 3.15 Anexo E) en lugar de borrar solo un par de campos manualmente [@DICOMPS315].
+- **Texto clínico quemado en los píxeles (*burned-in PHI*):** en ecografías, capturas de pantalla antiguas o reconstrucciones 3D es frecuente que el nombre o la fecha aparezcan "grabados" directamente como píxeles blancos dentro de la propia imagen. Borrar la cabecera del archivo no elimina ese texto: se requiere inspección automática y enmascarado de las zonas con caracteres incrustados.
+- **Riesgos de memorización e inversión de modelos:** los modelos generativos entrenados con pocas imágenes pueden llegar a memorizar ejemplos concretos del entrenamiento; mediante ataques de *inversión de modelo*, un tercero podría reconstruir rasgos reconocibles de pacientes originales. Al generar datos sintéticos visuales para docencia o investigación debe comprobarse que no copian casos identificables reales.
+- ***Defacing* en neuroimagen:** en una resonancia magnética craneal de alta resolución es posible reconstruir en 3D el rostro completo del paciente (nariz, ojos, boca y contorno facial), permitiendo identificarlo mediante reconocimiento facial. Para compartir estas imágenes en investigación preservando la intimidad se aplica el ***defacing***: borrar o desenfocar los vóxeles superficiales de la cara manteniendo completamente intacta la bóveda craneal y el tejido encefálico [@Gao2023]. En cirugía reconstructiva, este principio guarda un **paralelismo con la cirugía de colgajos**, donde se remodela o sustituye la cobertura cutánea superficial protegiendo íntegramente las estructuras nobles profundas (vasos, nervios o hueso subyacente); el **límite de la analogía** es que el colgajo busca restaurar función y vascularización viva en el paciente, mientras que el *defacing* elimina geometría superficial en un archivo digital cuidando únicamente de no alterar las mediciones automáticas del cerebro [@Gao2023].
+
+| Riesgo de privacidad en imagen | Dónde se esconde el dato | Medida técnica de mitigación |
+| :--- | :--- | :--- |
+| **Metadatos DICOM** | Cabecera estructurada del archivo | Perfil de anonimización DICOM PS 3.15 Anexo E |
+| **Texto quemado (*burned-in*)** | Píxeles de la propia imagen (ecografía, RX) | Detección OCR y enmascarado de la región |
+| **Identidad facial 3D** | Cortes craneales de RM/TC de alta resolución | *Defacing* preservando el parénquima cerebral |
+| **Memorización generativa** | Pesos de modelos GAN/Difusión entrenados | Auditoría de similitud frente a copias reales |
+
+: Mapa de riesgos y controles de privacidad específicos en imagenología médica [@DICOMPS315; @Gao2023] {#tbl-privacidad-imagen}

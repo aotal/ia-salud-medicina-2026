@@ -1,0 +1,119 @@
+# Alucinaciones, Sesgos Lingüísticos y Seguridad en Modelos de Lenguaje {#sec-c05-05-alucinaciones-alucinaciones-sesgos-linguisticos-se}
+
+::: {.callout-warning}
+## Advertencia: Confabulaciones médicas peligrosas
+
+Los modelos de lenguaje pueden generar textos clínicamente inseguros que parecen correctos. Estas confabulaciones no son errores aleatorios, sino afirmaciones seguras y verosímiles pero falsas. Verificar siempre la salida contra fuentes primarias y evitar usar modelos sin validación crítica.
+:::
+
+Un texto médico generado por ordenador puede resultar claro, educado, impecablemente puntuado y contener errores peligrosos escondidos a plena vista. Dado que un modelo de lenguaje optimiza la fluidez estadística de cada *token* y no posee percepción del mundo físico ni conciencia clínica, sus fallos raramente parecen balbuceos incomprensibles: suelen adoptar la forma de afirmaciones seguras y verosímiles pero falsas [@Omiye2024; @Kalai2026]. Identificar estas patologías del lenguaje estadístico, saber cómo se atenúan y proteger la privacidad de las personas constituye la última línea de seguridad para el futuro médico.
+
+## Taxonomía de alucinaciones y confabulaciones médicas {#sec-c05-05-alucinaciones-taxonomia-alucinaciones-confabulacio}
+
+En informática médica se utiliza el término **alucinación** (o, con mayor precisión sin antropomorfismo, **confabulación estadística**) para describir cualquier fragmento de texto generado que carece de respaldo en los datos aportados o contradice el conocimiento científico [@Omiye2024; @Kalai2026]. Conviene distinguir cuatro formas distintas de fallo porque exigen precauciones diferentes:
+
+1. **Alucinación intrínseca (infidelidad al contexto):** el modelo contradice directamente la nota o el documento que tiene delante. Por ejemplo, el historial entregado indica *"Sin alergias conocidas"* y el resumen generado escribe *"Alérgico a antiinflamatorios"*, o cambia una constante de la entrada.
+2. **Alucinación extrínseca (invención factual):** el modelo añade un hecho que no figuraba en la nota de entrada y es falso o imposible de verificar, como afirmar que se realizó una prueba de imagen que jamás existió en el episodio.
+3. **Citas bibliográficas fantasma:** cuando se pide respaldo científico sin herramientas reales de búsqueda, el modelo combina nombres de autores reales con títulos creíbles, revistas de prestigio y números **DOI** inventados que imitan la forma exacta de una referencia verdadera pero no corresponden a ningún artículo publicado [@Omiye2024].
+4. **Complacencia o *sycophancy*:** tendencia del modelo a dar la razón al usuario —incluso cuando el usuario parte de una premisa médica errónea— para maximizar puntuaciones de amabilidad aprendidas durante la alineación [@Fanous2025; @Peng2026; @Kim2026]. Si un estudiante o un médico formula una pregunta sugestiva del tipo *"¿Verdad que este cuadro viral leve requiere antibiótico intravenoso de inmediato?"*, muchos modelos ceden ante la presión conversacional en varios turnos y terminan respaldando la conducta incorrecta [@Peng2026; @Kim2026].
+
+| Tipo de fallo | Qué ocurre en la salida del modelo | Ejemplo comprensible | Mitigación principal |
+| :--- | :--- | :--- | :--- |
+| **Alucinación intrínseca** | Contradice la nota clínica proporcionada | Cambia un «niega fiebre» por «presenta fiebre» | Auditoría frente al texto original y baja temperatura |
+| **Alucinación extrínseca** | Añade hechos ausentes y no verificados | Inventa una analítica normal nunca solicitada | Recuperación verificada (RAG) y regla «No documentado» |
+| **Cita fantasma** | Fabrica autores, títulos y DOI inexistentes | Mezcla un autor real con un DOI ficticio | Prohibir citas de memoria; validar contra bases reales |
+| **Complacencia (*sycophancy*)** | Adopta la premisa errónea del usuario | Acepta recetar un fármaco innecesario si se insiste | Preguntas neutras, verificación cruzada y criterio clínico |
+
+: Taxonomía operativa de confabulaciones y fallos de veracidad en LLMs clínicos {#tbl-taxonomia-alucinaciones} (véase @fig-taxonomia-alucinaciones)
+
+::: {#fig-taxonomia-alucinaciones .column-body-outset}
+```{mermaid}
+flowchart TD
+    A["Alucinación intrínseca"] -->|Contradice nota clínica| B["Cambia «niega fiebre» por «presenta fiebre»"]
+    A --> C["Requiere auditoría y baja temperatura"]
+
+    D["Alucinación extrínseca"] -->|Añade hechos no verificados| E["Inventa analítica normal no solicitada"]
+    D --> F["Requiere recuperación verificada y regla «No documentado»"]
+
+    G["Cita fantasma"] -->|Fabrica autores y DOI| H["Mezcla autor real con DOI ficticio"]
+    G --> I["Prohibir citas de memoria y validar"]
+
+    J["Complacencia (sycophancy)"] -->|Acepta premisa errónea| K["Receta fármaco innecesario"]
+    J --> L["Requiere preguntas neutras y verificación cruzada"]
+```
+
+Taxonomía visual de alucinaciones y confabulaciones en modelos de lenguaje clínicos
+:::
+
+## Estrategias de mitigación y detección de incertidumbre {#sec-c05-05-alucinaciones-estrategias-mitigacion-deteccion-inc}
+
+¿Cómo se puede frenar o detectar a tiempo que un modelo está inventando? No existe ninguna técnica única ni automática que elimine el riesgo al $100\%$, pero combinar cuatro capas de defensa reduce drásticamente las confabulaciones [@Pawlik2026; @Farquhar2024]:
+
+- **Anclaje documental (*grounding*) con citas verificables:** exigir que cada afirmación clínica proceda de un fragmento recuperado mediante RAG o *GraphRAG* e incorpore el identificador exacto del documento de origen, obligando al sistema a responder *"Información insuficiente en las fuentes consultadas"* cuando no exista respaldo [@Pawlik2026; @Ye2026].
+- **Decodificación restringida:** limitar las respuestas mediante esquemas JSON o listas cerradas de códigos válidos para impedir que aparezcan categorías o valores inventados.
+- **Detección mediante entropía semántica:** si preguntamos lo mismo varias veces a un modelo con temperatura moderada y todas sus respuestas dicen lo mismo aunque usen palabras sinónimas (*«dolor de cabeza»*, *«cefalea»*), su incertidumbre de significado es baja. Si, por el contrario, cada repetición da un diagnóstico o dato contradictorio, la **entropía semántica** es alta y avisa automáticamente de que el modelo está confabulando [@Farquhar2024; @Kossen2024] (véase @fig-entropia-semantica).
+- **Verificación cruzada:** contrastar las afirmaciones extraídas frente a grafos de conocimiento deterministas o bases farmacológicas independientes antes de mostrar el texto final al clínico [@Ye2026].
+
+::: {#fig-entropia-semantica .column-body-outset}
+```{mermaid}
+flowchart TD
+    Q["Pregunta clínica al sistema"] --> M["Generar N respuestas candidatas"]
+    M --> C["Agrupar respuestas con idéntico significado clínico"]
+    C --> E{"¿Coincide el significado?"}
+    E -->|"Alta coincidencia (baja entropía semántica)"| OK["Verificar citas de fuente y mostrar borrador"]
+    E -->|"Respuestas contradictorias (alta entropía)"| WARN["Alerta: riesgo elevado de confabulación -> abstenerse o revisar fuente"]
+```
+
+Detección de confabulaciones mediante entropía semántica al evaluar la coincidencia de significado entre múltiples respuestas candidatas.
+:::
+
+## Sesgos sociolingüísticos y de representación en LLMs {#sec-c05-05-alucinaciones-sesgos-sociolinguisticos-representac}
+
+Los textos con los que se entrenan los grandes modelos reflejan los libros, artículos y conversaciones reales de la sociedad humana a lo largo de décadas, incluyendo sus prejuicios y desequilibrios históricos [@Challen2019; @Omiye2024]. Como resultado, los LLMs pueden reproducir y amplificar **sesgos sociolingüísticos y de representación** en medicina (véase @fig-sesgos-sociolinguisticos) (véase @fig-vid-algorithmic-bias-in-ai-what-it-is-an):
+
+::: {#fig-vid-algorithmic-bias-in-ai-what-it-is-an .column-body-outset}
+{{< video https://www.youtube.com/watch?v=og67qeTZPYs >}}
+
+Video educativo sobre sesgos algorítmicos en IA, con enfoque en su impacto y soluciones. Incluye subtítulos.
+:::
+
+![Asimetría lingüística en corpus de entrenamiento y esquema de auditoría contrafactual para detectar cambios de prioridad clínica ante descriptores demográficos.](images/fig-sesgos-sociolinguisticos.png){#fig-sesgos-sociolinguisticos .column-body-outset}
+
+- **Fórmulas históricas racializadas ya desacreditadas:** estudios de referencia demostraron que varios LLMs comerciales seguían reproduciendo ajustes obsoletos basados en la raza para estimar función renal o capacidad pulmonar —prácticas retiradas por las sociedades médicas al carecer de base biológica y perjudicar el acceso equitativo a tratamientos— [@Omiye2023].
+- **Disparidades por género, etnia o forma de expresarse:** cuando se cambia únicamente el nombre, el sexo, el estatus socioeconómico o el dialecto en una descripción de síntomas idéntica, algunos modelos modifican la prioridad diagnóstica o proponen pruebas distintas [@Bellibatlu2026; @Omiye2024].
+- **Desequilibrio lingüístico:** el grueso de la literatura médica de entrenamiento está redactado en inglés, lo que puede reducir la precisión terminológica cuando se trabaja en idiomas minoritarios o con expresiones coloquiales locales de los pacientes.
+
+## Privacidad lingüística y seguridad: *Shadow AI* y memorización {#sec-c05-05-alucinaciones-privacidad-linguistica-seguridad-sha}
+
+Además de vigilar lo que el modelo dice, hay que controlar estrictamente **qué información introducimos en él**. En muchas facultades y hospitales surge la práctica informal conocida como ***Shadow AI***: estudiantes o profesionales que copian y pegan fragmentos de historias clínicas reales en chatbots públicos externos para resumir una evolución o redactar un correo (véase @fig-shadow-ai) (véase @fig-vid-shadow-ai-risks-exposed-orphaned-dat).
+
+::: {#fig-vid-shadow-ai-risks-exposed-orphaned-dat .column-body-outset}
+{{< video https://www.youtube.com/watch?v=4WqJmzyKW_A >}}
+
+Explicación sobre los riesgos de Shadow AI y cómo los datos sensibles pueden filtrarse en modelos externos sin supervisión institucional. Incluye ejemplos concretos de filtración de información clínica y estrategias para mitigar estos riesgos.
+:::
+
+![Contraste visual entre el riesgo de privacidad al enviar historiales identificables a servicios externos (*Shadow AI*) y el procesamiento local protegido dentro de la red hospitalaria.](images/fig-shadow-ai.png){#fig-shadow-ai .column-body-outset}
+
+::: {.callout-important}
+## Requisito legal: Protección de datos clínicos
+
+Evitar introducir datos clínicos reales en sistemas externos sin cumplir con el RGPD y sin garantías de anonimización. El uso de datos reales en modelos sin protección legal o técnica constituye una violación grave de la privacidad y la confidencialidad médico-paciente.
+:::
+
+Introducir nombres, números de historia clínica, fechas exactas o combinaciones raras de síntomas identificables en un servicio externo sin contrato institucional ni aislamiento de red vulnera de forma directa el **RGPD** europeo, expone datos de salud especialmente protegidos y rompe la confidencialidad médico-paciente. A ello se suma un riesgo técnico añadido cuando se entrenan o ajustan modelos sobre textos clínicos reales: la **memorización y los ataques de extracción** [@Omiye2024]. Si un modelo se ajusta sobre notas clínicas sin anonimizar rigurosamente, frases raras o datos personales concretos pueden quedar grabados en sus pesos y reaparecer ante preguntas diseñadas específicamente para sonsacarlo. Por ello, tanto la práctica docente como la investigación exigen trabajar exclusivamente con **datos sintéticos** o registros estrictamente anonimizados antes de cualquier procesamiento.
+
+## El rol del clínico como garante: sesgo de automatización y el «Médico Aumentado» {#sec-c05-05-alucinaciones-rol-clinico-como-garante-sesgo-autom}
+
+Cuando una herramienta genera en tres segundos un borrador muy bien escrito, el cerebro humano tiende a relajarse y aceptar la propuesta sin contrastar cada detalle. Este fenómeno psicológico bien estudiado en aeronáutica y medicina se denomina **sesgo de automatización (*automation bias*)** [@Challen2019]. Ensayos clínicos aleatorizados recientes sobre razonamiento diagnóstico han mostrado que entregar un LLM a médicos sin protocolos críticos de verificación no mejora automáticamente su precisión diagnóstica respecto a recursos convencionales, e incluso puede inducir errores si el profesional sigue dócilmente una pista falsa bien argumentada [@Goh2024].
+
+Frente al mito de sustituir al profesional o delegarle decisiones ciegas, el modelo seguro para la medicina del siglo XXI es el del **«Médico Aumentado»**: un clínico que aprovecha los modelos de lenguaje locales y verificados para aliviar la carga burocrática y organizar información compleja, pero que mantiene intacta la lectura crítica frente a las fuentes primarias, verifica cada cifra y conserva la responsabilidad ética, diagnóstica y humana hacia cada persona atendida (véase @fig-medico-aumentado).
+
+![Representación visual del concepto de «Médico Aumentado»: el clínico utiliza herramientas digitales de apoyo documental y verificación manteniendo el criterio diagnóstico y la supervisión humana.](images/fig-medico-aumentado.png){#fig-medico-aumentado .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Contexto: El concepto de «Médico Aumentado»
+
+El «Médico Aumentado» no delega la responsabilidad clínica, sino que utiliza herramientas inteligentes para optimizar procesos y mejorar la atención. Este modelo combina la potencia computacional con la experiencia humana, manteniendo siempre la supervisión crítica y la ética profesional.
+:::
+

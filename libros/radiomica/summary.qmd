@@ -1,0 +1,15 @@
+# Síntesis Integradora para Futuros Médicos {.unnumbered}
+
+Al terminar estos cinco capítulos de **Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos**, habréis comprendido cómo una imagen médica —más allá de lo que percibe el ojo clínico— encierra mediciones cuantitativas capaces de reflejar la biología microscópica de un tejido y apoyar decisiones oncológicas personalizadas.
+
+## Cinco Principios Clave para vuestra Práctica Médica {.unnumbered}
+
+1. **La textura radiológica tiene raíz biológica, pero exige geometría coherente:** variaciones de intensidad, contraste local o rugosidad tridimensional traducen fenómenos celulares como necrosis, hipoxia, angiogénesis y densidad estromal; sin embargo, si los vóxeles no son cúbicos (*resampling* isotrópico) o se discretizan sin criterio, los números pierden su significado físico.
+2. **Más variables no equivalen a mejor medicina ($p \gg n$):** extraer miles de descriptores sobre pocos pacientes facilita el sobreajuste. Antes de modelar, hay que filtrar rasgos inestables (ICC), eliminar redundancias y validar siempre con esquemas estrictos que separen el entrenamiento de la prueba.
+3. **Estandarizar y armonizar es indispensable entre hospitales:** sin definiciones matemáticas comunes (**IBSI 1/2/3**) ni corrección estadística del efecto de lote (**ComBat** aplicada sin *data leakage*), un biomarcador que funciona en un hospital puede fallar al cambiar de fabricante o protocolo de escáner.
+4. **La calidad metodológica separa la promesa de la clínica:** revisar un artículo con **METRICS**, **CLEAR**, **RQS 2.0** y **TRIPOD+AI** permite detectar rápidamente estudios retrospectivos con sesgos ocultos antes de trasladar un algoritmo a la práctica asistencial.
+5. **La radiómica suma evidencia, no reemplaza la biopsia ni al clínico:** la radio-genómica, la delta-radiómica y la integración multi-ómica (con patómica y biopsia líquida) ofrecen una vigilancia no invasiva y dinámica del tumor que complementa —nunca sustituye— el juicio médico y la confirmación anatomopatológica cuando está indicada.
+
+## Guías de Estudio, Apéndice y Mini-Laboratorios {.unnumbered}
+
+Si necesitáis repasar paso a paso cualquier concepto matemático o estadístico básico, consultad el apéndice autocontenido incluido al final del volumen. Además, en la carpeta `practicas/` del proyecto encontraréis cinco cuadernos de actividades y cinco mini-laboratorios guiados en Python diseñados para **1.º de Grado en Medicina** (`SEED = 42`, sin experiencia previa en programación y con fantomas 3D y cohortes sintéticas libres de datos reales de pacientes), para que experimentéis directamente con histogramas, matrices de textura, estabilidad frente a ruido, concordancia ICC/Bland-Altman y curvas ROC.

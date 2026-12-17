@@ -1,0 +1,117 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/agentes-grado/quarto_book/01-bucle-agentico-percepcion-verificacion.qmd",
+  "title": "Del Modelo Pasivo al Bucle Agéntico: Percepción, Planificación, Acción y Verificación",
+  "language": "es",
+  "word_count": 1510,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Del Modelo Pasivo al Bucle Agéntico: Percepción, Planificación, Acción y Verificación",
+      "id": "sec-c01-bucle-agentico-percepcion-verificacion"
+    },
+    {
+      "level": 2,
+      "title": "Del software estático y el LLM pasivo al sistema orientado a objetivos",
+      "id": "sec-c01-software-estatico-llm-pasivo-objetivos"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de cascada en sistemas con capacidad de acción",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Las cuatro fases del bucle agéntico: Percepción, Planificación, Acción y Verificación",
+      "id": "sec-c01-cuatro-fases-bucle-agentico"
+    },
+    {
+      "level": 2,
+      "title": "Origen cibernético de la realimentación",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Familias de agentes y espectro de autonomía supervisada",
+      "id": "sec-c01-familias-autonomia-supervisada"
+    },
+    {
+      "level": 2,
+      "title": "Exigencia de validación para autonomía de nivel 3 o superior",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Conexión con ciencias básicas de primer curso",
+      "id": "sec-c01-conexion-ciencias-basicas"
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de cascada en sistemas con capacidad de acción",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Origen cibernético de la realimentación",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Exigencia de validación para autonomía de nivel 3 o superior",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "s_{t+1} = F(s_t, a_t, o_{t+1})"
+  ],
+  "visual_and_table_ids": [
+    "eq-actualizacion-estado",
+    "fig-bucle-agentico-cotidiano",
+    "fig-ciclo-cuatro-fases",
+    "fig-niveles-autonomia-espectro",
+    "tbl-comparacion-generaciones"
+  ],
+  "citation_keys": [
+    "DeNicolo2026",
+    "Dinc2026",
+    "Ghayoumizadeh2026",
+    "HinostrozaFuentes2025",
+    "Lee2025",
+    "MadridGarcia2025",
+    "Sapkota2026",
+    "Vatsal2026",
+    "Xu2026",
+    "Yao2022"
+  ],
+  "key_concepts": [
+    "agente clínico",
+    "bucle operativo cerrado",
+    "Reglas fijas y calculadoras deterministas",
+    "Modelos generativos pasivos (LLM de un solo turno)",
+    "Agentes orientados a objetivos",
+    "recetario impreso",
+    "ayudante de cocina atento",
+    "Entrada procesada",
+    "Capacidad de acción",
+    "Ante un dato ausente",
+    "Riesgo característico",
+    "navegador GPS durante un viaje por carretera",
+    "Percepción",
+    "Planificación",
+    "Acción",
+    "Verificación",
+    "Agentes reactivos",
+    "Agentes deliberativos",
+    "Agentes híbridos",
+    "niveles de autonomía",
+    "Del arco reflejo medular a la función ejecutiva",
+    "arco reflejo espinal",
+    "agente reactivo",
+    "corteza prefrontal",
+    "agente deliberativo"
+  ]
+}

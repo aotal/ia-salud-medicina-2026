@@ -1,0 +1,12 @@
+{
+  "device": "cuda:NVIDIA RTX 6000 Ada Generation",
+  "phantoms": 20,
+  "shape": [
+    128,
+    128,
+    64
+  ],
+  "elapsed_seconds": 4.1093,
+  "energy_pearson_r": 1.0,
+  "kurtosis_pearson_r": 0.99679
+}

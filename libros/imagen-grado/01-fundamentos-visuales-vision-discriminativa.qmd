@@ -1,0 +1,174 @@
+# Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido {#sec-c02-01-fundamentos-fundamentos-visuales-vision-discrimi}
+
+Cuando miráis una radiografía de tórax o una lámina histológica al microscopio, vuestra vista distingue al instante formas, contrastes y bordes. Sin embargo, un ordenador no posee ojos ni sentido anatómico: para una máquina, cualquier imagen médica es exclusivamente una **tabla gigante de números**. Comprender cómo se organizan esos números, cómo respetan las dimensiones físicas del cuerpo humano y cómo un algoritmo aprende a reconocer patrones en ellos constituye el punto de partida de toda la visión por computador aplicada a la medicina [@He2016; @Dosovitskiy2020].
+
+## De la imagen médica al tensor matemático: píxeles, vóxeles y anisotropía {#sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p}
+
+Véase @fig-tensores-imagen-medica.
+
+![Representación visual de tensores 2D, 3D y anisotropía espacial frente al reescalado isotrópico en imágenes médicas. (Elaboración propia)](images/fig-tensores-imagen-medica.png){#fig-tensores-imagen-medica .column-body-outset}
+
+Si nunca habéis trabajado con matrices o programación, imaginad una hoja de cálculo cuadriculada donde cada casilla guarda un único número que indica cuánta luz o radiación atravesó ese punto: un `0` representa negro absoluto (por ejemplo, aire) y un número alto representa blanco brillante (por ejemplo, hueso). Esa rejilla plana de filas y columnas es una **matriz**, y cada casilla individual se llama **píxel** (*picture element*). Cuando trabajamos en informática e inteligencia artificial, usamos la palabra **tensor** como nombre general para estas tablas numéricas de cualquier número de dimensiones: un número aislado es un escalar (0 dimensiones), una fila de números es un vector (1 dimensión), una foto en blanco y negro es una matriz o tensor 2D (alto por ancho), y un volumen tridimensional o un vídeo médico añaden nuevas dimensiones a esa misma idea.
+
+::: {.callout-note .column-margin}
+## Apoyo paso a paso: escalares, matrices y tensores
+
+Para repasar con ejemplos numéricos qué es un vector, una matriz o un tensor antes de avanzar, consultar @sec-apendice-tensores-algebra en el apéndice de este mismo libro.
+:::
+
+Según la técnica exploratoria, las imágenes médicas adoptan distintas formas de tensor:
+
+- **Radiografía y mamografía (2D):** son matrices planas $\mathcal{I} \in \mathbb{R}^{H \times W}$, donde $H$ (*height*, alto) y $W$ (*width*, ancho) cuentan cuántos píxeles hay en vertical y horizontal, con una escala muy fina de tonos de gris ($12$ a $16$ bits, es decir, miles de niveles entre el negro y el blanco).
+- **Tomografía computarizada (TC) y resonancia magnética (RM) volumétricas (3D):** funcionan como una barra de pan cortada en rebanadas o una pila ordenada de preparaciones histológicas seriadas. Cada pequeño cubo unitario de volumen se llama **vóxel** (*volume element*), y el estudio forma un tensor $\mathcal{V} \in \mathbb{R}^{D \times H \times W \times M}$, donde $D$ (*depth*, profundidad) es el número de cortes axiales y $M$ es el número de variantes o secuencias adquiridas sobre el mismo paciente (por ejemplo, distintas ponderaciones en RM).
+- **Imagen funcional o dinámica (4D):** añade el eje del tiempo $T$, formando un tensor $\mathcal{V}_t \in \mathbb{R}^{T \times D \times H \times W}$, como ocurre al grabar el latido del corazón corte a corte o el paso de un contraste por la circulación cerebral.
+
+::: {.callout-caution}
+## Riesgo de distorsión geométrica en imágenes médicas
+
+La anisotropía espacial en imágenes médicas puede causar distorsiones geométricas que afectan la precisión de los algoritmos de visión por computador. Si no se realiza un reescalado isotrópico adecuado, los modelos pueden aprender patrones incorrectos basados en la deformación espacial.
+:::
+
+Un detalle físico fundamental separa las fotografías cotidianas de las exploraciones hospitalarias: la **anisotropía espacial**. En una cámara doméstica, cada píxel suele ser un cuadrado perfecto. En cambio, en una TC o RM clínica es habitual que cada píxel dentro del plano de corte mida $0{,}7\text{ mm} \times 0{,}7\text{ mm}$, mientras que la separación entre un corte y el siguiente sea mucho mayor, por ejemplo $3{,}0\text{ mm}$ o $5{,}0\text{ mm}$ de grosor. Si imaginamos un cubo de $3 \times 3 \times 3$ celdas sobre un volumen así, en anchura abarcaría poco más de $2\text{ mm}$, pero a lo largo del eje cabeza-pies abarcaría hasta $15\text{ mm}$, deformando un nódulo esférico como si lo aplastáramos en una dirección.
+
+Para evitar esa distorsión geométrica antes de entrenar un algoritmo, se realiza un **reescalado isotrópico (*resampling*)**: se recalcula la rejilla numérica para que todos los vóxeles pasen a ser cubos idénticos de tamaño físico uniforme $\mathbf{s}' = (s_0, s_0, s_0)$, habitualmente $1{,}0\text{ mm}$ de lado:
+
+$$
+N'_k = \left\lfloor N_k \cdot \frac{s_k}{s_0} \right\rfloor
+$$
+
+::: {.callout-note .column-margin}
+## Consideraciones sobre métodos de interpolación
+
+La elección del método de interpolación depende del tipo de datos. Para imágenes de tonos grises se recomienda interpolación trilineal o B-spline cúbica, mientras que para etiquetas categóricas se debe usar interpolación por vecino más cercano para preservar la semántica.
+:::
+
+Aquí $N_k$ es el número original de celdas en un eje (alto, ancho o profundidad), $s_k$ es su tamaño físico real en milímetros, $s_0$ es el tamaño cúbico deseado y $N'_k$ es la nueva cantidad de celdas redondeada hacia abajo. Al rellenar las nuevas posiciones entre los puntos originales —proceso llamado **interpolación**—, conviene distinguir qué tipo de dato estamos transformando: en la imagen de tonos grises se emplea una interpolación suave (trilineal o B-spline cúbica) que promedia vecinos sin crear saltos bruscos, mientras que en una plantilla que delimita un órgano con etiquetas enteras (`0` para tejido sano, `1` para lesión) hay que usar interpolación por **vecino más cercano (*nearest neighbor*)** para no inventar valores intermedios sin sentido como `0,4`.
+
+## Preprocesamiento físico de intensidades y aumento de datos coherente {#sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades}
+
+Véase @fig-ventaneo-tc.
+
+![Ejemplo de escaneo de TC cerebral mostrando la aplicación del ventaneo (windowing) para resaltar diferentes estructuras anatómicas según el nivel y anchura de ventana seleccionados. (Fuente: Goleisureintl, CC BY 4.0)](images/fig-ventaneo-tc.jpg){#fig-ventaneo-tc .column-body-outset}
+
+No todas las pruebas de imagen miden la misma magnitud física. En una **tomografía computarizada (TC)**, cada número representa cuánto frena el tejido el paso de los rayos X respecto al agua destilada, medido en una escala universal denominada **Unidades Hounsfield (HU)**:
+
+$$
+\text{HU}(x) = 1000 \cdot \frac{\mu(x) - \mu_{\text{agua}}}{\mu_{\text{agua}} - \mu_{\text{aire}}}
+$$
+
+En esta fórmula, $\mu(x)$ es la atenuación medida en el punto $x$. La escala fija por definición el aire en $-1000\text{ HU}$, el agua en $0\text{ HU}$, los tejidos blandos alrededor de $+20$ a $+80\text{ HU}$ y el hueso denso por encima de $+1000\text{ HU}$. El ojo humano y las redes neuronales tienen dificultades para distinguir simultáneamente matices sutiles dentro de un rango tan amplio de más de $3000$ niveles. Por ello se aplica el **ventaneo (*windowing*)**, una operación equivalente a sintonizar una lupa de contraste sobre una franja concreta, definida por su centro o nivel de ventana ($WL$, *window level*) y su anchura ($WW$, *window width*):
+
+$$
+\mathcal{I}_{\text{norm}}(x) = \frac{\operatorname{clip}\left(\text{HU}(x),\, WL - \frac{WW}{2},\, WL + \frac{WW}{2}\right) - \left(WL - \frac{WW}{2}\right)}{WW}
+$$
+
+La función $\operatorname{clip}$ recorta cualquier valor que quede por debajo del límite inferior o por encima del límite superior, y la división final sitúa todos los resultados entre `0` y `1`. Así, una ventana pulmonar ($WL = -600\text{ HU}$, $WW = 1500\text{ HU}$) permite distinguir el aire alveolar y pequeñas lesiones en el parénquima, mientras que una ventana de tejidos blandos ($WL = 40\text{ HU}$, $WW = 80\text{ HU}$ o $400\text{ HU}$) resalta órganos parenquimatosos o hemorragias.
+
+::: {.callout-note .column-margin}
+## Apoyo paso a paso: escalas, *z-score* e interpolación
+
+En @sec-apendice-escalas-normalizacion se presentan ejemplos numéricos guiados sobre escalas absolutas frente a relativas, cálculo de *z-score* e interpolación.
+:::
+
+Por el contrario, la **resonancia magnética (RM)** convencional no posee una escala numérica universal absoluta: la intensidad depende de la calibración de cada máquina y de la secuencia elegida. Para poder comparar pacientes distintos, se recurre a una **normalización relativa** dentro de cada estudio, como la puntuación $z$ (*z-score*): a cada vóxel $x$ se le resta la media $\mu_{\text{ROI}}$ de los valores del órgano estudiado y se divide por su desviación estándar $\sigma_{\text{ROI}}$, recortando los extremos ruidosos (por ejemplo, por debajo del percentil $0{,}5$ y por encima del $99{,}5$).
+
+::: {.callout-caution}
+## Riesgo de invalidación de etiquetas con aumento de datos
+
+El aumento de datos debe ser espacialmente coherente con la anatomía. Transformaciones como volteos horizontales pueden invalidar etiquetas que dependen de la lateralidad anatómica, como en radiografías de tórax donde la silueta cardíaca izquierda normal no debe convertirse en una falsa dextrocardia.
+:::
+
+Cuando disponemos de pocos estudios médicos etiquetados, es frecuente multiplicar artificialmente los ejemplos de entrenamiento aplicando pequeñas transformaciones geométricas, técnica conocida como **aumento de datos (*data augmentation*)**. Sin embargo, en medicina este aumento debe ser **espacialmente coherente** con la anatomía: girar suavemente unos grados simula una ligera inclinación del paciente en la camilla, pero voltear horizontalmente como en un espejo una radiografía de tórax convertiría la silueta cardíaca izquierda normal en una falsa *dextrocardia* e invalidaría las etiquetas que distinguen hemitórax derecho e izquierdo.
+
+| Modalidad | Significado del número | Normalización habitual | Regla de aumento de datos |
+| :--- | :--- | :--- | :--- |
+| **TC** | Atenuación absoluta (HU) | *Windowing* clínico + escala $[0,1]$ | Prohibido invertir valores HU |
+| **RM convencional** | Señal relativa arbitraria | *Z-score* intra-volumen + recorte percentiles | Respetar orientación anatómica |
+| **Radiografía (RX)** | Atenuación proyectada 2D | Estandarización de contraste moderada | No voltear en espejo si importa la lateralidad |
+| **Patología Digital** | Color RGB de tinción | Uniformar tonos de hematoxilina-eosina | Puede rotarse en cualquier ángulo ($0^\circ$–$360^\circ$) |
+
+: Estrategias de preprocesamiento físico y límites del aumento de datos según la modalidad de imagen {#tbl-preprocesamiento-modalidades}
+
+## Redes Neuronales Convolucionales (CNNs) y jerarquía visual {#sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn}
+
+Véase @fig-redes-neuronales-convolucionales (véase @fig-vid-what-are-convolutional-neural-networ).
+
+::: {#fig-vid-what-are-convolutional-neural-networ .column-body-outset}
+{{< video https://www.youtube.com/watch?v=QzY57FaENXg >}}
+
+Explicación clara de las Redes Neuronales Convolucionales (CNNs), incluyendo su funcionamiento y aplicaciones en visión por computador.
+:::
+
+![Arquitectura de una red neuronal convolucional (CNN), mostrando capas de entrada, convolución, agrupación y activación. (Fuente: Irisbox, CC BY 4.0)](images/fig-redes-neuronales-convolucionales.png){#fig-redes-neuronales-convolucionales .column-body-outset}
+
+Para que un ordenador aprenda a reconocer patrones sin comparar cada píxel por separado, se diseñaron las **Redes Neuronales Convolucionales (CNNs)** [@He2016]. La operación central es la **convolución**, que podéis imaginar como deslizar una pequeña lupa o plantilla transparente de $3 \times 3$ casillas —llamada **filtro** o ***kernel***— por toda la imagen. En cada posición, el filtro multiplica sus propios pesos por los números de la imagen que quedan debajo y suma el resultado, generando un nuevo mapa numérico llamado **mapa de características**. Si un filtro tiene pesos positivos en un lado y negativos en el opuesto, se iluminará allí donde haya un borde vertical; otro filtro distinto responderá ante un contorno circular.
+
+::: {.callout-note .column-margin}
+## Ejemplo aritmético de convolución y gradiente
+
+Para consultar la multiplicación casilla a casilla de un filtro $3 \times 3$ y cómo aprende una red mediante gradientes, revisar @sec-apendice-convolucion-gradientes.
+:::
+
+$$
+\mathcal{Y}(y, x) = \sigma \left( b + \sum_{\delta_y, \delta_x} \mathcal{K}(\delta_y, \delta_x) \cdot \mathcal{X}(y + \delta_y, x + \delta_x) \right)
+$$
+
+Esta ecuación simplemente resume ese deslizamiento: en la posición $(y, x)$ sumamos los productos entre el filtro $\mathcal{K}$ y el parche vecino de la imagen $\mathcal{X}$, añadimos un ajuste base $b$ y aplicamos una función de activación $\sigma$ que deja pasar solo las respuestas relevantes. Apilando varias capas seguidas —y añadiendo atajos directos entre capas conocidos como **conexiones residuales** para que la señal de aprendizaje no se pierda en redes profundas [@He2016]—, emerge una **jerarquía visual**: las primeras capas detectan bordes simples y cambios de tono; las capas intermedias combinan esos bordes en texturas vasculares, trabéculas o contornos nodulares; y las capas finales integran formas completas para diferenciar tejido sano de una lesión sospechosa.
+
+En **fisiología general del sistema nervioso**, esta organización recuerda a la vía visual desde la retina hasta la corteza visual primaria (V1) y áreas asociativas: las células ganglionares y neuronas iniciales responden a puntos de luz y orientaciones locales en campos receptivos pequeños, mientras que niveles corticales posteriores integran regiones amplias del campo visual. El límite de esta analogía reside en cómo aprende el sistema: el cerebro combina retroalimentación continua entre niveles corticales y plasticidad local, mientras que una CNN básica solo procesa de entrada a salida y ajusta sus filtros hacia atrás mediante cálculo de gradientes tras cada error, perdiendo contexto cuando dos estructuras relevantes están muy separadas en la imagen.
+
+## *Vision Transformers* (ViT) y Patología Digital (*Whole Slide Imaging*) {#sec-c02-01-fundamentos-vision-transformers-vit-patologia-di}
+
+Véase @fig-vision-transformers.
+
+![Arquitectura del Vision Transformer (ViT), mostrando el proceso de división de la imagen en parches, codificación posicional y mecanismo de autoatención. (Fuente: Yuening Jia, CC BY-SA 3.0)](images/fig-vision-transformers.png){#fig-vision-transformers .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Ventajas de los Vision Transformers en imágenes médicas
+
+Los Vision Transformers permiten relacionar elementos de una imagen desde la primera etapa de procesamiento, lo que resulta especialmente valioso en imágenes médicas de alta resolución como las láminas histológicas digitales.
+:::
+
+Para superar la visión "en túnel" de las ventanas pequeñas de las CNNs, surgieron los ***Vision Transformers* (ViT)** [@Dosovitskiy2020]. Su idea parte de un símil sencillo: divide una imagen completa en decenas de piezas cuadradas o **parches** (como recortar una fotografía en losetas de un mosaico), convierte cada loseta en una lista ordenada de números con su etiqueta de posición, y permite que cada loseta consulte directamente a todas las demás mediante un mecanismo llamado **autoatención**. Así, el modelo puede relacionar desde la primera etapa un hallazgo en la base del pulmón derecho con otro en el vértice izquierdo sin esperar a atravesar decenas de capas intermedias.
+
+Esta capacidad resulta especialmente valiosa en **Patología Digital**. Cuando se digitaliza una biopsia entera en un escáner de alta resolución —lo que se conoce como ***Whole Slide Imaging* (WSI)**—, una sola lámina histológica puede superar los $100\,000 \times 100\,000$ píxeles: intentar cargarla de una vez en la memoria de un ordenador sería imposible, como querer proyectar un mapa entero de una ciudad a escala real en una sola pantalla.
+
+Para resolverlo se emplea el **Aprendizaje de Múltiples Instancias (*Multiple Instance Learning*, MIL)** [@Lu2021; @GhaffariLaleh2022]. Siguiendo un ejemplo cotidiano de laboratorio, imaginad que tenéis una caja con mil pequeños fragmentos de papel y solo os dicen si en la caja hay al menos una nota importante ("biopsia positiva") o ninguna ("biopsia negativa"), sin marcar qué fragmento concreto contiene la nota. En MIL, la lámina gigante (la "bolsa") se divide en miles de parches pequeños (las "instancias"); un extractor visual resume cada parche en un vector numérico compacto y un módulo de atención aprende a ponderar qué parches concretos explican la etiqueta global del paciente [@Lu2021].
+
+## Tareas discriminativas clínicas: triaje y detección de lesiones {#sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria}
+
+::: {.callout-note .column-margin}
+## Aplicaciones clínicas de la visión discriminativa
+
+La visión discriminativa tiene aplicaciones prácticas en la clínica diaria, como la clasificación de estudios radiológicos urgentes y la detección de lesiones mediante bounding boxes. Estas herramientas apoyan al radiólogo sin sustituir el diagnóstico médico.
+:::
+
+Dentro de la visión discriminativa —modelos entrenados para distinguir categorías o localizar objetos— destacan dos aplicaciones clínicas cotidianas:
+
+1. **Clasificación y triaje radiológico urgente:** el modelo recibe un estudio completo y estima la probabilidad (un número entre `0` y `1`) de que contenga un hallazgo crítico, como una hemorragia o un colapso pulmonar, con el fin de colocar ese estudio al principio de la lista de lectura del radiólogo sin sustituir el diagnóstico médico.
+2. **Detección de lesiones:** además de indicar qué ocurre, el modelo dibuja una caja rectangular ajustada alrededor de cada anomalía —denominada ***bounding box***— con sus coordenadas $(x, y, \text{ancho}, \text{alto})$ y un grado de confianza, como ocurre al señalar pequeños nódulos pulmonares en TC o agrupaciones de microcalcificaciones en mamografía.
+
+## *Transfer Learning* frente a aprendizaje auto-supervisado (SSL) {#sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza}
+
+Véase @fig-vid-machine-learning-for-medical-image-a.
+
+::: {#fig-vid-machine-learning-for-medical-image-a .column-body-outset}
+{{< video https://www.youtube.com/watch?v=VKnoyiNxflk >}}
+
+Explicación clara de cómo el aprendizaje automático mejora el análisis de imágenes médicas, incluyendo conceptos de aprendizaje auto-supervisado y transfer learning.
+:::
+
+::: {.callout-note .column-margin}
+## Estrategias de entrenamiento en visión médica
+
+El entrenamiento de modelos de visión médica puede realizarse mediante Transfer Learning o aprendizaje auto-supervisado. El aprendizaje auto-supervisado permite aprovechar grandes archivos hospitalarios sin etiquetas previas, reduciendo la dependencia de anotaciones manuales.
+:::
+
+Entrenar una red neuronal desde cero exige cientos de miles de imágenes cuidadosamente anotadas por especialistas, algo lento y costoso en medicina. Tradicionalmente se ha usado el ***Transfer Learning*** (aprendizaje por transferencia): se toma un modelo ya entrenado con millones de fotografías cotidianas (coches, animales, paisajes) —donde ya aprendió a detectar bordes, curvas y texturas generales— y se reajustan sus últimas capas sobre unas pocas miles de imágenes médicas. El problema es que una radiografía en escala de grises o una tinción celular difieren mucho de las fotografías de calle.
+
+Por ello ha cobrado fuerza el **aprendizaje auto-supervisado (*Self-Supervised Learning*, SSL)**, que permite aprovechar grandes archivos hospitalarios sin etiquetas previas [@Caron2021; @He2022]. Existen dos familias intuitivas de SSL:
+
+- **Enmascaramiento y reconstrucción (como *Masked Autoencoders*, MAE):** se oculta al azar la mayor parte de los parches de una imagen médica (por ejemplo, el $75\%$) y el modelo se entrena intentando reconstruir las piezas que faltan a partir del contexto visible, obligándose a comprender la estructura anatómica continua [@He2022].
+- **Consistencia entre vistas (como DINO):** se muestran al modelo dos recortes o cambios de contraste distintos de la misma imagen y se le entrena para que reconozca que ambos describen exactamente la misma estructura subyacente [@Caron2021].
+
+Posteriormente, ese modelo preentrenado en anatomía real sin etiquetas requiere muchos menos casos anotados por médicos para aprender una tarea diagnóstica concreta.

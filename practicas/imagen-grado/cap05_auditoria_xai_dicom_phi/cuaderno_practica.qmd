@@ -1,0 +1,50 @@
+---
+title: "Práctica 5: Explicabilidad, Efecto Clever Hans y Privacidad DICOM"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+1. Identificar el riesgo de **atajos espurios (*shortcut learning*)** y los límites espaciales de **Grad-CAM** (`@sec-c06-05-explicabilidad-shortcut-learning-efecto-clever-hans`).
+2. Comprobar matemáticamente por qué un test con $90\%$ de sensibilidad y $90\%$ de especificidad genera mayoría de falsos positivos en cribado poblacional al $1\%$ de prevalencia (`@sec-c06-05-explicabilidad-generalizacion-domain-shift-evaluaci`).
+3. Auditar un archivo **DICOM sintético** frente a **DICOM PS 3.15 Anexo E** y eliminar **texto quemado** en la matriz de píxeles (`@sec-c06-05-explicabilidad-privacidad-especifica-imagen-medica`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Efecto *Clever Hans*:** Al aplicar Grad-CAM sobre un clasificador de neumonía, la mancha roja más intensa aparece sobre las letras `"PORTABLE"` de la esquina superior. ¿Podéis fiaros de sus aciertos en pacientes de consultas externas?
+2. **Sesgo de automatización:** ¿Qué diferencia práctica hay entre mostrar el veredicto de la IA *antes* de que el médico mire la imagen frente a mostrarlo *después* como segunda comprobación?
+3. ***Defacing* en neuroimagen:** ¿Por qué no basta borrar el nombre del paciente en una RM cerebral 3D de alta resolución antes de publicarla en abierto?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. No: el modelo aprendió un atajo ligado al equipo portátil usado en pacientes encamados graves, no a la lesión pulmonar real.
+2. Mostrarlo antes induce efecto ancla (sesgo de automatización), haciendo más probable aceptar errores sutiles de la máquina; usarlo tras una primera lectura independiente conserva el criterio clínico.
+3. Porque la reconstrucción superficial 3D permite recomponer el rostro completo del paciente; el *defacing* elimina rasgos faciales manteniendo intacto el cerebro.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres `# TODO` en `lab_actividad.py` y ejecutad tanto el laboratorio como la auditoría oficial de privacidad DICOM:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/dicom-rt-inspector/scripts/dicom_inspect.py audit-phi dicom_sintetico_sin_limpiar
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/dicom-rt-inspector/scripts/dicom_inspect.py audit-phi dicom_sintetico_anonimizado
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- Banda superior con texto quemado simulado: valor máximo original `2500` $\rightarrow$ tras enmascarar: `0`.
+- Con sensibilidad $90\%$ y especificidad $90\%$: si la prevalencia es del $30\%$, la Precisión (VPP) es del $79{,}41\%$; si baja al $1\%$ (cribado), cae al **$8{,}33\%$** ($>91\%$ de las alertas son falsos positivos).
+- `dicom_inspect.py audit-phi` reporta `FAIL` en `dicom_sintetico_sin_limpiar` y `PASS` en `dicom_sintetico_anonimizado`.
+:::

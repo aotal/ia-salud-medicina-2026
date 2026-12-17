@@ -1,0 +1,141 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/02-arquitectura-ontologia-datos-clinicos.qmd",
+  "title": "Arquitectura y Ontología de los Datos Clínicos",
+  "language": "es",
+  "word_count": 2071,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Arquitectura y Ontología de los Datos Clínicos",
+      "id": "sec-c03-02-arquitectura-arquitectura-ontologia-datos-clinico"
+    },
+    {
+      "level": 2,
+      "title": "Datos estructurados frente a narrativa no estructurada: la regla del 80/20",
+      "id": "sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati"
+    },
+    {
+      "level": 2,
+      "title": "El estándar DICOM: anatomía de un archivo médico semiestructurado",
+      "id": "sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Validación de jerarquía DICOM antes de procesamiento",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Señales y series temporales bioeléctricas (ECG, EEG; EDF/BDF y WFDB)",
+      "id": "sec-c03-02-arquitectura-senales-series-temporales-bioelectri"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de aliasing en señales bioeléctricas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Interoperabilidad semántica y modelos comunes: HL7 FHIR y OMOP CDM",
+      "id": "sec-c03-02-arquitectura-interoperabilidad-semantica-modelos"
+    },
+    {
+      "level": 3,
+      "title": "HL7 FHIR: recursos modulares y APIs REST",
+      "id": "sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res"
+    },
+    {
+      "level": 2,
+      "title": "Optimización: Uso de filtros en llamadas FHIR",
+      "id": null
+    },
+    {
+      "level": 3,
+      "title": "OMOP CDM: investigación observacional federada",
+      "id": "sec-c03-02-arquitectura-omop-cdm-investigacion-observacional"
+    },
+    {
+      "level": 2,
+      "title": "Niveles de granularidad e integración genómica básica",
+      "id": "sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Definición explícita de la unidad de análisis",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Validación de jerarquía DICOM antes de procesamiento",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de aliasing en señales bioeléctricas",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Optimización: Uso de filtros en llamadas FHIR",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Definición explícita de la unidad de análisis",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "\\Delta t = \\frac{1}{f_s}, \\qquad N_{\\text{muestras}} = f_s \\cdot T_{\\text{duración}}"
+  ],
+  "visual_and_table_ids": [
+    "fig-estructura-dicom",
+    "fig-hl7-fhir-architecture",
+    "fig-niveles-granularidad",
+    "fig-senales-bioelectricas",
+    "fig-vid-dicom-explained-for-beginners-how-me",
+    "fig-vid-healthcare-data-standards-explained",
+    "tbl-estandares-clinicos"
+  ],
+  "citation_keys": [
+    "Bossenko2024",
+    "Cremonesi2023",
+    "Goldberger2000",
+    "Jayathissa2025",
+    "Kondylakis2023",
+    "Mollaie2026",
+    "Rinaldi2021"
+  ],
+  "key_concepts": [
+    "Datos estructurados (tabulares)",
+    "Datos no estructurados (narrativa clínica y multimedia)",
+    "regla del 80/20",
+    "datos semiestructurados",
+    "no es una simple fotografía",
+    "La cabecera de metadatos",
+    "La matriz de píxeles",
+    "jerarquía estricta en cuatro niveles",
+    "series temporales",
+    "señales bioeléctricas",
+    "frecuencia de muestreo ($f_s$)",
+    "formato clásico del ecosistema",
+    "interoperabilidad semántica",
+    "HL7 FHIR",
+    "OMOP CDM",
+    "APIs REST",
+    "impulsado por la red internacional",
+    "federada",
+    "DICOM",
+    "EDF / BDF / WFDB",
+    "granularidad del dato",
+    "Nivel de instancia o medición",
+    "integración genómica básica",
+    "variantes genéticas"
+  ]
+}

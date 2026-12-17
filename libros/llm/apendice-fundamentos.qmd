@@ -1,0 +1,239 @@
+# Apéndice: Fundamentos Matemáticos y Computacionales {#sec-apendice-fundamentos}
+
+Este apéndice os presenta, de manera visual y paso a paso, los conceptos matemáticos y computacionales básicos que subyacen a los grandes modelos de lenguaje. No se requiere experiencia previa: todo se explica desde cero, con ejemplos claros y analogías cotidianas.
+
+---
+
+## Escalares, vectores, matrices, tensores y similitud del coseno {#sec-apendice-tensores-algebra}
+
+### Escalares {#sec-c08-apendice-fundament-escalares}
+
+Un **escalar** es un solo número. Es como un ingrediente en una receta: por ejemplo, 2 huevos, 1 taza de azúcar. En matemáticas, un escalar es simplemente un valor numérico.
+
+**Ejemplo:**  
+`3` es un escalar.  
+`-5.7` también es un escalar.
+
+---
+
+### Vectores {#sec-c08-apendice-fundament-vectores}
+
+Un **vector** es una lista ordenada de escalares. Es como una lista de ingredientes para una receta: por ejemplo, `[2 huevos, 1 taza de leche, 100 g de harina]`.
+
+**Ejemplo numérico:**  
+`[4, 7, 2]` es un vector de 3 elementos.
+
+---
+
+### Matrices {#sec-c08-apendice-fundament-matrices}
+
+Una **matriz** es una tabla de números, como una receta con varias filas y columnas. Por ejemplo, una receta para 3 platos con 2 ingredientes cada uno:
+
+| Plato 1 | Plato 2 | Plato 3 |
+|---------|---------|---------|
+| 2 huevos | 1 huevo | 3 huevos |
+| 1 taza de leche | 2 tazas de leche | 1 taza de leche |
+
+**Ejemplo numérico:**  
+```
+[[2, 1, 3],
+ [1, 2, 1]]
+```
+Es una matriz de 2 filas y 3 columnas.
+
+---
+
+### Tensores {#sec-c08-apendice-fundament-tensores}
+
+Un **tensor** es una generalización de escalares, vectores y matrices. Es como un libro de recetas: cada página tiene una receta (una matriz), y cada receta tiene ingredientes (vectores o escalares).
+
+**Ejemplo numérico:**  
+```
+[[[2, 1, 3],
+  [1, 2, 1]],
+ [[3, 2, 1],
+  [2, 1, 2]]]
+```
+Es un tensor de 2 páginas (libro), 2 filas (recetas) y 3 columnas (ingredientes).
+
+---
+
+### Similitud del coseno {#sec-c08-apendice-fundament-similitud-coseno}
+
+La **similitud del coseno** mide qué tan "parecidos" son dos vectores. Es como comparar dos listas de ingredientes para ver si son similares.
+
+**Fórmula:**  
+$$
+\text{Similitud del coseno} = \frac{\vec{A} \cdot \vec{B}}{\|\vec{A}\| \cdot \|\vec{B}\|}
+$$
+
+- El numerador es el **producto punto** (multiplicar elementos correspondientes y sumar).
+- El denominador es el **producto de las magnitudes** (longitud de cada vector).
+
+**Ejemplo paso a paso:**
+
+Sean dos vectores:  
+`A = [3, 4]`  
+`B = [6, 8]`
+
+1. **Producto punto:**  
+   $3 \times 6 + 4 \times 8 = 18 + 32 = 50$
+
+2. **Magnitud de A:**  
+   $\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$
+
+3. **Magnitud de B:**  
+   $\sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10$
+
+4. **Similitud del coseno:**  
+   $\frac{50}{5 \times 10} = \frac{50}{50} = 1$
+
+Un valor de `1` significa que los vectores son idénticos en dirección (como dos listas de ingredientes exactamente iguales).
+
+---
+
+## Convolución, gradientes, optimización y transformaciones espaciales {#sec-apendice-convolucion-gradientes}
+
+### Convolución {#sec-c08-apendice-fundament-convolucion}
+
+La **convolución** es una operación que "escanea" una imagen o señal con una plantilla (llamada **filtro** o **kernel**) para detectar patrones. Es como usar un cepillo de dientes para limpiar una superficie: el cepillo se mueve por toda la superficie, aplicando presión en cada punto.
+
+**Ejemplo numérico:**
+
+Imaginad una imagen de 3x3 píxeles con valores:
+
+```
+[[1, 2, 3],
+ [4, 5, 6],
+ [7, 8, 9]]
+```
+
+Y un filtro de 2x2:
+
+```
+[[1, 0],
+ [0, -1]]
+```
+
+La convolución se aplica deslizando el filtro por la imagen y multiplicando elemento a elemento, sumando los resultados.
+
+**Primer paso (esquina superior izquierda):**
+
+```
+1×1 + 2×0 + 4×0 + 5×(-1) = 1 + 0 + 0 -5 = -4
+```
+
+Este resultado va a la posición correspondiente en la imagen de salida.
+
+---
+
+### Gradientes {#sec-c08-apendice-fundament-gradientes}
+
+Un **gradiente** es una medida de qué tan rápido cambia una función en cada dirección. Es como un GPS que os indica en qué dirección ir para subir o bajar una colina.
+
+**Ejemplo:**  
+Imaginad una función $f(x, y) = x^2 + y^2$.  
+El gradiente es un vector que apunta en la dirección de mayor aumento de $f$:
+
+$$
+\nabla f = \left[ \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right] = [2x, 2y]
+$$
+
+En el punto $(1, 2)$, el gradiente es $[2, 4]$, lo que indica que la función crece más rápido en la dirección de $x=2$, $y=4$.
+
+---
+
+### Optimización {#sec-c08-apendice-fundament-optimizacion}
+
+La **optimización** busca el mejor valor de una función, como encontrar el camino más corto desde vuestra casa al trabajo. En aprendizaje automático, se ajustan los parámetros de un modelo para minimizar un error.
+
+**Ejemplo:**  
+Queréis minimizar $f(x) = x^2$.  
+El mínimo está en $x = 0$, donde $f(x) = 0$.
+
+---
+
+### Transformaciones espaciales {#sec-c08-apendice-fundament-transformaciones-espaciales}
+
+Una **transformación espacial** cambia la posición o forma de un objeto. Es como rotar, escalar o trasladar una imagen.
+
+**Ejemplo:**  
+Si tenéis un punto $(2, 3)$ y lo trasladáis 1 unidad a la derecha y 2 hacia arriba, el nuevo punto es $(3, 5)$.
+
+---
+
+## Probabilidad básica, distribución gaussiana, Bayes y métricas de cribado {#sec-apendice-probabilidad-bayes}
+
+### Probabilidad básica {#sec-c08-apendice-fundament-probabilidad-basica}
+
+La **probabilidad** mide la posibilidad de que ocurra un evento. Se expresa entre 0 (imposible) y 1 (seguro).
+
+**Ejemplo:**  
+Lanzar una moneda:  
+- Probabilidad de cara: $0.5$  
+- Probabilidad de cruz: $0.5$
+
+---
+
+### Distribución gaussiana {#sec-c08-apendice-fundament-distribucion-gaussiana}
+
+La **distribución gaussiana** (o **normal**) es una forma de campana que describe cómo se distribuyen muchos fenómenos naturales, como la estatura de una población.
+
+**Ejemplo:**  
+Imaginad que la estatura promedio de un grupo es 170 cm, con una desviación estándar de 5 cm. La mayoría de las personas estarán entre 160 y 180 cm.
+
+---
+
+### Teorema de Bayes {#sec-c08-apendice-fundament-teorema-bayes}
+
+El **teorema de Bayes** nos permite actualizar una probabilidad cuando obtenemos nueva información. Es como revisar una receta después de probar el plato.
+
+**Fórmula:**  
+$$
+P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+$$
+
+**Ejemplo:**  
+- $A$: Tener una enfermedad.  
+- $B$: Resultado positivo en una prueba.
+
+Supongamos:  
+- $P(A) = 0.01$ (1% de la población tiene la enfermedad).  
+- $P(B|A) = 0.95$ (la prueba acierta el 95% de las veces si se tiene la enfermedad).  
+- $P(B) = 0.05$ (5% de las pruebas dan positivo, por falsos positivos).
+
+Entonces:  
+$$
+P(A|B) = \frac{0.95 \cdot 0.01}{0.05} = \frac{0.0095}{0.05} = 0.19
+$$
+
+Aunque la prueba es buena, solo hay un 19% de probabilidad de tener la enfermedad si la prueba es positiva. Esto muestra la importancia de considerar la prevalencia.
+
+---
+
+### Métricas de cribado {#sec-c08-apendice-fundament-metricas-cribado}
+
+Las **métricas de cribado** evalúan el rendimiento de una prueba diagnóstica. Las más comunes son:
+
+- **Sensibilidad**: Proporción de verdaderos positivos detectados.  
+  $$
+  \text{Sensibilidad} = \frac{\text{Verdaderos positivos}}{\text{Verdaderos positivos + Falsos negativos}}
+  $$
+
+- **Especificidad**: Proporción de verdaderos negativos detectados.  
+  $$
+  \text{Especificidad} = \frac{\text{Verdaderos negativos}}{\text{Verdaderos negativos + Falsos positivos}}
+  $$
+
+**Ejemplo:**  
+En una prueba para una enfermedad:
+
+| Resultado | Enfermo | Sano |
+|-----------|---------|------|
+| Positivo  | 90      | 10   |
+| Negativo  | 10      | 90   |
+
+- Sensibilidad: $90 / (90 + 10) = 0.9$ (90%)  
+- Especificidad: $90 / (90 + 10) = 0.9$ (90%)
+
+Esto significa que la prueba detecta el 90% de los enfermos y no da positivo en el 90% de los sanos.

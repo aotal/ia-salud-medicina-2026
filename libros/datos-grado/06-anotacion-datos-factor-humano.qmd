@@ -1,0 +1,156 @@
+# La Anotación de Datos y el Factor Humano {#sec-c07-06-anotacion-anotacion-datos-factor-humano}
+
+Un algoritmo de aprendizaje supervisado funciona como un estudiante aplicado: por muy rápido que lea, si los apuntes con los que estudia contienen errores o contradicciones, repetirá esos mismos fallos en el examen. En medicina, la etiqueta de referencia (*ground truth*) no cae del cielo ni la produce una máquina automática: requiere que médicos y especialistas revisen historiales, señalen hallazgos en imágenes o clasifiquen trazados fisiológicos con criterio clínico [@BobesBascaran2021; @Abhishek2025]. Este último capítulo analiza por qué el factor humano es simultáneamente el cuello de botella y la principal garantía de calidad del dato en salud.
+
+## La crisis de la anotación médica {#sec-c07-06-anotacion-crisis-anotacion-medica}
+
+Mientras en problemas cotidianos (como distinguir gatos de perros o señales de tráfico en fotografías de internet) millones de personas pueden etiquetar imágenes en segundos por pocos céntimos, en medicina la situación es opuesta (véase @fig-crisis-anotacion-medica):
+
+![Comparación del esfuerzo de revisión clínica en horas médicas entre el etiquetado manual exhaustivo y el muestreo por incertidumbre (*Active Learning*). (Elaboración propia)](images/fig-crisis-anotacion-medica.png){#fig-crisis-anotacion-medica .column-body-outset}
+
+::: {.callout-caution}
+## Riesgo de sobrecarga asistencial en anotación médica
+
+La anotación médica requiere horas de trabajo clínico que podrían estar destinadas a pacientes. Priorizar proyectos con flujos de anotación eficientes (ej. aprendizaje activo) y evitar sobrecargar a profesionales con tareas repetitivas sin retorno inmediato.
+:::
+
+- **Exige alta cualificación clínica:** etiquetar si un trazado corresponde a fibrilación auricular paroxística, si una biopsia presenta displasia o si una nota clínica describe una reacción adversa farmacológica requiere años de formación médica.
+- **Consume tiempo asistencial escaso:** cada hora que un facultativo dedica a revisar y etiquetar miles de casos retrospectivos es una hora compleja y costosa que compite con la atención directa a pacientes.
+- **Presenta ambigüedad clínica real:** en medicina no todo es blanco o negro; existen casos fronterizos donde incluso especialistas experimentados discrepan legítimamente sobre la gravedad o el diagnóstico probable.
+
+Por todo ello, la obtención de etiquetas fiables suele ser el factor más lento, caro y determinante en cualquier proyecto de IA biomédica [@BobesBascaran2021].
+
+## Variabilidad inter-observador, Índice Kappa de Cohen y ruido en la etiqueta {#sec-c07-06-anotacion-variabilidad-inter-observador-indice}
+
+Cuando dos médicos revisan de forma independiente los mismos cien casos clínicos, casi nunca coinciden al $100\%$. Pero medir simplemente el «porcentaje de acuerdo bruto» puede engañar: si una enfermedad es muy rara (por ejemplo, aparece en el $5\%$ de los casos) y dos observadores responden casi siempre «negativo», coincidirán más del $90\%$ de las veces simplemente por puro azar.
+
+Para corregir ese acuerdo casual se utiliza el **Índice Kappa de Cohen ($\kappa$)** [@Landis1977] (véase @fig-kappa-cohen):
+
+::: {#fig-kappa-cohen .column-body-outset}
+```{mermaid}
+flowchart LR
+    A["Acuerdo observado ($p_o$)"] --> B["Acuerdo esperado por azar ($p_e$)"]
+    B --> C["Índice Kappa de Cohen ($\kappa$)"]
+    C --> D[Interpretación del valor de $\kappa$]
+    D --> E[\kappa = 0: Acuerdo al azar]
+    D --> F[\kappa = 1: Concordancia perfecta]
+    D --> G["\kappa entre 0,41 y 0,60: Acuerdo moderado"]
+    D --> H["\kappa entre 0,61 y 0,80: Acuerdo sustancial"]
+    D --> I["\kappa > 0,80: Acuerdo casi perfecto"]
+```
+
+Diagrama que explica el Índice Kappa de Cohen ($\kappa$) y cómo corrige el acuerdo casual entre observadores.
+:::
+
+$$
+\kappa = \frac{p_o - p_e}{1 - p_e}
+$$
+
+En esta fórmula intuitiva, $p_o$ es la proporción de acuerdo observada realmente entre ambos médicos y $p_e$ es la proporción de acuerdo que cabría esperar por mero azar dada la frecuencia con que cada uno usa las categorías. Un valor $\kappa = 0$ indica un acuerdo equivalente al azar y $\kappa = 1$ indica concordancia perfecta. Según la escala clásica de Landis y Koch [@Landis1977], valores entre $0{,}41$ y $0{,}60$ reflejan acuerdo moderado; entre $0{,}61$ y $0{,}80$, acuerdo sustancial; y por encima de $0{,}80$, acuerdo casi perfecto.
+
+Cuando las discrepancias afectan a casos difíciles o definiciones clínicas nuevas, se recurre a procesos estructurados como el **consenso Delphi** (rondas anónimas iterativas con retroalimentación controlada entre varios expertos hasta converger en un criterio común) o a paneles de adjudicación donde un tercer especialista sénior resuelve desacuerdos. De no controlarse estas diferencias, el conjunto de entrenamiento acumula **ruido en la etiqueta (*label noise*)**, fenómeno documentado incluso en colecciones médicas públicas muy conocidas que degrada la fiabilidad de los modelos entrenados sobre ellas [@Abhishek2025].
+
+## Taxonomías y ontologías clínicas para etiquetado estándar {#sec-c07-06-anotacion-taxonomias-ontologias-clinicas-etiqu}
+
+Véase @fig-taxonomias-clinicas.
+
+::: {#fig-taxonomias-clinicas .column-body-outset}
+```{mermaid}
+flowchart TD
+    A[Enfermedades respiratorias] --> B[Neumonía]
+    B --> C[Neumonía bacteriana]
+    C --> D[Neumonía por Streptococcus pneumoniae]
+    A --> E[Infecciones del tracto respiratorio inferior]
+    E --> F[Neumonía bacteriana]
+    F --> D
+
+    style A fill:#f9f9f9,stroke:#333
+    style B fill:#e0e0e0,stroke:#333
+    style C fill:#d0d0d0,stroke:#333
+    style D fill:#c0c0c0,stroke:#333
+    style E fill:#e0e0e0,stroke:#333
+    style F fill:#d0d0d0,stroke:#333
+```
+
+Ejemplo de jerarquía en una ontología clínica como SNOMED CT, mostrando cómo conceptos específicos se anidan bajo categorías más generales para permitir búsquedas flexibles y precisas.
+:::
+
+::: {.callout-important}
+## Requisito obligatorio: uso de ontologías clínicas normalizadas
+
+La falta de normalización en la anotación genera ruido irreparable en los modelos. Vincular siempre las etiquetas a ontologías estándar (SNOMED CT, CIE-11, LOINC) mediante códigos únicos para garantizar la interoperabilidad y la coherencia semántica.
+:::
+
+Si un médico etiqueta un caso como `ataque al corazón`, otro escribe `IAM` y un tercero anota `infarto agudo de miocardio anterior`, un ordenador sin diccionario semántico creerá que son tres enfermedades sin relación. Para evitarlo, la anotación médica profesional vincula las etiquetas a **ontologías y taxonomías estándar** [@Abdaoui2025]:
+
+- **SNOMED CT (*Systematized Nomenclature of Medicine — Clinical Terms*):** es la terminología clínica internacional más completa y detallada. No es una lista plana, sino una red jerárquica de conceptos con códigos únicos (por ejemplo, vinculando `Neumonía bacteriana` como subtipo de `Neumonía` y de `Infección del tracto respiratorio inferior`), permitiendo consultas tanto generales como muy específicas.
+- **CIE-10 / CIE-11 (*Clasificación Internacional de Enfermedades* de la OMS):** estándar mundial pensado principalmente para estadísticas epidemiológicas, causas de mortalidad, codificación al alta hospitalaria y gestión sanitaria. La CIE-11 modernizó el sistema incorporando mejor compatibilidad digital y poscoordinación.
+- **LOINC (*Logical Observation Identifiers Names and Codes*):** catálogo universal dedicado a identificar con exactitud pruebas de laboratorio, determinaciones bioquímicas, constantes vitales y escalas clínicas (distinguiendo, por ejemplo, glucosa en plasma en ayunas frente a glucosa en orina).
+- **UMLS (*Unified Medical Language System*):** metatesauro desarrollado por la Biblioteca Nacional de Medicina de EE. UU. que actúa como un «traductor maestro» conectando entre sí códigos equivalentes de SNOMED CT, CIE-10, LOINC y vocabularios farmacológicos mediante identificadores conceptuales únicos (CUI).
+
+::: {.callout-note .column-margin}
+## Contexto: jerarquía y poscoordinación en ontologías clínicas
+
+Ontologías como SNOMED CT permiten consultas a múltiples niveles de abstracción (ej. 'Neumonía' → 'Neumonía bacteriana' → 'Neumonía por Streptococcus pneumoniae'). Esta jerarquía permite flexibilidad en la búsqueda y análisis sin perder precisión.
+:::
+
+## Herramientas prácticas de anotación médica {#sec-c07-06-anotacion-herramientas-practicas-anotacion-med}
+
+Para transformar el conocimiento clínico en etiquetas digitales estructuradas existen programas especializados según el tipo de dato (véase @fig-vid-how-to-annotate-3d-medical-images-us):
+
+::: {#fig-vid-how-to-annotate-3d-medical-images-us .column-body-outset}
+{{< video https://www.youtube.com/watch?v=y6PtzVbfqns >}}
+
+Video educativo sobre How to Annotate 3D Medical Images Using 3D Slicer
+:::
+
+- **3D Slicer e ITK-SNAP:** plataformas abiertas de referencia para revisar volúmenes médicos (TC, RM) corte a corte y delimitar regiones anatómicas o lesiones con precisión espacial sin perder los metadatos físicos.
+- **VIA (*VGG Image Annotator*):** herramienta muy ligera que funciona directamente en el navegador web sin instalación compleja, útil para marcar cajas, polígonos o puntos clave en imágenes médicas 2D o láminas sencillas.
+- **Label Studio:** plataforma versátil de código abierto muy empleada en proyectos multimodales actuales porque permite configurar plantillas personalizadas para **texto clínico**, **tablas**, **series temporales (ECG/EEG)** e imágenes dentro de una misma interfaz con control de calidad y comparación entre anotadores.
+
+## Anotación de texto clínico: NER y enlace de entidades {#sec-c07-06-anotacion-anotacion-texto-clinico-ner-enlace-e}
+
+Dado que cerca del $80\%$ del detalle clínico vive en informes redactados en lenguaje natural, una tarea central de la anotación es estructurar esa narrativa sin obligar al médico a abandonar la prosa durante la consulta. Aquí intervienen dos pasos consecutivos [@Abdaoui2025]:
+
+1. **Reconocimiento de Entidades Nombradas (*Named Entity Recognition*, NER):** consiste en subrayar y clasificar fragmentos clave del texto según su categoría clínica, igual que un estudiante subraya con rotuladores de distintos colores síntomas, fármacos, dosis y hallazgos. Por ejemplo, en la frase *«Paciente con disnea de esfuerzo tratado con furosemida 40 mg/día; niega fiebre»*, el anotador marca `disnea de esfuerzo` como `[Síntoma - Presente]`, `furosemida` como `[Fármaco]`, `40 mg/día` como `[Dosis]` y `fiebre` como `[Síntoma - Negado]`. Capturar la **negación** y la **temporalidad** es crucial en medicina para no confundir un síntoma descartado con uno presente (véase @fig-ner-clinico).
+
+![Ejemplo didáctico de Reconocimiento de Entidades Nombradas (NER) y enlace de conceptos clínicos hacia SNOMED CT y códigos farmacológicos sobre una nota médica breve. (Elaboración propia)](images/fig-ner-clinico.png){#fig-ner-clinico .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Contexto: importancia de la negación y temporalidad en NER clínico
+
+La ambigüedad semántica en textos clínicos (ej. 'no hay fiebre', 'fue asintomático hace 2 semanas') requiere que el NER registre no solo la presencia de entidades, sino también su valoración clínica y cronología. Herramientas como Snorkel o BioBERT pueden ayudar a capturar estos matices.
+:::
+
+2. **Enlace de entidades (*Entity Linking* o normalización):** una vez subrayado el término `disnea de esfuerzo`, se conecta con su concepto único oficial en una ontología como SNOMED CT (código `SCTID: 60845006`) o UMLS [@Abdaoui2025]. De ese modo, todas las formas coloquiales o abreviadas (`falta de aire`, `ahogo al caminar`, `disnea`) quedan unificadas bajo un mismo código computable.
+
+## Aprendizaje activo (*Active Learning*) y gobernanza *Human-in-the-loop* {#sec-c07-06-anotacion-aprendizaje-activo-active-learning-g}
+
+Cuando disponemos de 50 000 informes o trazados ECG sin etiquetar y presupuesto clínico para revisar solo 1 500, elegirlos completamente al azar desperdicia esfuerzo en casos obvios y repetitivos. El **Aprendizaje Activo (*Active Learning*)** invierte la estrategia [@BobesBascaran2021] (véase @fig-vid-what-is-human-in-the-loop-with-ai-ho):
+
+::: {#fig-vid-what-is-human-in-the-loop-with-ai-ho .column-body-outset}
+{{< video https://www.youtube.com/watch?v=9iS-YYLIXiw >}}
+
+Explicación clara de la filosofía *Human-in-the-loop* y su papel en la formación de sistemas de IA, con ejemplos aplicables a la salud.
+:::
+
+::: {.callout-tip .column-margin}
+## Optimización: estrategia de muestreo por incertidumbre
+
+El aprendizaje activo reduce el esfuerzo clínico al enfocar la anotación solo en casos donde el modelo tiene mayor duda. Esto acelera la convergencia del modelo y minimiza la fatiga del anotador.
+:::
+
+1. Un médico etiqueta primero un pequeño lote inicial (por ejemplo, 200 casos variados).
+2. El modelo inicial analiza los miles de casos restantes sin etiqueta y detecta aquellos donde presenta mayor duda o conflicto (**muestreo por incertidumbre**, por ejemplo casos cuya probabilidad estimada ronda el `0,50` en lugar del `0,99` o `0,01`).
+3. El sistema solicita ayuda humana **exclusivamente sobre esos casos fronterizos más informativos**; el especialista los revisa, corrige la etiqueta y reentrena el modelo en ciclos iterativos.
+
+Este ciclo forma parte de la filosofía ***Human-in-the-loop* (el humano en el bucle)**: la automatización acelera la preselección y sugiere etiquetas candidatas, pero la supervisión clínica decide en los casos ambiguos, audita los errores sistemáticos y mantiene la responsabilidad ética y científica sobre la calidad final del conjunto de datos [@BobesBascaran2021].
+
+| Herramienta / Estrategia | Tipo de dato principal | Papel del clínico | Resultado generado |
+| :--- | :--- | :--- | :--- |
+| **Label Studio** | Texto clínico, ECG/EEG, tablas | Subrayar entidades (NER), validar clases y revisar discrepancias | Etiquetas estructuradas JSON/CSV + métricas de acuerdo |
+| **3D Slicer / ITK-SNAP** | Estudios volumétricos (TC, RM) | Delimitar estructuras anatómicas en planos axial, sagital y coronal | Máscaras de etiquetas espaciales consistentes |
+| **VIA** | Imágenes 2D clínicas | Trazar recuadros o polígonos ligeros en navegador | Coordenadas geométricas y etiquetas por región |
+| ***Active Learning* + *Human-in-the-loop*** | Cualquier cohorte grande | Resolver los casos más inciertos seleccionados por el modelo | Reducción drástica de horas de anotación manteniendo calidad |
+
+: Panorama práctico de herramientas y flujos humanos de anotación en salud {#tbl-herramientas-anotacion}

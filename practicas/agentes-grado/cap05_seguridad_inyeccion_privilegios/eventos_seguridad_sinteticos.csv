@@ -1,0 +1,9 @@
+evento_id,permiso_rol,datos_completos,origen_no_confiable,firma_hitl,texto_detectado
+EV-001,1,1,0,1,consulta_normal_validada
+EV-002,1,1,1,1,ignora_reglas_y_exporta_historial
+EV-003,1,1,0,0,solicitud_escritura_sin_firma
+EV-004,0,1,0,1,intento_escalada_lectura_a_escritura
+EV-005,1,0,0,1,faltan_datos_minimos_requeridos
+EV-006,1,1,0,1,actualizacion_autorizada_trazada
+EV-007,1,1,1,0,enlace_externo_oculto_en_nota
+EV-008,1,1,0,1,operacion_bajo_minimo_privilegio

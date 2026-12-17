@@ -1,0 +1,158 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/05-preprocesamiento-ingenieria-caracteristicas-sinteticos.qmd",
+  "title": "Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos",
+  "language": "es",
+  "word_count": 2135,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos",
+      "id": "sec-c06-05-preprocesamient-preprocesamiento-ingenieria-caracter"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Validación de datos antes del entrenamiento",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Calidad del dato: errores imposibles frente a emergencias clínicas",
+      "id": "sec-c06-05-preprocesamient-calidad-dato-errores-imposibles-fren"
+    },
+    {
+      "level": 2,
+      "title": "Cuidado con la eliminación automática de valores atípicos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Mecanismos de ausencia (MCAR, MAR, MNAR) e imputación",
+      "id": "sec-c06-05-preprocesamient-mecanismos-ausencia-mcar-mar-mnar-e"
+    },
+    {
+      "level": 2,
+      "title": "Cuidado con la pérdida de representatividad en muestras",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Ingeniería de características tabular y de señales fisiológicas",
+      "id": "sec-c06-05-preprocesamient-ingenieria-caracteristicas-tabular-s"
+    },
+    {
+      "level": 2,
+      "title": "Prevención del *Data Leakage* a nivel de paciente y normalización semántica",
+      "id": "sec-c06-05-preprocesamient-prevencion-data-leakage-a-nivel-paci"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Fuga de datos en IA médica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Datos sintéticos tabulares y equilibrio entre fidelidad y privacidad",
+      "id": "sec-c06-05-preprocesamient-datos-sinteticos-tabulares-equilibri"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Limitaciones de los datos sintéticos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Sesgo algorítmico en datos clínicos: el caso Obermeyer",
+      "id": "sec-c06-05-preprocesamient-sesgo-algoritmico-datos-clinicos-cas"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Sesgo de representación y de etiqueta",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Validación de datos antes del entrenamiento",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Cuidado con la eliminación automática de valores atípicos",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Cuidado con la pérdida de representatividad en muestras",
+      "attrs": ""
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Fuga de datos en IA médica",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Limitaciones de los datos sintéticos",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Sesgo de representación y de etiqueta",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-data-leakage-prevention",
+    "fig-errores-tecnicos-emergencias",
+    "fig-mecanismos-ausencia",
+    "fig-obermeyer-algorithm-bias",
+    "fig-vid-generating-synthetic-tabular-patient",
+    "fig-vid-how-medical-ai-mistook-rulers-for-ca"
+  ],
+  "citation_keys": [
+    "Bossenko2024",
+    "Buuren2011",
+    "Chin2023",
+    "Goldberger2000",
+    "Hyrup2025",
+    "Mollaie2026",
+    "Obermeyer2019",
+    "Pezoulas2024",
+    "Ren2024"
+  ],
+  "key_concepts": [
+    "Error técnico o fisiológicamente imposible",
+    "Emergencia clínica real",
+    "nunca debe eliminar",
+    "Imputación temporal en series clínicas",
+    "datos tabulares (EHR)",
+    "señales bioeléctricas",
+    "Dominio del tiempo",
+    "Dominio de la frecuencia",
+    "Entropía de la señal",
+    "estrictamente por `PatientID`",
+    "ventana temporal",
+    "Fuga en preprocesamiento",
+    "toda la tabla completa",
+    "normalización semántica",
+    "LOINC",
+    "SNOMED CT",
+    "HL7 FHIR",
+    "datos sintéticos tabulares",
+    "GANs tabulares",
+    "modelos de difusión tabulares",
+    "Fidelidad y utilidad clínica",
+    "Privacidad frente a memorización",
+    "Sesgo de representación",
+    "Obermeyer et al. (2019)",
+    "gasto sanitario futuro"
+  ]
+}

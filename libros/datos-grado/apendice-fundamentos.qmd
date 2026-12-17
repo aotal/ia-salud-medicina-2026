@@ -1,0 +1,120 @@
+# Apéndice: Fundamentos Matemáticos y Computacionales {#sec-apendice-fundamentos}
+
+Este apéndice os presenta, de forma visual y paso a paso, los conceptos matemáticos y computacionales básicos que os permitirán entender cómo se estructuran, transforman y analizan los datos clínicos. No se requiere experiencia previa: todo se explica desde cero, con ejemplos sencillos y analogías cotidianas.
+
+---
+
+## Escalares, vectores, matrices, tensores y similitud del coseno {#sec-apendice-tensores-algebra}
+
+Imaginad que estáis organizando una receta de cocina. Cada ingrediente es un número, y la forma en que los colocáis define el tipo de estructura de datos.
+
+- **Escalar**: Es un solo número. Por ejemplo, la temperatura de un paciente: `37.2°C`.
+
+- **Vector**: Es una lista ordenada de escalares. Por ejemplo, los valores de presión arterial de un paciente durante una semana:  
+  `[120, 118, 122, 119, 121, 123, 120]`.  
+  Es como una fila de ingredientes en una receta.
+
+- **Matriz**: Es una tabla de números, con filas y columnas. Por ejemplo, los valores de presión arterial de 3 pacientes durante 2 días:  
+  ```
+  [120, 118]
+  [115, 117]
+  [130, 128]
+  ```  
+  Es como una receta con varias filas (pacientes) y columnas (días).
+
+- **Tensor**: Es una generalización de matriz a más dimensiones. Por ejemplo, los valores de presión arterial de 3 pacientes durante 2 días, tomados en 2 momentos distintos del día (mañana y tarde):  
+  ```
+  [
+    [[120, 118], [122, 120]],
+    [[115, 117], [118, 116]],
+    [[130, 128], [132, 130]]
+  ]
+  ```  
+  Es como un libro de recetas, donde cada página es una matriz.
+
+- **Similitud del coseno**: Mide qué tan "parecidos" son dos vectores. Se calcula comparando la dirección de los vectores, no su tamaño.  
+  Por ejemplo, si tenéis dos pacientes con vectores de síntomas:  
+  Paciente A: `[1, 0, 1, 1]` (dolor, fiebre, tos, fatiga)  
+  Paciente B: `[1, 1, 1, 0]`  
+  La similitud del coseno os indica qué tan similares son sus patrones de síntomas, como si compararais dos canciones para ver si tienen el mismo ritmo.
+
+---
+
+## Escalas físicas, normalización estadística (z-score) e interpolación {#sec-apendice-escalas-normalizacion}
+
+Imaginad que estáis comparando alturas de personas, pero unas están en metros y otras en pies. Para compararlas, necesitáis una **escala común**.
+
+- **Escala física**: Es el rango de valores que puede tomar una variable. Por ejemplo, la presión arterial sistólica puede ir de 80 a 200 mmHg.
+
+- **Normalización (z-score)**: Transforma los datos para que tengan media 0 y desviación estándar 1. Es útil para comparar variables con escalas muy diferentes.  
+  Fórmula:  
+  $$
+  z = \frac{x - \mu}{\sigma}
+  $$  
+  Donde:
+  - $x$ es el valor original (por ejemplo, 130 mmHg),
+  - $\mu$ es la media (por ejemplo, 120 mmHg),
+  - $\sigma$ es la desviación estándar (por ejemplo, 10 mmHg).  
+  Entonces:  
+  $$
+  z = \frac{130 - 120}{10} = 1
+  $$  
+  Esto significa que el valor está 1 desviación estándar por encima de la media.
+
+- **Interpolación**: Es como rellenar huecos en una carretera. Si tenéis datos en ciertos puntos y queréis estimar valores entre ellos, usáis interpolación.  
+  Por ejemplo, si sabéis que a las 8:00 AM la temperatura era 20°C y a las 10:00 AM era 24°C, podéis estimar que a las 9:00 AM era 22°C (interpolación lineal).
+
+---
+
+## Convolución, gradientes, optimización y transformaciones espaciales {#sec-apendice-convolucion-gradientes}
+
+Imaginad que estáis aplicando un filtro a una foto. Ese filtro es una **convolución**.
+
+- **Convolución**: Es una operación que "pisa" una imagen o señal con un filtro pequeño para extraer patrones.  
+  Por ejemplo, si tenéis una señal de ritmo cardíaco `[60, 62, 65, 63, 61]` y un filtro `[1, 0, -1]`, aplicáis el filtro deslizándolo:  
+  - Primera posición: $60 \cdot 1 + 62 \cdot 0 + 65 \cdot (-1) = -5$  
+  - Segunda posición: $62 \cdot 1 + 65 \cdot 0 + 63 \cdot (-1) = -1$  
+  - Y así sucesivamente.  
+  Esto ayuda a detectar cambios bruscos, como arritmias.
+
+- **Gradiente**: Es como una flecha que os indica en qué dirección debéis caminar para subir (o bajar) una colina. En matemáticas, el gradiente indica la dirección de mayor crecimiento de una función.  
+  Por ejemplo, si estáis optimizando una función de pérdida en un modelo, el gradiente os muestra cómo ajustar los parámetros para mejorar el modelo.
+
+- **Optimización**: Es el proceso de ajustar parámetros para que una función (como un modelo de predicción) funcione mejor.  
+  Por ejemplo, si estáis entrenando un modelo para predecir la presión arterial, ajustáis los parámetros hasta que las predicciones se acerquen más a los valores reales.
+
+- **Transformaciones espaciales**: Son cambios en la posición o orientación de los datos. Por ejemplo, rotar una imagen de un electrocardiograma para que sea más fácil de leer.  
+  También se usan para alinear imágenes médicas de diferentes pacientes.
+
+---
+
+## Probabilidad básica, distribución gaussiana, Bayes y métricas de cribado {#sec-apendice-probabilidad-bayes}
+
+Imaginad que estáis jugando a la lotería. La probabilidad es la posibilidad de ganar.
+
+- **Probabilidad básica**: Es la posibilidad de que ocurra un evento. Por ejemplo, si lanzáis una moneda, la probabilidad de que salga cara es 0.5.
+
+- **Distribución gaussiana (normal)**: Es una forma de campana que describe cómo se distribuyen muchos datos en la naturaleza. Por ejemplo, la altura de los adultos en una población suele seguir una distribución gaussiana.  
+  La fórmula es compleja, pero la idea es que la mayoría de los datos están cerca del promedio, y menos datos están muy lejos.
+
+- **Teorema de Bayes**: Os ayuda a actualizar vuestras creencias con nueva información.  
+  Por ejemplo, si un test médico tiene un 95% de precisión y una enfermedad es rara (1% de prevalencia), el teorema de Bayes os indica cuál es la probabilidad real de tener la enfermedad si el test da positivo.  
+  Fórmula:  
+  $$
+  P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}
+  $$  
+  Donde:
+  - $P(A|B)$: Probabilidad de tener la enfermedad si el test es positivo,
+  - $P(B|A)$: Probabilidad de que el test sea positivo si se tiene la enfermedad,
+  - $P(A)$: Prevalencia de la enfermedad,
+  - $P(B)$: Probabilidad de que el test sea positivo (independientemente de si se tiene la enfermedad o no).
+
+- **Métricas de cribado**: Son medidas para evaluar la utilidad de un test.  
+  Por ejemplo:
+  - **Sensibilidad**: Porcentaje de enfermos que da positivo el test.
+  - **Especificidad**: Porcentaje de sanos que da negativo el test.
+  - **Valor predictivo positivo (VPP)**: Probabilidad de que una persona con resultado positivo realmente esté enferma.
+
+---
+
+Con estos conceptos, ya tenéis las herramientas básicas para entender cómo se procesan y analizan los datos clínicos. ¡Ahora podéis auscultar el dato con confianza!

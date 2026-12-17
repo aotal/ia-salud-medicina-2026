@@ -1,0 +1,17 @@
+{
+  "https://upload.wikimedia.org/wikipedia/commons/8/8b/DDS1_Tape_wScale.jpg": "fig-escala-unidades-datos.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/2/22/IBM_Watson.PNG": "fig-ibm-watson-oncology.png",
+  "https://upload.wikimedia.org/wikipedia/commons/6/63/Figure3-FAIR_CARE_Overlap_Chart.png": "fig-fair-principles.png",
+  "https://upload.wikimedia.org/wikipedia/commons/7/73/Datalake.png": "fig-warehouse-lake-lakehouse.png",
+  "https://upload.wikimedia.org/wikipedia/commons/4/44/Studierfenster_DICOM_Browser.png": "fig-dicom-file-structure.png",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Recueil._%22Thermidor%22_de_Claude_Vermorel_-_btv1b10525237h_%2820_of_80%29.jpg/1920px-Recueil._%22Thermidor%22_de_Claude_Vermorel_-_btv1b10525237h_%2820_of_80%29.jpg": "fig-80-20-rule.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/2/2a/ECG_e_potenziali_azione.svg": "fig-senales-bioelectricas.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/7/7f/Models_of_low-quality_language_data_%E2%80%93_Comparison_of_the_different_data_stock_models.png": "fig-privacidad-tecnicas.png",
+  "https://upload.wikimedia.org/wikipedia/commons/7/77/Advantages_of_NoSQL.png": "fig-bases-nosql.png",
+  "https://upload.wikimedia.org/wikipedia/commons/9/90/A_representation_of_the_semantic_network_and_different_thinking_patterns.jpg": "fig-estructura-tripleta-semantica.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/5/53/OS_2200_Database_Architecture.jpg": "fig-bases-datos-vectoriales.jpg",
+  "https://upload.wikimedia.org/wikipedia/commons/7/7b/Clean_quantization.svg": "fig-errores-tecnicos-emergencias.svg",
+  "https://upload.wikimedia.org/wikipedia/commons/e/e8/The_vicious_cycle_of_bias_across_society%2C_data%2C_algorithms%2C_and_healthcare.png": "fig-obermeyer-algorithm-bias.png",
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Galaxymap.com%2C_map_of_the_solar_neighbourhood_800_parsecs_%282020%29.png/1920px-Galaxymap.com%2C_map_of_the_solar_neighbourhood_800_parsecs_%282020%29.png": "fig-crisis-anotacion-medica.png",
+  "https://upload.wikimedia.org/wikipedia/commons/3/3f/Annotated_%CE%94FosB.svg_screenshot.png": "fig-ner-clinico.png"
+}

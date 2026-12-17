@@ -1,0 +1,126 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/llm/quarto_book/03-conocimiento-externo-rag-grafos-fine-tuning.qmd",
+  "title": "Conocimiento Externo y Especialización Clínica: RAG, Grafos y *Fine-Tuning*",
+  "language": "es",
+  "word_count": 1693,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Conocimiento Externo y Especialización Clínica: RAG, Grafos y *Fine-Tuning*",
+      "id": "sec-c04-03-conocimiento-conocimiento-externo-especializacion"
+    },
+    {
+      "level": 2,
+      "title": "Límites de la memoria paramétrica y fundamentos del RAG clínico",
+      "id": "sec-c04-03-conocimiento-limites-memoria-parametrica-fundamen"
+    },
+    {
+      "level": 2,
+      "title": "Fragmentación inadecuada de protocolos farmacéuticos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "*GraphRAG* y Grafos de Conocimiento biomédicos",
+      "id": "sec-c04-03-conocimiento-graphrag-grafos-conocimiento-biomedi"
+    },
+    {
+      "level": 2,
+      "title": "Fallo en razonamiento multi-salto en RAG tradicional",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Ajuste fino (*Fine-Tuning*) y alineación con preferencias clínicas",
+      "id": "sec-c04-03-conocimiento-ajuste-fino-fine-tuning-alineacion-p"
+    },
+    {
+      "level": 2,
+      "title": "Verificación obligatoria de VRAM en ajuste fino hospitalario",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Matriz de decisión hospitalaria",
+      "id": "sec-c04-03-conocimiento-matriz-decision-hospitalaria"
+    },
+    {
+      "level": 2,
+      "title": "Contexto sobre la matriz de decisión hospitalaria",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Fragmentación inadecuada de protocolos farmacéuticos",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Fallo en razonamiento multi-salto en RAG tradicional",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Verificación obligatoria de VRAM en ajuste fino hospitalario",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto sobre la matriz de decisión hospitalaria",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [
+    "\\mathcal{G} = (\\mathcal{E}, \\mathcal{R}, \\mathcal{T})",
+    "\\mathbf{W}' = \\mathbf{W}_0 + \\Delta\\mathbf{W} = \\mathbf{W}_0 + \\mathbf{B}\\mathbf{A}"
+  ],
+  "visual_and_table_ids": [
+    "fig-ajuste-fino-lora",
+    "fig-graphrag-clinico",
+    "fig-matriz-decision-hospitalaria",
+    "fig-rag-clinico",
+    "fig-vid-top-3-rag-retrieval-strategies-spars",
+    "fig-vid-what-is-graph-rag-knowledge-graphs-m",
+    "tbl-matriz-especializacion"
+  ],
+  "citation_keys": [
+    "AboElEnen2025",
+    "Dettmers2023",
+    "Han2024",
+    "He2025",
+    "Hu2021",
+    "Huh2026",
+    "Lewis2020",
+    "Ni2026",
+    "Omiye2024",
+    "Ouyang2022",
+    "Pawlik2026",
+    "Rafailov2023",
+    "Shao2024",
+    "Xu2025",
+    "Ye2026",
+    "Zhang2025"
+  ],
+  "key_concepts": [
+    "memoria paramétrica estática",
+    "transforma ese examen en una",
+    "Veracidad biomédica multievidencia",
+    "MEGA-RAG",
+    "PACE-RAG",
+    "GraphRAG",
+    "grafo de conocimiento biomédico",
+    "SNOMED CT",
+    "UMLS",
+    "ajuste fino eficiente en parámetros (PEFT)",
+    "QLoRA",
+    "alineación",
+    "Prompt Engineering",
+    "RAG clínico"
+  ]
+}

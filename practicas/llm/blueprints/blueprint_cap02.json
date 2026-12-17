@@ -1,0 +1,144 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/llm/quarto_book/02-ingenieria-prompts-estructuracion-documentacion-clinica.qmd",
+  "title": "Ingeniería de Prompts, Estructuración y Documentación Clínica",
+  "language": "es",
+  "word_count": 1956,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Ingeniería de Prompts, Estructuración y Documentación Clínica",
+      "id": "sec-c03-02-ingenieria-ingenieria-prompts-estructuracion-do"
+    },
+    {
+      "level": 2,
+      "title": "Semiótica computacional del *prompting* y arquitectura del contexto clínico",
+      "id": "sec-c03-02-ingenieria-semiotica-computacional-prompting-ar"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo: Inyección indirecta de instrucciones en textos clínicos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Validación estricta de datos en el System Prompt",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Estrategias fundamentales: *Zero-shot*, *Few-shot* y calibración de ejemplos clínicos",
+      "id": "sec-c03-02-ingenieria-estrategias-fundamentales-zero-shot"
+    },
+    {
+      "level": 2,
+      "title": "Recomendación: Calibración equilibrada de ejemplos en Few-shot Prompting",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Razonamiento explícito: *Chain-of-Thought*, *Self-Consistency* y *Summarize-then-Diagnose*",
+      "id": "sec-c03-02-ingenieria-razonamiento-explicito-chain-of-thou"
+    },
+    {
+      "level": 2,
+      "title": "Salidas estructuradas hacia JSON Schema y estándares HL7 FHIR",
+      "id": "sec-c03-02-ingenieria-salidas-estructuradas-hacia-json-sch"
+    },
+    {
+      "level": 2,
+      "title": "Nota: Validación estructural no implica validación clínica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Aplicaciones en el flujo asistencial: notas SOAP, resúmenes de alta y escribas digitales",
+      "id": "sec-c03-02-ingenieria-aplicaciones-flujo-asistencial-notas"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Riesgos críticos en borradores de AI Scribes",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo: Inyección indirecta de instrucciones en textos clínicos",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Validación estricta de datos en el System Prompt",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Recomendación: Calibración equilibrada de ejemplos en Few-shot Prompting",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Nota: Validación estructural no implica validación clínica",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Riesgos críticos en borradores de AI Scribes",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [
+    "\\hat{y} = \\arg\\max_{y \\in \\mathcal{Y}} \\sum_{m=1}^{M} \\mathbb{I}\\left(y^{(m)} = y\\right)"
+  ],
+  "visual_and_table_ids": [
+    "fig-cadena-de-pensamiento",
+    "fig-escribas-ambientales",
+    "fig-sistema-prompt",
+    "fig-structured-output-to-fhir",
+    "fig-vid-ai-scribes-for-clinicians-how-ambien",
+    "fig-vid-prompt-engineering-tips-and-tricks-i",
+    "fig-zero-shot-few-shot",
+    "tbl-aplicaciones-documentales"
+  ],
+  "citation_keys": [
+    "Atiku2026",
+    "Kabak2026",
+    "Kuhn2026",
+    "Ma2025",
+    "Olson2025",
+    "Omiye2024",
+    "Pawlik2026",
+    "Riquelme2025",
+    "Talwalkar2026",
+    "Wang2022",
+    "Wei2022"
+  ],
+  "key_concepts": [
+    "prompt",
+    "semiótica computacional",
+    "comanda escrita de cocina profesional",
+    "Delimitación del contexto clínico",
+    "Especificación del formato de salida",
+    "calibrarse",
+    "negaciones explícitas",
+    "Self-Consistency",
+    "Summarize-then-Diagnose",
+    "propagación silenciosa de errores",
+    "el sistema entrega al modelo una plantilla estricta llamada",
+    "HL7 FHIR",
+    "Notas SOAP",
+    "S (Subjetivo)",
+    "O (Objetivo)",
+    "interpretación clínica resumida; y",
+    "diarización",
+    "omisiones clínicas",
+    "comisiones o adiciones falsas",
+    "Nota SOAP desde texto libre",
+    "Resumen de alta hospitalaria"
+  ]
+}

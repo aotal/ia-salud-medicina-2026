@@ -1,0 +1,150 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/datos-grado/quarto_book/01-ecosistema-gobernanza-dato-salud.qmd",
+  "title": "El Ecosistema y la Gobernanza del Dato en Salud",
+  "language": "es",
+  "word_count": 2220,
+  "headings": [
+    {
+      "level": 1,
+      "title": "El Ecosistema y la Gobernanza del Dato en Salud",
+      "id": "sec-c02-01-ecosistema-ecosistema-gobernanza-dato-salud"
+    },
+    {
+      "level": 2,
+      "title": "De exabytes a zettabytes: motores de la explosión biomédica",
+      "id": "sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Gobernanza desde el diseño de sistemas de adquisición",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El problema del *Dirty Data* y el síndrome DRIP",
+      "id": "sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo de DRIP: Costos ocultos de la falta de interoperabilidad",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Gobernanza moderna: principios FAIR, linaje y *Datasheets*",
+      "id": "sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l"
+    },
+    {
+      "level": 2,
+      "title": "Contexto histórico: Origen de los principios FAIR",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Optimización: Plantillas de *Data Cards* para IA clínica",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Lecciones históricas en IA clínica: el caso IBM Watson",
+      "id": "sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso"
+    },
+    {
+      "level": 2,
+      "title": "Riesgo crítico: Extrapolación de IA genérica a entornos clínicos sin validación prospectiva",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Del *Data Warehouse* y *Data Lake* al *Data Lakehouse*",
+      "id": "sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak"
+    },
+    {
+      "level": 2,
+      "title": "Contexto técnico: Evolución de arquitecturas de almacenamiento",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito previo: Gobernanza desde el diseño de sistemas de adquisición",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Riesgo de DRIP: Costos ocultos de la falta de interoperabilidad",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto histórico: Origen de los principios FAIR",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Optimización: Plantillas de *Data Cards* para IA clínica",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Riesgo crítico: Extrapolación de IA genérica a entornos clínicos sin validación prospectiva",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto técnico: Evolución de arquitecturas de almacenamiento",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-escala-unidades-datos",
+    "fig-fair-principles",
+    "fig-ibm-watson-oncology",
+    "fig-vid-every-data-storage-device-explained",
+    "fig-vid-why-a-data-lakehouse-architecture",
+    "fig-warehouse-lake-lakehouse",
+    "tbl-warehouse-lake-lakehouse"
+  ],
+  "citation_keys": [
+    "Gebru2021",
+    "Kondylakis2023",
+    "Mollaie2026",
+    "Sinaci2020",
+    "Wilkinson2016"
+  ],
+  "key_concepts": [
+    "megabyte (MB)",
+    "gigabyte (GB)",
+    "terabyte (TB)",
+    "petabyte (PB)",
+    "exabyte (EB)",
+    "zettabyte (ZB)",
+    "Digitalización de la historia clínica electrónica (HCE / EHR)",
+    "Exploraciones de alta resolución",
+    "Secuenciación genómica y ciencias «ómicas»",
+    "Monitorización continua y dispositivos portátiles",
+    "Dirty Data",
+    "Duplicidad e inconsistencia de identificadores",
+    "Unidades mezcladas sin etiqueta",
+    "Valores faltantes silenciosos",
+    "Campos de texto libre usados para todo",
+    "gobernanza del dato",
+    "principios FAIR",
+    "no significa público ni abierto a cualquiera",
+    "IBM Watson for Oncology",
+    "Dificultad para leer historia clínica sucia y heterogénea",
+    "Tipos de datos",
+    "Momento del esquema",
+    "Gobernanza y calidad",
+    "Coste de escalado",
+    "Uso sanitario típico"
+  ]
+}

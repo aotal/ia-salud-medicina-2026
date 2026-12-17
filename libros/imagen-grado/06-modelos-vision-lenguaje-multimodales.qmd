@@ -1,0 +1,132 @@
+# Modelos Visión-Lenguaje y Multimodales en Radiología {#sec-c07-06-modelos-modelos-vision-lenguaje-multimodales}
+
+Hasta ahora hemos tratado la imagen y el texto clínico como mundos separados: modelos que solo ven píxeles y modelos que solo procesan palabras. Sin embargo, la medicina real es **multimodal** por naturaleza. Cuando un radiólogo observa una placa de tórax, conecta de inmediato un signo visual en la pantalla (por ejemplo, una opacidad redondeada en la base pulmonar) con su significado clínico y lo redacta en un informe estructurado usando terminología médica precisa. En este capítulo veremos cómo la inteligencia artificial moderna aprende a unir imágenes y lenguaje en un mismo marco de razonamiento [@Radford2021; @Rajendran2027].
+
+## Convergencia semiológica: del signo visual al concepto clínico {#sec-c07-06-modelos-convergencia-semiologica-signo-visua}
+
+En semiología médica distinguimos entre el **signo observable** (lo que percibimos directamente en el paciente o en una prueba) y su **interpretación clínica** dentro de un contexto. De manera similar, en visión por computador multimodal necesitamos pasar de patrones de píxeles sin nombre a conceptos comunicables: en lugar de entrenar una red rígida que solo responde `clase 0` o `clase 1`, enseñamos al sistema a relacionar regiones visuales con descripciones clínicas ricas en lenguaje natural [@Rajendran2027] (véase @fig-convergencia-semiologica).
+
+![Representación geométrica de la convergencia entre signo visual y concepto clínico mediante similitud del coseno en el espacio latente compartido. (Elaboración propia)](images/fig-convergencia-semiologica.png){#fig-convergencia-semiologica .column-body-outset}
+
+## Alineación contrastiva (lógica CLIP) e isomorfismo ligando-receptor {#sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e}
+
+El avance que permitió unir visión y lenguaje a gran escala se basa en la **alineación contrastiva** (*Joint Embedding*), popularizada por la arquitectura **CLIP** (*Contrastive Language-Image Pretraining*) [@Radford2021]. Su funcionamiento parte de millones de parejas reales formadas por una imagen médica y su informe o pie de figura correspondiente (véase @fig-alineacion-contrastiva).
+
+::: {#fig-alineacion-contrastiva .column-body-outset}
+```{mermaid}
+flowchart LR
+    subgraph Codificador Visual
+        Imagen -->|Procesar imagen| VectorVisual
+    end
+
+    subgraph Codificador Textual
+        Texto -->|Procesar texto| VectorTexto
+    end
+
+    VectorVisual -->|Proyección| EspacioLatente
+    VectorTexto -->|Proyección| EspacioLatente
+
+    subgraph EspacioLatente
+        VectorVisual -->|Similitud del coseno| VectorTexto
+    end
+
+    style Imagen fill:#eee
+    style Texto fill:#eee
+    style VectorVisual fill:#4CAF50
+    style VectorTexto fill:#2196F3
+    style EspacioLatente fill:#f9f9f9,stroke:#ccc
+    classDef Codificador fill:#f0f0f0,stroke:#aaa;
+    classDef Espacio fill:#f9f9f9,stroke:#ccc;
+    class CodificadorVisual,CodificadorTextual Codificador
+    class EspacioLatente Espacio
+```
+
+Alineación contrastiva en CLIP: dos codificadores (visual y textual) proyectan imágenes y textos en un espacio latente común, optimizando la similitud del coseno para que las representaciones de pares semánticamente relacionados apunten en direcciones similares.
+:::
+
+::: {.callout-important}
+## Requisito: Entrenamiento conjunto de codificadores visual y textual
+
+La alineación contrastiva requiere que ambos codificadores (visual y textual) se entrenen simultáneamente en el mismo espacio latente. No es suficiente con tener un buen modelo de imágenes o un buen modelo de lenguaje por separado: la convergencia semántica depende de la optimización conjunta de ambos componentes. Cualquier intento de usar codificadores preentrenados por separado sin ajuste conjunto puede llevar a desalineaciones críticas en el espacio de representación.
+:::
+
+El sistema utiliza **dos codificadores paralelos**:
+
+1. Un **codificador visual** (una CNN o un *Vision Transformer*) que resume la imagen en una lista compacta de números (un vector $\mathbf{v}$).
+2. Un **codificador textual** que resume la frase clínica en otra lista de números del mismo tamaño (un vector $\mathbf{t}$).
+
+Podéis imaginar ambos vectores como dos flechas dibujadas en un mismo mapa geométrico compartido (un **espacio latente común**). Durante el entrenamiento contrastivo, el algoritmo ajusta ambos codificadores para que las flechas de una imagen y su propio informe apunten prácticamente en la misma dirección, mientras empuja en direcciones distintas las flechas de informes que pertenecen a otros pacientes.
+
+Para medir cuánto se parecen dos flechas sin importar su longitud, usamos la **similitud del coseno**:
+
+$$
+\text{sim}(\mathbf{v}, \mathbf{t}) = \frac{\mathbf{v} \cdot \mathbf{t}}{\|\mathbf{v}\| \, \|\mathbf{t}\|}
+$$
+
+En palabras cotidianas, esta fórmula mide simplemente el ángulo entre las dos flechas (disponéis de un ejemplo numérico paso a paso en @sec-apendice-tensores-algebra): vale `+1` cuando apuntan exactamente en la misma dirección (coincidencia semántica máxima), `0` cuando son perpendiculares (sin relación) y `-1` cuando apuntan en sentidos opuestos.
+
+Desde la **bioquímica y la biología celular** de primer curso, esta búsqueda de afinidad en el espacio compartido presenta un **isomorfismo muy ilustrativo con la interacción ligando-receptor**: una hormona o neurotransmisor (el vector textual) y su receptor de membrana (el vector visual) poseen geometrías complementarias y afinidad química selectiva; cuando encajan con alta afinidad se produce un acoplamiento específico frente a miles de moléculas circulantes irrelevantes. El **límite de esta analogía** es que la unión ligando-receptor obedece a fuerzas termodinámicas físicas (puentes de hidrógeno, interacciones hidrofóbicas y cambio conformacional real), mientras que la alineación contrastiva optimiza ángulos geométricos aprendidos estadísticamente sobre textos redactados por humanos, por lo que puede heredar ambigüedades si los informes originales eran vagos [@Radford2021].
+
+## Diagnóstico *Zero-Shot* y recuperación basada en contenido (CBIR) {#sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b}
+
+Una vez que el espacio visual y el espacio textual hablan el mismo idioma geométrico, aparecen dos capacidades clínicas muy prácticas sin necesidad de reentrenar la red (véase @fig-cbir-medical):
+
+![Esquema de recuperación basada en contenido (CBIR) multimodal que compara significados visuales y textuales en un espacio latente común. (Elaboración propia)](images/fig-cbir-medical.png){#fig-cbir-medical .column-body-outset}
+
+- **Diagnóstico *Zero-Shot*:** si queremos evaluar una categoría clínica nueva para la que no teníamos un clasificador específico entrenado, basta con escribir dos o tres frases candidatas (por ejemplo, *"radiografía de tórax sin hallazgos agudos"* frente a *"derrame pleural bilateral"*) y calcular qué vector textual tiene mayor similitud del coseno con el vector de la nueva imagen [@Radford2021].
+- **Recuperación de casos basada en contenido (CBIR):** ante una lesión atípica, el médico puede consultar casos históricos similares usando como búsqueda tanto la propia imagen como una descripción textual combinada (por ejemplo, *"lesión pulmonar periférica con patrón en vidrio deslustrado"*), recuperando estudios previos con anatomía visual comparable para estudiar su evolución documentada [@Rajendran2027].
+
+## Grandes Modelos Visión-Lenguaje (LMMs) generativos {#sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms}
+
+Los sistemas tipo CLIP saben comparar y emparejar, pero no redactan respuestas abiertas ni dialogan sobre una imagen. Para lograrlo nacieron los **Grandes Modelos Visión-Lenguaje Generativos (*Large Multimodal Models*, LMMs)** aplicados a medicina, como **LLaVA-Med** [@Li2023], **Med-Gemini** [@Yang2024] y variantes clínicas de **Qwen-VL** [@Rajendran2027] (véase @fig-vid-what-is-multimodal-ai-how-llms-proce).
+
+::: {#fig-vid-what-is-multimodal-ai-how-llms-proce .column-body-outset}
+{{< video https://www.youtube.com/watch?v=J51oZYcNvP8 >}}
+
+Explicación sobre cómo los LLMs procesan texto, imágenes y otros modos de entrada en sistemas de inteligencia artificial multimodal.
+:::
+
+Su arquitectura es sorprendentemente modular: toman un codificador visual preentrenado (que extrae parches informativos de la imagen), añaden un pequeño módulo puente llamado **proyector visual** —que traduce esos vectores de imagen al formato numérico de palabras (*tokens*) que comprende un Gran Modelo de Lenguaje— y entregan conjuntamente la imagen traducida y la pregunta del médico al decodificador textual para que genere una respuesta paso a paso [@Li2023; @Yang2024] (véase @fig-lmms-arquitectura).
+
+::: {#fig-lmms-arquitectura .column-body-outset}
+```{mermaid}
+flowchart LR
+    Imagen --> CodificadorVisual
+    CodificadorVisual --> ProyectorVisual
+    Pregunta --> DecodificadorTextual
+    ProyectorVisual -->|Imagen traducida| DecodificadorTextual
+    DecodificadorTextual --> RespuestaGenerada
+```
+
+Arquitectura modular de un LMM: codificador visual, proyector visual y decodificador textual trabajan en conjunto para generar respuestas a partir de imágenes médicas.
+:::
+
+## Aplicaciones avanzadas y mitigación de alucinaciones visuales {#sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al}
+
+En el entorno radiológico y docente actual, estos modelos multimodales abren tres líneas principales de apoyo asistencial:
+
+1. ***Visual Question Answering* (VQA) clínico:** permite formular preguntas abiertas sobre una exploración (*"¿se aprecia asimetría en los campos pulmonares o desplazamiento traqueal?"*) y obtener una respuesta razonada útil para repaso y contraste [@Li2023].
+2. ***Visual Grounding*:** en lugar de escribir texto suelto sin respaldo, el modelo vincula cada hallazgo mencionado en su frase con las coordenadas exactas de una caja delimitadora (*bounding box*) sobre la imagen, permitiendo al estudiante o al médico comprobar al instante a qué píxeles se refiere cada afirmación [@Rajendran2027].
+3. **Generación estructurada de informes radiológicos:** sistemas recientes ayudan a redactar borradores de informe combinando la imagen actual, estudios previos comparativos y el motivo de consulta del paciente [@Mall2026].
+
+| Paradigma multimodal | Entrada y salida | Fortaleza principal | Riesgo específico |
+| :--- | :--- | :--- | :--- |
+| **Alineación contrastiva (CLIP)** | Imagen + lista de frases $\rightarrow$ puntuación de similitud | Clasificación *zero-shot* y búsqueda CBIR | No redacta explicaciones ni localiza cajas finas |
+| **LMM Generativo (LLaVA-Med / Med-Gemini)** | Imagen + pregunta abierta $\rightarrow$ texto estructurado | Diálogo clínico, VQA y borrador de informes | Alucinaciones textuales y sesgos previos del lenguaje |
+
+: Comparativa entre modelos contrastivos y modelos generativos visión-lenguaje en radiología [@Radford2021; @Li2023; @Yang2024; @Mall2026] {#tbl-modelos-vlm}
+
+::: {.callout-warning}
+## Advertencia: Alucinación visual peligrosa en modelos generativos visión-lenguaje
+
+Los LMMs pueden emitir informes clínicamente plausibles sin haber procesado correctamente la imagen, guiándose únicamente por patrones de lenguaje previos. Este fenómeno no es un error técnico, sino un comportamiento esperado por diseño: el modelo prioriza coherencia textual sobre fidelidad visual. Verificar siempre que cada hallazgo textual tenga su correspondiente anclaje visual en la imagen original antes de aceptar el informe como válido.
+:::
+
+A pesar de su fluidez verbal, los LMMs presentan un riesgo crítico conocido como **alucinación visual guiada por el lenguaje (*language prior bias*)**: estudios recientes han demostrado que, en ocasiones, un modelo visión-lenguaje en radiografía de tórax puede emitir respuestas casi idénticas *sin siquiera necesitar mirar la imagen*, guiándose únicamente por estadísticas habituales de palabras en informes médicos [@Lotfinia2026]. Por ejemplo, si lee en la petición clínica *"paciente con tos crónica y fiebre"*, puede redactar un informe plausible por pura inercia estadística del texto aunque la radiografía adjunta muestre otra cosa. Exigir **anclaje visual (*grounding*)**, verificar cada hallazgo directamente sobre los cortes originales y mantener al médico como autor responsable del informe final constituyen las garantías irrenunciables de esta nueva etapa de la imagenología médica [@Mall2026; @Lotfinia2026].
+
+::: {.callout-note .column-margin}
+## Nota: Limitaciones inherentes de los sistemas de IA generativa en medicina
+
+A diferencia de los modelos tradicionales de visión por computador, los sistemas generativos visión-lenguaje no pueden garantizar la ausencia de errores ni la coherencia causal entre texto e imagen. Su naturaleza probabilística y su dependencia de datos de entrenamiento históricos significan que siempre habrá un riesgo residual de sesgos, falsas correlaciones y alucinaciones. Estos sistemas son herramientas de apoyo, no sustitutos de la competencia clínica.
+:::
+

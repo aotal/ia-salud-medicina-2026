@@ -1,0 +1,160 @@
+# Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica {#sec-c05-04-segmentacion-segmentacion-volumetrica-registro-de}
+
+Detectar que existe una lesión o dibujar un recuadro aproximado a su alrededor no basta cuando un equipo médico necesita planificar una intervención o comprobar si un tratamiento está reduciendo un tumor. Para calcular volúmenes reales y proteger los órganos sanos vecinos, el ordenador debe clasificar **cada píxel o vóxel individual** y trazar la frontera exacta entre estructura patológica y tejido normal: a esta tarea la llamamos **segmentación**.
+
+## De la regla lineal (RECIST 1.1) a la volumetría 3D {#sec-c05-04-segmentacion-regla-lineal-recist-1-1-a-volumetria}
+
+En la práctica hospitalaria clásica, la evolución de un tumor sólido suele medirse con criterios estandarizados como **RECIST 1.1** (*Response Evaluation Criteria in Solid Tumors*) [@Eisenhauer2009]. De forma muy intuitiva, este método equivale a abrir un corte bidimensional en la pantalla y medir con una regla el diámetro más largo de la lesión. Aunque resulta rápido y práctico, medir una estructura tridimensional irregular con una sola línea recta tiene una limitación geométrica evidente: un tumor alargado o con forma de herradura puede crecer o encoger de manera notable en profundidad o volumen sin que su diámetro máximo en un único plano varíe apenas (véase @fig-recist-3d-volumetric).
+
+::: {#fig-recist-3d-volumetric .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[RECIST 1.1 - Medición lineal] --> B[Medición del diámetro máximo en 2D]
+    B --> C[Limitado a un único corte transversal]
+    C --> D[No refleja cambios en profundidad/volumen]
+
+    A --> E[Segmentación 3D volumétrica]
+    E --> F["Etiquetado de vóxeles (0 = fondo, 1 = tejido sano, 2 = lesión)"]
+    F --> G[Cálculo del volumen total en mm³ o cm³]
+    G --> H[Refleja cambios en las tres dimensiones]
+
+    D --> I[Límite geométrico evidente]
+    H --> I
+```
+
+Comparación visual entre la medición lineal RECIST 1.1 y la segmentación volumétrica 3D de un tumor.
+:::
+
+La **segmentación volumétrica 3D** supera esa simplificación asignando una etiqueta a cada vóxel del volumen (por ejemplo, `0 = fondo`, `1 = parénquima sano`, `2 = lesión`). Multiplicando el número de vóxeles etiquetados como lesión por el volumen físico de cada vóxel (calculado tras el reescalado isotrópico del Capítulo 1), obtenemos el volumen real en mililitros o centímetros cúbicos y su contorno completo en las tres dimensiones (véase @sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p).
+
+::: {.callout-note .column-margin}
+## Nota: Codificación de etiquetas en segmentación
+
+La asignación de etiquetas numéricas a vóxeles permite operaciones posteriores como cálculo de volúmenes, análisis morfológico y preparación para tareas de registro o fusión multimodal.
+:::
+
+## Arquitecturas fundamentales: U-Net y Res-UNet {#sec-c05-04-segmentacion-arquitecturas-fundamentales-u-net-re}
+
+La arquitectura que revolucionó la segmentación médica se llama **U-Net** [@Ronneberger2015], nombre que proviene directamente de su dibujo en forma de letra "U". Podemos entenderla como dos mitades simétricas conectadas por atajos horizontales (véase @fig-vid-u-net-explained-how-a-network-traine):
+
+::: {#fig-vid-u-net-explained-how-a-network-traine .column-body-outset}
+{{< video https://www.youtube.com/watch?v=Ra2GiXvBD7o >}}
+
+Explicación detallada de la arquitectura U-Net y su impacto en la segmentación de imágenes médicas.
+:::
+
+1. **Rama de contracción (codificador, bajada de la U):** funciona como alejarse progresivamente de un mapa. En cada escalón, la red reduce la resolución espacial y resume el contenido, respondiendo a la pregunta *"¿qué estructura hay en esta zona?"* (por ejemplo, identificar un riñón o un cuerpo vertebral), aunque sacrificando la precisión exacta de los bordes.
+2. **Rama de expansión (decodificador, subida de la U):** recorre el camino inverso ampliando el mapa paso a paso hasta recuperar el tamaño original píxel a píxel, respondiendo a *"¿dónde está exactamente el borde?"*.
+3. **Conexiones de salto (*Skip Connections*):** son puentes horizontales que transfieren directamente los mapas de detalle fino desde la rama de bajada hacia el escalón equivalente de la rama de subida [@Ronneberger2015] (véase @fig-u-net-architecture).
+
+::: {#fig-u-net-architecture .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[Entrada] --> B[Contracción 1]
+    B --> C[Contracción 2]
+    C --> D[Contracción 3]
+    D --> E[Contracción 4]
+    E --> F[Contracción 5]
+
+    F --> G[Expansión 1]
+    G --> H[Expansión 2]
+    H --> I[Expansión 3]
+    I --> J[Expansión 4]
+    J --> K[Salida]
+
+    B --> G
+    C --> H
+    D --> I
+    E --> J
+
+    classDef encoder fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef decoder fill:#afa,stroke:#333,stroke-width:2px;
+    classDef skip fill:#ddd,stroke:#333,stroke-width:1px;
+
+    class B,C,D,E encoder
+    class G,H,I,J decoder
+    class B,G,C,H,D,I,E,J skip
+```
+
+Arquitectura de U-Net con rama de contracción (codificador), rama de expansión (decodificador) y conexiones de salto (*skip connections*).
+:::
+
+En **anatomía general**, estas conexiones de salto guardan un **paralelismo claro con la circulación colateral**: cuando el flujo principal se estrecha o atraviesa una región de menor detalle (el cuello estrecho en el fondo de la "U"), las vías colaterales mantienen vivo el aporte de información espacial de alta resolución desde las capas iniciales para reconstruir con precisión la frontera anatómica. El **límite de la analogía** es que la circulación colateral transporta sangre y oxígeno en respuesta a gradientes de presión fisiológicos, mientras que las *skip connections* concatenan matrices numéricas de características espaciales dentro de un cálculo algebraico fijo. Una variante muy extendida, **Res-UNet**, incorpora además conexiones residuales dentro de cada bloque para facilitar el entrenamiento de redes más profundas.
+
+::: {.callout-note .column-margin}
+## Nota: Límites de la analogía con la circulación colateral
+
+Aunque útil para comprender la función de las *skip connections*, la analogía con la circulación colateral no debe llevar a interpretaciones fisiológicas directas, ya que las conexiones en U-Net son operaciones matemáticas, no biológicas.
+:::
+
+## El estado del arte: nnU-Net, híbridos Transformer y MedSAM {#sec-c05-04-segmentacion-estado-arte-nnu-net-hibridos-transfo}
+
+Durante años, cada equipo de investigación diseñaba a mano variantes ligeramente distintas de U-Net para cada órgano. Sin embargo, se demostró que gran parte del éxito dependía más de adaptar bien el tamaño de los parches, el reescalado de vóxeles y la memoria disponible que de cambiar la arquitectura base. Así nació **nnU-Net** (*no-new-Net*) [@Isensee2021]: un sistema auto-configurador que analiza automáticamente las propiedades físicas del conjunto de imágenes médicas (espaciado entre cortes, distribución de intensidades, tamaño mediano del volumen) y construye por sí solo la configuración óptima de preprocesamiento y red U-Net, manteniendo un rendimiento líder en múltiples órganos [@Raab2025; @He2025].
+
+Para combinar el detalle local de las convoluciones con la visión global de los *Vision Transformers* surgieron las arquitecturas híbridas como **TransUNet** [@Chen2021] y **Swin-UNETR** [@Hatamizadeh2022]: utilizan bloques convolucionales para capturar bordes finos y capas de autoatención en ventanas desplazadas (*shifted windows*) para modelar relaciones anatómicas a larga distancia en volúmenes 3D [@He2025].
+
+Por otro lado, los **modelos fundacionales interactivos** como **SAM** (*Segment Anything Model*) y su adaptación médica **MedSAM** [@Ma2024; @Sabanci2026] cambian la forma de trabajar del médico: en lugar de entrenar un modelo distinto para cada órgano concreto, el especialista señala el objeto con un simple clic o dibujando una caja rápida alrededor de la lesión, y el modelo propone al instante su contorno detallado para que el profesional lo apruebe o corrija.
+
+## Métricas de evaluación geométrica: por qué engaña el *Accuracy* {#sec-c05-04-segmentacion-metricas-evaluacion-geometrica-por-q}
+
+Véase @fig-metricas-segmentacion (véase @fig-vid-machine-learning-for-medical-image-a).
+
+::: {#fig-vid-machine-learning-for-medical-image-a .column-body-outset}
+{{< video https://www.youtube.com/watch?v=VKnoyiNxflk >}}
+
+Explicación sobre el uso del Machine Learning en el análisis de imágenes médicas, incluyendo métricas de evaluación relevantes.
+:::
+
+![Comparación visual de métricas de segmentación médica: ilusión del Accuracy, Coeficiente de Dice y Distancia de Hausdorff (HD95). (Elaboración propia)](images/fig-metricas-segmentacion.png){#fig-metricas-segmentacion .column-body-outset}
+
+::: {.callout-warning}
+## Advertencia: Falacia del *Accuracy* en imágenes médicas desbalanceadas
+
+El *Accuracy* global no es una métrica válida para evaluar segmentaciones médicas cuando hay un desbalance extremo entre tejido sano y lesión. Un modelo que no detecte ninguna lesión puede alcanzar un *Accuracy* del 99 % y seguir siendo clínicamente inútil.
+:::
+
+Imaginad un corte cerebral de $256 \times 256$ píxeles ($65\,536$ píxeles en total) donde una pequeña lesión ocupa apenas $300$ píxeles (menos del $0{,}5\%$ de la imagen). Si construimos un algoritmo completamente inútil que responde siempre *"todo es tejido sano"* y no marca ni un solo píxel de lesión, acertará en $65\,236$ de $65\,536$ píxeles: su **exactitud global (*Accuracy*) será del $99{,}5\%$**, ¡y sin embargo habrá fracasado por completo en detectar el tumor!
+
+Para evitar esta **falacia del *Accuracy*** en imágenes médicas con fuerte desbalance entre fondo y lesión, utilizamos métricas diseñadas específicamente para medir solapamiento y contorno [@MaierHein2022]:
+
+- **Coeficiente de similitud Dice (DSC):** mide cuánto coinciden la región predicha por el ordenador ($P$) y la región real delimitada por el experto ($G$). Su fórmula compara el doble de la zona compartida (intersección) frente a la suma de ambas áreas:
+
+$$
+\text{Dice}(P, G) = \frac{2 \, |P \cap G|}{|P| + |G|}
+$$
+
+Un Dice de `1,0` indica coincidencia perfecta y `0,0` indica que no se tocan en absoluto. En cirugía general, podemos entender el equilibrio entre sobrestimar o quedarse corto en el contorno mediante un **paralelismo con los márgenes quirúrgicos**: una resección **R0** deja márgenes libres precisos alrededor de la lesión; una resección **R1** o **R2** deja enfermedad residual microscópica o macroscópica fuera del contorno tratado (equivale a un solapamiento incompleto o falso negativo periférico), mientras que ampliar en exceso la máscara dañaría innecesariamente tejido sano circundante.
+
+- **Distancia de Hausdorff al percentil 95 (HD95):** el Dice puede ser alto ($>0{,}90$) en un órgano grande aunque el algoritmo trace un "pico" o error grave de $15\text{ mm}$ en un pequeño tramo del borde. La distancia de Hausdorff mide el peor error de separación entre la frontera predicha y la real en milímetros; al tomar el **percentil 95** (**HD95**), evitamos que un único píxel aislado ruidoso distorsione toda la medición mientras seguimos vigilando desviaciones geométricas peligrosas [@MaierHein2022].
+- ***Normalized Surface Dice* (NSD o *Surface Dice*):** mide qué porcentaje del contorno superficial cae dentro de una banda de tolerancia clínica aceptable en milímetros (por ejemplo, $2\text{ mm}$, equivalente al margen natural de variabilidad entre dos radiólogos expertos).
+
+| Métrica | Qué mide exactamente | Punto ciego principal | Cuándo es imprescindible |
+| :--- | :--- | :--- | :--- |
+| ***Accuracy* global** | Porcentaje total de píxeles acertados | Engaña totalmente si la lesión es pequeña | Casi nunca recomendable como métrica única |
+| **Coeficiente Dice** | Solapamiento entre volumen predicho y real | Penaliza mucho errores pequeños en lesiones diminutas | Evaluación estándar de volumen segmentado |
+| **HD95 (mm)** | Error máximo habitual entre bordes | Muy sensible a pequeños islotes aislados | Cuando importa no invadir un órgano vecino crítico |
+| ***Surface Dice* (NSD)** | Fracción del contorno dentro de tolerancia | Requiere definir un margen $\tau$ clínico previo | Evaluación de precisión en trazado de fronteras |
+
+: Guía práctica de métricas geométricas para evaluar segmentaciones médicas [@MaierHein2022] {#tbl-metricas-segmentacion}
+
+## Registro de Imágenes Médicas (*Image Registration*) {#sec-c05-04-segmentacion-registro-imagenes-medicas-image-regi}
+
+Véase @fig-registro-deformable.
+
+![Registro deformable entre dos momentos respiratorios mediante un campo vectorial de desplazamiento $\phi$. (Elaboración propia)](images/fig-registro-deformable.png){#fig-registro-deformable .column-body-outset}
+
+::: {.callout-caution}
+## Cautela: Desalineación anatómica y riesgo de error en diagnóstico
+
+La desalineación entre imágenes de diferentes momentos puede inducir errores en la comparación de volúmenes o en la fusión multimodal. Si no se corrige mediante registro deformable, se corre el riesgo de interpretar cambios fisiológicos o artificiales como progresión patológica.
+:::
+
+Con frecuencia necesitamos comparar la imagen de un mismo paciente tomada en dos fechas distintas (para vigilar si un nódulo ha crecido) o superponer dos técnicas diferentes (como combinar el detalle anatómico de una RM con la actividad metabólica de un PET). Si el paciente respiró, movió ligeramente la cabeza o tenía la vejiga más llena en una exploración que en otra, los dos volúmenes no encajan vóxel a vóxel.
+
+El **registro de imágenes médicas** calcula la transformación espacial necesaria para alinear una imagen móvil sobre una imagen fija de referencia (véase el resumen geométrico en @sec-apendice-convolucion-gradientes). Existen tres niveles progresivos de flexibilidad:
+
+1. **Registro rígido:** solo traslada y rota el volumen en bloque (como mover y girar una pieza sólida de madera sin doblarla), útil en estructuras óseas o el cráneo.
+2. **Registro afín:** añade cambios globales de escala y cizallamiento suave (como estirar uniformemente una fotografía rectangular).
+3. **Registro deformable (no rígido):** calcula un campo vectorial de desplazamiento $\phi$ donde cada vóxel puede moverse localmente de forma distinta, como estirar o comprimir una lámina elástica de goma siguiendo el movimiento respiratorio del diafragma o el cambio de volumen de órganos blandos.
+
+En lugar de resolver una lenta optimización matemática nueva para cada pareja de pacientes, arquitecturas de Deep Learning como **VoxelMorph** [@Balakrishnan2019] aprenden durante el entrenamiento una red tipo U-Net capaz de recibir dos volúmenes 3D y predecir en menos de un segundo el campo de deformación suave que los alinea con coherencia anatómica, abriendo la puerta a la fusión multimodal rápida y al seguimiento longitudinal automatizado.

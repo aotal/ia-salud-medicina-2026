@@ -1,0 +1,147 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/radiomica/quarto_book/02-flujo-tecnico-ingenieria-radiomica.qmd",
+  "title": "El Flujo Técnico End-to-End y la Ingeniería Radiómica",
+  "language": "es",
+  "word_count": 1952,
+  "headings": [
+    {
+      "level": 1,
+      "title": "El Flujo Técnico End-to-End y la Ingeniería Radiómica",
+      "id": "sec-c02-02-flujo-flujo-tecnico-end-to-end-ingenieria"
+    },
+    {
+      "level": 2,
+      "title": "Documente cada parámetro de preprocesamiento antes de extraer características",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Arquitectura completa del pipeline radiómico",
+      "id": "sec-c02-02-flujo-arquitectura-completa-pipeline-radio"
+    },
+    {
+      "level": 2,
+      "title": "Decisiones críticas de preprocesamiento",
+      "id": "sec-c02-02-flujo-decisiones-criticas-preprocesamiento"
+    },
+    {
+      "level": 3,
+      "title": "*Resampling* isotrópico de vóxeles",
+      "id": "sec-c02-02-flujo-resampling-isotropico-voxeles"
+    },
+    {
+      "level": 2,
+      "title": "Aplique *nearest neighbor* exclusivamente a la máscara de segmentación",
+      "id": null
+    },
+    {
+      "level": 3,
+      "title": "Normalización de intensidades",
+      "id": "sec-c02-02-flujo-normalizacion-intensidades"
+    },
+    {
+      "level": 3,
+      "title": "Discretización de niveles de gris: *Bin Width* fijo frente a *Bin Count* fijo",
+      "id": "sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt"
+    },
+    {
+      "level": 2,
+      "title": "Filtros de imagen: Laplaciano de Gaussiano y Wavelets",
+      "id": "sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano"
+    },
+    {
+      "level": 2,
+      "title": "Selección de características y control del sobreajuste ($p \\gg n$)",
+      "id": "sec-c02-02-flujo-seleccion-caracteristicas-control-so"
+    },
+    {
+      "level": 2,
+      "title": "Nunca reporte un modelo radiómico sin validación externa independiente",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "*Deep Radiomics* y fusión híbrida",
+      "id": "sec-c02-02-flujo-deep-radiomics-fusion-hibrida"
+    },
+    {
+      "level": 2,
+      "title": "Evalúe la ganancia incremental del bloque profundo por separado",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "important",
+      "id": null,
+      "title": "Documente cada parámetro de preprocesamiento antes de extraer características",
+      "attrs": "#imp-pipeline-secuencial"
+    },
+    {
+      "type": "caution",
+      "id": null,
+      "title": "Aplique *nearest neighbor* exclusivamente a la máscara de segmentación",
+      "attrs": "#cau-interpolacion-mascara"
+    },
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Nunca reporte un modelo radiómico sin validación externa independiente",
+      "attrs": "#cau-sobreajuste-pn"
+    },
+    {
+      "type": "tip",
+      "id": null,
+      "title": "Evalúe la ganancia incremental del bloque profundo por separado",
+      "attrs": "#tip-fusion-hibrida .column-margin"
+    }
+  ],
+  "display_equations": [
+    "X_d(x) = \\left\\lfloor \\frac{x - x_{\\min}}{w} \\right\\rfloor + 1"
+  ],
+  "visual_and_table_ids": [
+    "fig-anisotropia-vs-isotropia",
+    "fig-embudo-seleccion-caracteristicas",
+    "fig-filtrado-multiescala-radiomico",
+    "fig-pipeline-radiomico",
+    "tbl-discretizacion-bins"
+  ],
+  "citation_keys": [
+    "Afshar2019",
+    "Forghani2019",
+    "Shao2026",
+    "Whybra2024",
+    "Xue2021",
+    "Zwanenburg2019",
+    "Zwanenburg2020",
+    "vanGriethuysen2017",
+    "vanTimmeren2020"
+  ],
+  "key_concepts": [
+    "Adquisición y reconstrucción",
+    "Delimitación o segmentación (ROI/VOI)",
+    "Preprocesamiento físico y geométrico",
+    "Extracción de características",
+    "Filtrado de estabilidad y selección de variables",
+    "Modelado predictivo",
+    "Validación interna y externa",
+    "anisotrópicas",
+    "nunca",
+    "Unidades Hounsfield (HU)",
+    "RM convencional",
+    "múltiples escalas espaciales",
+    "Filtro Laplaciano de Gaussiano (LoG)",
+    "textura fina",
+    "estructuras gruesas",
+    "Transformada Wavelet",
+    "sobreajuste grave",
+    "Coeficiente de Correlación Intraclase (ICC)",
+    "Eliminación de redundancia",
+    "mRMR",
+    "Regularización (LASSO y Elastic Net)",
+    "LASSO",
+    "Elastic Net",
+    "embeddings",
+    "interpretables"
+  ]
+}

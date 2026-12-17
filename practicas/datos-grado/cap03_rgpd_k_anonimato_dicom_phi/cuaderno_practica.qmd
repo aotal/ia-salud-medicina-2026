@@ -1,0 +1,56 @@
+---
+title: "Práctica 3: Privacidad RGPD, *k*-Anonimato y Auditoría DICOM PS 3.15 Anexo E"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Por qué la seudonimización sigue sometida al RGPD mientras que solo la anonimización irreversible sale del ámbito de la ley (`@sec-c04-03-etica-seudonimizacion-anonimizacion-k-anon`).
+2. Cómo los cuasi-identificadores (edad, sexo y código postal) permiten re-identificar personas (caso Gobernador Weld) y cómo el *k*-anonimato mitiga ese riesgo (`@sec-c04-03-etica-casos-reales-re-identificacion-gober`).
+3. Cómo auditar cabeceras DICOM frente a DICOM PS 3.15 Anexo E antes de exportar estudios a investigación.
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Seudonimización vs. Recital 26:** Un investigador cambia `Nombre` por `PAC_104` y guarda la tabla de equivalencias en un archivo aparte protegido con contraseña. ¿Queda fuera del RGPD gracias a ese cambio?
+2. **Caso Gobernador Weld:** Si publicáis una tabla clínica sin nombres pero con `fecha_nacimiento`, `sexo` y `código_postal` completo, ¿qué dato externo permitió a Latanya Sweeney localizar el historial médico del gobernador?
+3. **EHDS uso primario y secundario:** Explicad con un ejemplo sencillo la diferencia entre el uso primario y el uso secundario de datos de salud en el Espacio Europeo de Datos de Salud (`@sec-c04-03-etica-futuro-europeo-espacio-europeo-datos`).
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. **No.** Al ser reversible mediante la tabla de equivalencias, sigue siendo un dato personal **seudonimizado** sujeto al RGPD (Art. 9 y Art. 89), no anónimo bajo el Recital 26.
+2. El **censo electoral público**, que contenía esa misma tríada de cuasi-identificadores junto al nombre y dirección de los ciudadanos.
+3. **Uso primario:** un médico de urgencias en otro país europeo consulta las alergias y recetas del paciente para atenderlo. **Uso secundario:** una universidad analiza estadísticas agregadas de miles de pacientes en un entorno seguro para estudiar efectos secundarios de un fármaco.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres bloques `# TODO` en `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+Además, comprobad el auditor oficial `dicom_inspect.py audit-phi` sobre los archivos DICOM sintéticos:
+
+```bash
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/dicom-rt-inspector/scripts/dicom_inspect.py audit-phi dicom_sintetico_sin_limpiar
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/dicom-rt-inspector/scripts/dicom_inspect.py audit-phi dicom_sintetico_anonimizado
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- En la cohorte sintética de 40 pacientes (`SEED = 42`), antes de generalizar hay combinaciones únicas (`k_minimo_bruto = 1`, riesgo directo de re-identificación).
+- Tras agrupar edad en 3 tramos (`<40`, `40-59`, `>=60`) y código postal a 2 dígitos, el menor grupo sube a `k_minimo_generalizado = 2` y la auditoría `dicom_inspect.py audit-phi` pasa de detectar 7 etiquetas sensibles en `dicom_sintetico_sin_limpiar/` (`FAIL`) a **`PASS`** en `dicom_sintetico_anonimizado/`.
+:::

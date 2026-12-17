@@ -1,0 +1,19 @@
+# Apéndice: Fundamentos Matemáticos y Computacionales desde Cero {#sec-apendice-fundamentos}
+
+Este apéndice reúne de forma autocontenida y paso a paso los conceptos matemáticos y computacionales empleados en los capítulos del libro, sin necesidad de acudir a manuales externos.
+
+## Escalares, vectores, matrices, tensores y similitud del coseno {#sec-apendice-tensores-algebra}
+
+Un **escalar** es un número aislado (por ejemplo, $42$), un **vector** es una lista ordenada como $\mathbf{v}=(3, 4)$ con longitud $\|\mathbf{v}\|=\sqrt{3^2+4^2}=5$, una **matriz** es una tabla rectangular de filas y columnas, y un **tensor** generaliza esa tabla a 3 o más dimensiones. Para comparar dos vectores $\mathbf{v}=(3,4)$ y $\mathbf{t}=(6,8)$ se usa la **similitud del coseno**: $\frac{3\cdot 6 + 4\cdot 8}{5 \cdot 10} = \frac{50}{50} = 1{,}0$.
+
+## Escalas físicas, normalización estadística (z-score) e interpolación {#sec-apendice-escalas-normalizacion}
+
+Para comparar mediciones de escalas relativas se calcula la puntuación *z*: $z = (x - \mu)/\sigma$, restando la media $\mu$ y dividiendo por la desviación estándar $\sigma$. Al cambiar el tamaño de una rejilla, la interpolación lineal promedia vecinos (útil en intensidades continuas), mientras que el vecino más cercano copia etiquetas enteras sin inventar valores fraccionarios (véase @sec-c02-02-flujo-resampling-isotropico-voxeles).
+
+## Convolución, gradientes, optimización y transformaciones espaciales {#sec-apendice-convolucion-gradientes}
+
+Una **convolución** multiplica casilla a casilla una plantilla (*kernel*) por cada vecindario de píxeles y suma el resultado. Durante el entrenamiento, la **función de pérdida** mide el error y el **gradiente** indica la pendiente en la que ajustar cada peso para reducirlo.
+
+## Probabilidad básica, distribución gaussiana, Bayes y métricas de cribado {#sec-apendice-probabilidad-bayes}
+
+Una **distribución gaussiana** concentra valores alrededor de su media $\mu$ con anchura $\sigma$. El **Teorema de Bayes** combina una probabilidad previa (*prior*) con nueva evidencia: en cribado con prevalencia del $1\%$, sensibilidad del $90\%$ y especificidad del $90\%$, solo alrededor del $8{,}3\%$ de las alertas positivas son casos reales.

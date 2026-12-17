@@ -1,0 +1,15 @@
+# Síntesis Integradora para Futuros Médicos {.unnumbered}
+
+Al terminar estos cinco capítulos de **La Palabra Calculada**, habéis recorrido todo el camino que separa una frase escrita en una consulta médica de su procesamiento seguro mediante Grandes Modelos de Lenguaje (LLMs): desde el recorte inicial de palabras en *tokens* y el cálculo de probabilidades hasta la conexión con guías verificadas, la protección estricta de la privacidad del paciente y la detección de invenciones convincentes.
+
+## Cinco Ideas Clave para Llevar a la Práctica {.unnumbered}
+
+1. **Fluidez no equivale a verdad ni a comprensión:** un LLM no razona sobre anatomía ni fisiología como un médico; calcula cuál es el siguiente fragmento de texto más probable. Por eso puede redactar frases impecables con dosis alteradas por un mal corte decimal o inventar datos plausibles cuando trabaja con temperatura alta o memoria desactualizada.
+2. **El orden, el formato y los ejemplos dirigen el cálculo:** separar claramente las instrucciones del texto del paciente, calibrar ejemplos *few-shot*, vigilar abreviaturas ambiguas en resúmenes previos y exigir salidas estructuradas verificables (JSON y HL7 FHIR) transforma un generador libre en una herramienta documental auditable.
+3. **Separar el lenguaje del conocimiento médico vivo:** en lugar de pretender que el modelo memorice cada guía clínica dentro de sus parámetros estáticos, los sistemas hospitalarios seguros combinan recuperación de guías verificadas (RAG y *GraphRAG* sobre ontologías médicas) y reservan el ajuste fino (*LoRA* / *QLoRA*) para adaptar el formato o el registro técnico.
+4. **La privacidad y la evaluación clínica mandan sobre la comodidad:** enviar datos identificables de pacientes a servidores externos (*Shadow AI*) vulnera el RGPD. El despliegue local controlado, la cuantización responsable, el acceso regulado a calculadoras externas (*Function Calling* / MCP) y la validación mediante marcos clínicos (*MedHELM*, *CLEVER*, *TRIPOD-LLM*) son requisitos previos al uso asistencial.
+5. **El médico sigue siendo el garante irremplazable:** las alucinaciones, las citas bibliográficas inventadas, la complacencia ante preguntas mal planteadas (*sycophancy*) y los sesgos históricos heredados de internet exigen una lectura crítica constante que evite el sesgo de automatización.
+
+## Prácticas Guiadas y Apéndice Autocontenido {.unnumbered}
+
+Si deseáis repasar desde cero cualquier concepto matemático utilizado a lo largo de la obra (vectores, matrices, similitud del coseno, gradientes o probabilidad bayesiana), el [Apéndice de Fundamentos Matemáticos y Computacionales](apendice-fundamentos.qmd) reúne explicaciones intuitivas con ejemplos numéricos paso a paso dentro de este mismo volumen. Además, en la carpeta `practicas/` del proyecto encontraréis cinco cuadernos de actividades y cinco mini-laboratorios Python muy guiados con semilla determinista (con semilla `SEED = 42`), pensados para estudiantes de primero de Medicina sin experiencia previa programando. Todos trabajan exclusivamente con **notas y casos sintéticos ficticios**, completamente libres de datos reales de pacientes.

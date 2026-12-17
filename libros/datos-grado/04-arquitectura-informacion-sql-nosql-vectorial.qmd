@@ -1,0 +1,145 @@
+# Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial {#sec-c05-04-arquitectura-arquitectura-informacion-sql-nosql-g}
+
+Si alguna vez habéis ordenado vuestros apuntes de primero de Medicina, sabéis que no guardáis todo de la misma manera: las fechas de exámenes caben en una tabla de calendario, los esquemas metabólicos necesitan flechas que conecten moléculas entre sí, y las notas rápidas del laboratorio se apilan por orden de llegada. En la informática hospitalaria sucede exactamente lo mismo: **no existe una única base de datos universal** que sirva igual de bien para registrar una prescripción de urgencias, almacenar millones de electrocardiogramas continuos y explorar relaciones entre genes y fármacos [@Mollaie2026; @Kondylakis2023]. Comprender qué motor de almacenamiento corresponde a cada necesidad clínica evita cuellos de botella y fallos de seguridad.
+
+## El fundamento relacional (SQL) y las propiedades ACID en la seguridad del paciente {#sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade}
+
+Las **bases de datos relacionales (SQL, *Structured Query Language*)** llevan décadas sosteniendo los sistemas administrativos y clínicos centrales del hospital. Su estructura intuitiva se parece a un juego de hojas de cálculo conectadas entre sí mediante códigos clave (véase @fig-acid-transactions):
+
+::: {#fig-acid-transactions .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[Inicio de transacción] --> B[Atomicidad: todo o nada]
+    B --> C[Consistencia: reglas clínicas]
+    C --> D[Aislamiento: operaciones concurrentes]
+    D --> E[Durabilidad: datos permanentes]
+    E --> F[Confirmación de transacción]
+
+    classDef propiedades fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef transaccion fill:#cce,stroke:#333,stroke-width:2px;
+
+    class B,C,D,E propiedades
+    class A,F transaccion
+```
+
+Representación visual de las propiedades ACID (Atomicidad, Consistencia, Aislamiento, Durabilidad) en una transacción de base de datos SQL para la gestión de datos clínicos.
+:::
+
+- Una tabla `Pacientes` guarda una fila por persona con su **clave primaria** única (`PatientID`, nombre, fecha de nacimiento).
+- Otra tabla `Analiticas` guarda cada determinación y apunta al paciente correspondiente mediante la **clave foránea** `PatientID`, evitando repetir todos los datos personales en cada extracción sanguínea.
+
+::: {.callout-important}
+## Requisito previo: Configuración de transacciones ACID en bases clínicas
+
+Antes de implementar cualquier base de datos relacional en un entorno clínico, verificar que el motor soporte transacciones ACID y que estén activadas en todas las operaciones que afecten la seguridad del paciente (prescripciones, diagnósticos, historias clínicas).
+:::
+
+La mayor fortaleza de SQL para la seguridad del paciente son las cuatro propiedades **ACID**, que podemos ilustrar con el registro de una prescripción farmacológica en planta:
+
+1. **Atomicidad (*Atomicity* — todo o nada):** si al registrar una orden médica que descuenta un vial de farmacia y anota la administración en enfermería se corta la electricidad a mitad del proceso, la base de datos deshace toda la operación. Jamás queda el vial descontado sin quedar registrada la orden.
+2. **Consistencia (*Consistency*):** ninguna operación puede romper las reglas clínicas definidas en el esquema; por ejemplo, es imposible guardar una analítica asignada a un `PatientID` inexistente o una edad negativa.
+3. **Aislamiento (*Isolation*):** si dos médicos modifican o consultan simultáneamente la pauta del mismo paciente desde ordenadores distintos, sus operaciones se ordenan sin mezclarse a medias ni pisarse.
+4. **Durabilidad (*Durability*):** una vez confirmada la transacción, el dato queda grabado de forma permanente incluso si el servidor se reinicia un segundo después.
+
+## Bases de datos NoSQL: variedad y velocidad clínica {#sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad}
+
+Véase @fig-bases-nosql (véase @fig-vid-nosql-databases-explained-cap-theore).
+
+::: {#fig-vid-nosql-databases-explained-cap-theore .column-body-outset}
+{{< video https://www.youtube.com/watch?v=6lWTPZBgT28 >}}
+
+Explicación detallada de bases de datos NoSQL, incluyendo MongoDB, CAP Theorem y sharding, ideal para entender su aplicación en datos clínicos flexibles y dinámicos.
+:::
+
+![Comparación de los tipos de bases de datos NoSQL (documentos, clave-valor, columnas anchas) con sus casos de uso clínicos. (Fuente: Branddiaries429, CC BY 4.0)](images/fig-bases-nosql.png){#fig-bases-nosql .column-body-outset}
+
+::: {.callout-caution}
+## Riesgo de incoherencia en bases NoSQL sin esquema
+
+En bases de documentos o clave-valor, la falta de esquema estricto puede permitir la inserción de datos clínicos incompletos o mal formateados. Activar validaciones de entrada y controles de calidad para evitar errores en diagnósticos o alertas críticas.
+:::
+
+Cuando entran en juego formularios médicos muy cambiantes, millones de registros por segundo procedentes de monitores o caché instantánea de sesiones clínicas, las tablas rígidas de SQL pierden agilidad. Para resolverlo nacieron las bases de datos **NoSQL (*Not Only SQL*)**, divididas en tres familias principales según su modelo de almacenamiento:
+
+- **Bases de documentos (ej. MongoDB):** guardan cada registro como un documento flexible en formato tipo JSON, muy similar a una ficha clínica con apartados anidados. Son ideales para almacenar recursos **HL7 FHIR** o cuestionarios médicos donde un paciente cardiológico tiene campos muy distintos a los de un paciente dermatológico, sin dejar miles de columnas vacías.
+- **Bases clave-valor en memoria (ej. Redis):** funcionan como una libreta de notas ultrarrápida donde cada etiqueta apunta directamente a un valor en memoria RAM. Se usan para almacenar sesiones activas de usuarios, colas de tareas urgentes o paneles en tiempo real con tiempos de respuesta inferiores al milisegundo.
+- **Bases de columnas anchas (ej. Cassandra):** están diseñadas para escribir enormes volúmenes de series temporales repartidas entre muchos servidores a la vez. Resultan idóneas para ingestar señales continuas de cientos de monitores de cuidados intensivos o sensores portátiles sin saturar un único disco.
+
+## Grafos de conocimiento biomédicos: navegando relaciones complejas {#sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg}
+
+Véase @fig-estructura-tripleta-semantica.
+
+![Representación visual de tripletas semánticas en un grafo de conocimiento biomédico conectando fármacos, enfermedades, genes y riesgos clínicos. (Elaboración propia)](images/fig-estructura-tripleta-semantica.jpg){#fig-estructura-tripleta-semantica .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Ejemplo de tripleta semántica en investigación clínica
+
+Una tripleta típica en un grafo biomédico podría ser: $(\text{Aspirina}) \rightarrow (\text{antiagregante}) \rightarrow (\text{Tratamiento de riesgo cardiovascular})$. Este tipo de relaciones facilita la minería de conocimiento en bases como PrimeKG.
+:::
+
+Muchas preguntas médicas importantes no tratan sobre una lista plana de pacientes, sino sobre **redes de relaciones**: *¿qué fármacos bloquean una proteína codificada por un gen alterado en esta enfermedad y qué efecto secundario comparten?* Intentar responder esto uniendo diez tablas SQL distintas resulta lento y confuso.
+
+Las **bases de datos de grafos** (como **Neo4j**) almacenan la información directamente como una red de **nodos** (entidades: un fármaco, un gen, una enfermedad, un síntoma) unidos por **aristas** (relaciones etiquetadas). La unidad básica es la **tripleta semántica**:
+
+$$
+(\text{Sujeto}) \xrightarrow{\text{Relación}} (\text{Objeto})
+$$
+
+Por ejemplo: $(\text{Metformina}) \xrightarrow{\text{trata}} (\text{Diabetes tipo 2})$ o $(\text{Ibuprofeno}) \xrightarrow{\text{contraindicado\_en}} (\text{Insuficiencia renal grave})$. En investigación biomédica destaca **PrimeKG** (*Precision Medicine Knowledge Graph*) [@Chandak2023], un grafo multimodal público que integra millones de relaciones entre más de 17 000 enfermedades, genes, proteínas, vías metabólicas, fármacos y fenotipos clínicos procedentes de veinte bases científicas de referencia [@Chandak2023].
+
+## Bases de datos vectoriales e indexación aproximada (ANN / HNSW) {#sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion}
+
+Las bases anteriores buscan coincidencias exactas (`PatientID = 4021` o relación `trata`). Pero ¿qué ocurre cuando queremos buscar «informes clínicos cuyo significado se parezca a este caso» o «señales de ECG con morfología similar a esta arritmia» (véase @fig-bases-datos-vectoriales)?
+
+![Búsqueda aproximada de vecinos más cercanos (ANN/HNSW) sobre un espacio de *embeddings* clínicos agrupados por patología. (Elaboración propia)](images/fig-bases-datos-vectoriales.jpg){#fig-bases-datos-vectoriales .column-body-outset}
+
+::: {.callout-tip .column-margin}
+## Optimización: Uso de modelos preentrenados para embeddings clínicos
+
+Para acelerar la generación de embeddings médicos, utilizar modelos preentrenados como BioClinicalBERT o SBERT adaptados a textos clínicos, que reducen el tiempo de entrenamiento y mejoran la calidad de las búsquedas por similitud.
+:::
+
+Para hacerlo, primero se transforma cada registro en un **vector numérico de características (*embedding*)**, es decir, una lista ordenada de números $\mathbf{v} = (v_1, v_2, \dots, v_d)$ que sitúa cada concepto como un punto en un mapa geométrico multidimensional donde las cosas parecidas caen cerca unas de otras. Medir el parecido entre dos vectores $\mathbf{a}$ y $\mathbf{b}$ suele hacerse mediante la **similitud del coseno**, que mide si dos flechas apuntan en la misma dirección:
+
+$$
+\operatorname{sim}(\mathbf{a}, \mathbf{b}) = \frac{\sum_{i=1}^{d} a_i b_i}{\sqrt{\sum_{i=1}^{d} a_i^2}\,\sqrt{\sum_{i=1}^{d} b_i^2}}
+$$
+
+Cuando un repositorio guarda millones de vectores, comparar uno contra todos uno por uno sería lentísimo. Las **bases de datos vectoriales** resuelven este problema mediante algoritmos de **búsqueda aproximada de vecinos más cercanos (ANN, *Approximate Nearest Neighbors*)**, entre los que sobresale **HNSW (*Hierarchical Navigable Small World*)**. Intuitivamente, HNSW construye una red de carreteras con varios niveles: las capas superiores tienen autopistas largas para cruzar rápido el mapa y caer cerca de la zona adecuada, y las capas inferiores tienen calles locales para encontrar con precisión los vecinos más próximos en milisegundos.
+
+Entre los motores vectoriales más utilizados destacan **FAISS** (biblioteca de altísima velocidad muy usada en investigación local y GPU), **Milvus** y **Weaviate** (bases distribuidas de código abierto con filtros combinados de metadatos) y **Pinecone** (servicio gestionado en la nube; en datos clínicos con identificadores personales debe vigilarse siempre el cumplimiento RGPD antes de salir del hospital).
+
+::: {.column-body-outset}
+| Paradigma de base de datos | Unidad de almacenamiento | Fortaleza principal | Ejemplos habituales | Caso de uso clínico típico |
+| :--- | :--- | :--- | :--- | :--- |
+| **Relacional (SQL)** | Tablas con filas y claves | Garantía estricta ACID e integridad | PostgreSQL, MySQL | Historia clínica nuclear, prescripción, facturación |
+| **NoSQL (Documentos / KV / Columnas)** | Documentos JSON, pares clave-valor o series | Flexibilidad de esquema y alta velocidad | MongoDB, Redis, Cassandra | Mensajes FHIR, caché de alertas, monitores UCI |
+| **Grafos** | Nodos y aristas (tripletas) | Consultas multicapa sobre relaciones | Neo4j, PrimeKG | Interacciones fármaco-gen-enfermedad [@Chandak2023] |
+| **Vectorial** | Vectores *embedding* + índices ANN/HNSW | Búsqueda por similitud geométrica rápida | FAISS, Milvus, Weaviate, Pinecone | Búsqueda de casos clínicos o señales similares |
+
+: Comparativa práctica de arquitecturas de bases de datos en salud {#tbl-bases-datos-salud}
+:::
+
+## Integración de estándares: del DICOM al recurso FHIR por flujo de eventos {#sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu}
+
+Véase @fig-vid-healthcare-api-and-fhir-best-practic.
+
+::: {#fig-vid-healthcare-api-and-fhir-best-practic .column-body-outset}
+{{< video https://www.youtube.com/watch?v=XkshcRvHhqg >}}
+
+Explicación sobre mejores prácticas en APIs de salud y FHIR, con enfoque en la interoperabilidad y la integración de datos clínicos.
+:::
+
+::: {.callout-important}
+## Requisito previo: Seguridad en la transmisión de datos DICOM-FHIR
+
+Antes de integrar DICOM con FHIR, asegurar que el proceso de seudonimización de identificadores cumple con la normativa de protección de datos (RGPD, HIPAA) y que las claves de cifrado se gestionen en un almacén de credenciales aislado.
+:::
+
+En un hospital real, estos motores trabajan coordinados mediante tuberías automáticas (*pipelines*). Un flujo moderno muy ilustrativo conecta el aparato de radiología con el repositorio clínico interoperable [@Kondylakis2023; @Bossenko2024]:
+
+1. Cuando termina una TC en urgencias, el escáner envía el estudio DICOM al servidor de imagen (PACS).
+2. Un **bus de eventos** en tiempo real —como **Apache Kafka**, que funciona igual que una cinta transportadora ordenada con buzones temáticos— recibe la notificación de «nuevo estudio disponible».
+3. Un servicio extractor lee de forma segura la cabecera DICOM (modalidad, fecha, descripción anatómica, identificador seudonimizado), convierte esa información en un recurso estándar **`ImagingStudy` de HL7 FHIR** en formato JSON y lo guarda en un almacén documental o lo mapea hacia **OMOP CDM** para investigación [@Bossenko2024; @Jayathissa2025].
+
+De este modo, la imagen pesada permanece protegida en su archivo especializado mientras sus metadatos clínicos viajan en milisegundos hacia el ecosistema interoperable del hospital sin duplicar innecesariamente información sensible.

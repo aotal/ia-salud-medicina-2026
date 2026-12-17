@@ -1,0 +1,128 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/llm/quarto_book/04-despliegue-clinico-infraestructura-validacion-avanzada.qmd",
+  "title": "Despliegue Clínico, Infraestructura y Validación Avanzada de LLMs",
+  "language": "es",
+  "word_count": 1562,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Despliegue Clínico, Infraestructura y Validación Avanzada de LLMs",
+      "id": "sec-c04-04-despliegue-despliegue-clinico-infraestructura-valid"
+    },
+    {
+      "level": 2,
+      "title": "Modelos propietarios en la nube frente a modelos abiertos locales",
+      "id": "sec-c04-04-despliegue-modelos-propietarios-nube-frente-modelo"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Riesgo de fuga de datos en servicios externos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Optimización de inferencia, memoria de trabajo y privacidad RGPD/HIPAA",
+      "id": "sec-c04-04-despliegue-optimizacion-inferencia-memoria-trabaj"
+    },
+    {
+      "level": 2,
+      "title": "Precaución: Validar siempre tras cuantizar",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Consejo: Disciplina de VRAM en servidores compartidos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Puente hacia la acción: *Function Calling* y estándar MCP",
+      "id": "sec-c04-04-despliegue-puente-hacia-accion-function-calling"
+    },
+    {
+      "level": 2,
+      "title": "Validación clínica más allá de métricas léxicas (BLEU/ROUGE)",
+      "id": "sec-c04-04-despliegue-validacion-clinica-mas-alla-metricas"
+    },
+    {
+      "level": 2,
+      "title": "Requisito previo: Evaluación clínica integral antes del despliegue",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": "wrn-privacidad-datos-nube",
+      "title": "Advertencia: Riesgo de fuga de datos en servicios externos",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": "cau-precision-cuantizacion",
+      "title": "Precaución: Validar siempre tras cuantizar",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": "tip-optimizacion-vllm",
+      "title": "Consejo: Disciplina de VRAM en servidores compartidos",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": "imp-validacion-clinica",
+      "title": "Requisito previo: Evaluación clínica integral antes del despliegue",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-modelos-nube-locales",
+    "fig-optimizacion-inferencia",
+    "fig-puente-mcp",
+    "fig-validacion-clinica",
+    "fig-vid-mcp-vs-skills-which-is-right-for-you",
+    "fig-vid-should-you-use-open-source-large-lan",
+    "tbl-validacion-clinica"
+  ],
+  "citation_keys": [
+    "Bedi2026",
+    "Ehtesham2025",
+    "Gallifant2025",
+    "Hasan2026",
+    "Kanithi2024",
+    "Kocaman2025",
+    "Kwon2023",
+    "Omiye2024",
+    "Sellergren2026",
+    "Xu2024"
+  ],
+  "key_concepts": [
+    "dónde se ejecuta el programa",
+    "cómo se demuestra científicamente que funciona bien",
+    "modelos propietarios en la nube",
+    "soberanía del dato",
+    "Cuantización (FP16, INT8, INT4)",
+    "FP16",
+    "VRAM",
+    "cuantización",
+    "INT8",
+    "INT4",
+    "KV-cache",
+    "`vLLM`",
+    "PagedAttention",
+    "nunca detener el servicio principal sin autorización",
+    "Reglamento General de Protección de Datos (RGPD)",
+    "HIPAA",
+    "no debe calcularlo «de cabeza» en texto",
+    "protocolo abierto que actúa como un",
+    "BLEU",
+    "ROUGE",
+    "Ceguera ante negaciones críticas",
+    "Penalización de sinónimos válidos",
+    "MedHELM",
+    "CLEVER",
+    "TRIPOD-LLM"
+  ]
+}

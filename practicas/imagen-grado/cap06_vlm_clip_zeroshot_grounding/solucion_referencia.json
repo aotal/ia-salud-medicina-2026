@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "casos": {
+    "rx_torax_caso_1": {
+      "prediccion_zero_shot": "opacidad pulmonar focal",
+      "similitudes": {
+        "radiografia de torax normal": 0.416,
+        "opacidad pulmonar focal": 0.9976,
+        "derrame pleural basal": 0.752
+      }
+    },
+    "rx_torax_caso_2": {
+      "prediccion_zero_shot": "radiografia de torax normal",
+      "similitudes": {
+        "radiografia de torax normal": 0.9958,
+        "opacidad pulmonar focal": 0.4248,
+        "derrame pleural basal": 0.472
+      }
+    }
+  },
+  "iou_visual_grounding": 0.6725
+}

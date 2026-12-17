@@ -1,0 +1,160 @@
+# Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos {#sec-c06-05-preprocesamient-preprocesamiento-ingenieria-caracter}
+
+::: {.callout-important}
+## Requisito previo: Validación de datos antes del entrenamiento
+
+Antes de entrenar cualquier modelo, validar que los datos tabulares de laboratorio y las señales fisiológicas estén en unidades consistentes, sin huecos mal rellenados ni información filtrada del futuro del paciente. Cualquier algoritmo entrenado con datos no validados producirá conclusiones engañosas, incluso con métricas aparentemente brillantes en pruebas internas.
+:::
+
+Un error muy extendido al iniciarse en ciencia de datos es pensar que la parte más importante consiste en elegir un algoritmo sofisticado. En medicina ocurre justo lo contrario: si los datos tabulares de laboratorio o las señales fisiológicas entran al modelo con unidades mezcladas, huecos mal rellenados o información filtrada del futuro del paciente, cualquier algoritmo producirá conclusiones engañosas aunque alcance métricas aparentemente brillantes en pruebas internas [@Ren2024; @Obermeyer2019]. Este capítulo enseña a depurar datos clínicos tabulares y señales paso a paso antes de entrenar ningún sistema.
+
+## Calidad del dato: errores imposibles frente a emergencias clínicas {#sec-c06-05-preprocesamient-calidad-dato-errores-imposibles-fren}
+
+Véase @fig-errores-tecnicos-emergencias.
+
+![Auditoría clínica de valores atípicos (*outliers*): distinción entre un error técnico imposible ($368\,^\circ\text{C}$) y una emergencia clínica real (lactato elevado en *shock*). (Elaboración propia)](images/fig-errores-tecnicos-emergencias.png){#fig-errores-tecnicos-emergencias .column-body-outset}
+
+::: {.callout-caution}
+## Cuidado con la eliminación automática de valores atípicos
+
+Evitar eliminar automáticamente valores atípicos con reglas estadísticas ciegas. Un valor extremo puede representar una emergencia clínica real (por ejemplo, un lactato arterial elevado en *shock* séptico) que un sistema clínico nunca debe descartar. Distinguir entre errores técnicos y hallazgos clínicos críticos antes de cualquier acción de limpieza.
+:::
+
+Al revisar una tabla de historia clínica electrónica aparecen con frecuencia valores extremos llamados **valores atípicos (*outliers*)**. Antes de borrarlos automáticamente con una regla estadística ciega, un estudiante de Medicina debe distinguir dos situaciones completamente opuestas:
+
+- **Error técnico o fisiológicamente imposible:** una temperatura corporal de $368\,^\circ\text{C}$ (olvido de la coma decimal en $36{,}8\,^\circ\text{C}$), un potasio sérico de $42\text{ mmol/L}$ por muestra hemolizada o una edad registrada como `999` años (código antiguo para «desconocido»). Estos valores deben detectarse mediante rangos biológicos plausibles y corregirse o marcarse como ausentes.
+- **Emergencia clínica real:** un lactato arterial de $11{,}5\text{ mmol/L}$ en un paciente en *shock* séptico o una glucemia capilar de $32\text{ mg/dL}$ en una hipoglucemia grave. Estadísticamente se alejan mucho de la media poblacional, pero representan precisamente los casos críticos que un sistema clínico **nunca debe eliminar** porque son los que más importa detectar.
+
+## Mecanismos de ausencia (MCAR, MAR, MNAR) e imputación {#sec-c06-05-preprocesamient-mecanismos-ausencia-mcar-mar-mnar-e}
+
+En las bases de datos hospitalarias casi siempre faltan casillas. Para decidir cómo tratar esos huecos sin sesgar los resultados, la estadística distingue tres mecanismos de ausencia [@Ren2024]:
+
+1. **MCAR (*Missing Completely At Random* — Ausencia completamente aleatoria):** la probabilidad de que falte el dato no guarda relación alguna ni con el paciente ni con su estado clínico; por ejemplo, un tubo de ensayo que se cae accidentalmente durante el transporte al laboratorio.
+2. **MAR (*Missing At Random* — Ausencia aleatoria condicional):** el hueco depende de otra variable conocida y registrada en la tabla. Por ejemplo, se mide troponina cardíaca con mucha menos frecuencia en jóvenes de 20 años con esguince de tobillo que en mayores de 70 años con dolor torácico: conociendo la edad y el motivo de consulta, entendemos por qué falta la casilla.
+3. **MNAR (*Missing Not At Random* — Ausencia no aleatoria):** el propio valor oculto explica por qué no se midió. Por ejemplo, un paciente demasiado inestable para desplazarse a hacerse una espirometría funcional, o un cuestionario sobre consumo de alcohol que dejan en blanco precisamente quienes tienen un consumo elevado. Ignorar datos MNAR suele ocultar a los pacientes más graves o vulnerables (véase @fig-mecanismos-ausencia).
+
+::: {#fig-mecanismos-ausencia .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[MCAR - Ausencia completamente aleatoria] -->|Ejemplo: tubo de ensayo caído| B[No depende del paciente ni del estado clínico]
+    C[MAR - Ausencia aleatoria condicional] -->|Ejemplo: medición de troponina según edad y motivo de consulta| D[Depende de otra variable registrada]
+    E[MNAR - Ausencia no aleatoria] -->|Ejemplo: pacientes inestables o con consumo elevado de alcohol| F[El valor faltante explica su ausencia]
+```
+
+Mecanismos de ausencia (MCAR, MAR, MNAR) en bases de datos clínicas y su impacto en la imputación de datos faltantes.
+:::
+
+::: {.callout-caution}
+## Cuidado con la pérdida de representatividad en muestras
+
+Evitar el análisis de casos completos (*complete-case analysis*, borrado de filas con algún dato faltante), ya que reduce el tamaño muestral y sesga la cohorte hacia casos más simples. Esto puede llevar a conclusiones clínicamente irrelevantes o peligrosas, especialmente en poblaciones vulnerables o con patologías complejas.
+:::
+
+Borrar todas las filas con algún dato faltante (*complete-case analysis*) reduce drásticamente el tamaño muestral y sesga la cohorte hacia los casos más simples. Por otro lado, rellenar todos los huecos con la media simple de la columna aplana artificialmente la variabilidad clínica. Por ello se emplean técnicas más rigurosas [@Ren2024]:
+
+- **Imputación por *k* vecinos más cercanos ($k$-NN):** busca los $k$ pacientes más parecidos en el resto de variables disponibles (edad, constantes, función renal) y estima el valor ausente a partir de ellos.
+- **MICE (*Multivariate Imputation by Chained Equations*):** método iterativo de referencia en investigación clínica [@Buuren2011]. Funciona por turnos como una mesa de especialistas: primero rellena provisionalmente los huecos y luego predice cada variable incompleta a partir de todas las demás mediante modelos de regresión encadenados, repitiendo varios ciclos hasta estabilizar las estimaciones y reflejando la incertidumbre en múltiples conjuntos imputados [@Buuren2011].
+- **Imputación temporal en series clínicas:** en gráficas de UCI o analíticas seriadas, suele aprovecharse la cercanía en el tiempo mediante arrastre del último valor válido (*Last Observation Carried Forward*, LOCF, solo en intervalos breves y clínicamente plausibles) o interpolación temporal entre dos medidas vecinas, sin mirar nunca hacia el futuro si el modelo va a predecir en tiempo real.
+
+## Ingeniería de características tabular y de señales fisiológicas {#sec-c06-05-preprocesamient-ingenieria-caracteristicas-tabular-s}
+
+La **ingeniería de características (*feature engineering*)** consiste en transformar variables brutas en indicadores con significado fisiopatológico más claro. En **datos tabulares (EHR)**, combinar la altura $h$ (en metros) y el peso $m$ (en kilogramos) genera el índice de masa corporal ($\text{IMC} = m / h^2$), o calcular la pendiente de creatinina en 48 horas refleja mejor un fracaso renal agudo que una única cifra aislada.
+
+En **señales bioeléctricas** (como ECG o EEG), en lugar de entregar miles de voltajes crudos por segundo, extraemos descriptores compactos que resumen la fisiología del registro [@Goldberger2000]:
+
+- **Dominio del tiempo:** frecuencia cardíaca media, intervalo RR medio y variabilidad de la frecuencia cardíaca (por ejemplo, la desviación estándar de intervalos normales, SDNN, que refleja el equilibrio del sistema nervioso autónomo).
+- **Dominio de la frecuencia:** mediante análisis espectral se descompone la señal en sus ritmos lentos y rápidos (igual que un prisma separa la luz blanca en colores), midiendo la potencia relativa en bandas fisiológicas (por ejemplo, ondas delta, theta, alfa y beta en un EEG, o componentes de baja y alta frecuencia en el ritmo cardíaco).
+- **Entropía de la señal:** mide el grado de irregularidad o imprevisibilidad del trazado; un ritmo cardiaco excesivamente rígido y monótono o, por el contrario, caótico puede indicar pérdida de regulación fisiológica.
+
+## Prevención del *Data Leakage* a nivel de paciente y normalización semántica {#sec-c06-05-preprocesamient-prevencion-data-leakage-a-nivel-paci}
+
+Véase @fig-data-leakage-prevention (véase @fig-vid-how-medical-ai-mistook-rulers-for-ca).
+
+::: {#fig-vid-how-medical-ai-mistook-rulers-for-ca .column-body-outset}
+{{< video https://www.youtube.com/watch?v=A3o6Wg1qPkk >}}
+
+Este video explica cómo un error de fuga de datos en un modelo de IA médica condujo a falsas predicciones de cáncer. Es altamente relevante para entender el riesgo de *data leakage* en aplicaciones médicas.
+:::
+
+::: {#fig-data-leakage-prevention .column-body-outset}
+```{mermaid}
+flowchart LR
+    A[Datos de entrada] --> B{¿Datos filtrados?}
+    B -->|Sí| C[Modelo entrenado incorrectamente]
+    B -->|No| D[Modelo entrenado correctamente]
+    
+    E[Paciente 1] --> F[Visita 1: Entrenamiento]
+    E --> G[Visita 2: Entrenamiento]
+    H[Paciente 2] --> I[Visita 1: Prueba]
+    H --> J[Visita 2: Prueba]
+    
+    K[Tiempo] --> L[Variables antes de predicción] --> M[Modelo]
+    K --> N[Variables después de predicción] --> O[No permitidas]
+    
+    P[Preprocesamiento] --> Q{¿Usa datos de prueba?}
+    Q -->|Sí| R[Fuga en preprocesamiento]
+    Q -->|No| S[Preprocesamiento correcto]
+```
+
+Diagrama que ilustra las tres fuentes críticas de fuga de datos (*data leakage*) en IA médica: a nivel de paciente, temporal y en preprocesamiento, junto con estrategias de prevención.
+:::
+
+::: {.callout-warning}
+## Advertencia: Fuga de datos en IA médica
+
+La fuga de datos (*data leakage*) es un error metodológico grave que puede hacer creer falsamente que un modelo tiene un rendimiento excelente. Garantizar que todas las variables predictivas provengan exclusivamente de una ventana temporal anterior al instante de predicción y que el particionado se realice estrictamente por `PatientID`. Evitar calcular estadísticas de preprocesamiento usando datos de evaluación.
+:::
+
+Uno de los errores metodológicos más graves —y silenciosos— en IA médica es la **fuga de datos (*data leakage*)**, que ocurre cuando información que no existiría en el momento real de la consulta se cuela en el entrenamiento y hace creer que el modelo acierta mucho más de la realidad. En medicina existen tres fuentes críticas de fuga que debemos bloquear siempre:
+
+1. **Fuga a nivel de paciente (*Patient-level leakage*):** si un mismo paciente ingresó cuatro veces y repartimos las filas al azar entre el conjunto de entrenamiento y el de evaluación, el algoritmo memorizará rasgos particulares de esa persona en lugar de aprender la enfermedad. El particionado debe realizarse **estrictamente por `PatientID`**, garantizando que todas las visitas de un mismo individuo caigan íntegramente en entrenamiento o en prueba.
+2. **Fuga temporal (*Temporal leakage*):** si queremos predecir complicaciones al ingreso en urgencias, no podemos incluir como variable predictora los días totales de estancia hospitalaria, ni un antibiótico prescrito al quinto día, ni el informe de alta. Todas las variables deben proceder exclusivamente de una **ventana temporal** anterior al instante de predicción.
+3. **Fuga en preprocesamiento:** calcular la media, desviación estándar o imputación MICE usando **toda la tabla completa** antes de dividir en entrenamiento y prueba filtra estadísticas del conjunto de evaluación. Toda transformación (escalado *z-score*, imputación, selección de variables) debe ajustarse únicamente sobre entrenamiento y aplicarse después al conjunto de prueba.
+
+A la limpieza numérica debe sumarse la **normalización semántica**: unificar nombres locales distintos (`Glucosa suero`, `GLU`, `Glucemia basal`) hacia un mismo código estándar **LOINC** para pruebas de laboratorio, **SNOMED CT** para diagnósticos y **HL7 FHIR** para la estructura de intercambio, garantizando coherencia entre hospitales [@Bossenko2024; @Mollaie2026].
+
+## Datos sintéticos tabulares y equilibrio entre fidelidad y privacidad {#sec-c06-05-preprocesamient-datos-sinteticos-tabulares-equilibri}
+
+Véase @fig-vid-generating-synthetic-tabular-patient.
+
+::: {#fig-vid-generating-synthetic-tabular-patient .column-body-outset}
+{{< video https://www.youtube.com/watch?v=jAdrfIlTBh8 >}}
+
+Video educativo sobre Generating Synthetic Tabular Patient Data
+:::
+
+::: {.callout-note .column-margin}
+## Nota: Limitaciones de los datos sintéticos
+
+Los datos sintéticos no son automáticamente anónimos ni seguros. Deben evaluarse en dos ejes: fidelidad clínica (distribuciones, correlaciones, utilidad predictiva) y privacidad (ausencia de memorización de pacientes reales). Combinaciones biológicamente absurdas o filas muy similares a pacientes reales pueden comprometer la integridad del modelo.
+:::
+
+Cuando las leyes de privacidad o el tamaño reducido de una cohorte dificultan compartir tablas reales de pacientes, surge una alternativa creciente: generar **datos sintéticos tabulares** [@Pezoulas2024; @Hyrup2025]. Se trata de registros artificiales creados por modelos generativos que imitan las distribuciones estadísticas y correlaciones clínicas de la cohorte original (por ejemplo, respetando que la hipertensión arterial se asocie más a edad avanzada o a determinada creatinina) sin corresponder a ninguna persona real.
+
+Entre las arquitecturas más usadas para tablas clínicas destacan las **GANs tabulares** (donde una red generadora fabrica pacientes ficticios y otra discriminadora intenta distinguirlos de los reales hasta que resultan estadísticamente indistinguibles) y los **modelos de difusión tabulares** (que aprenden a construir registros coherentes eliminando gradualmente ruido aleatorio paso a paso) [@Pezoulas2024].
+
+Sin embargo, «sintético» no significa automáticamente «anónimo sin riesgos». Todo conjunto sintético debe evaluarse en dos ejes simultáneos [@Hyrup2025]:
+
+- **Fidelidad y utilidad clínica:** comprobar que las medias, correlaciones y rendimiento predictivo se mantienen próximos a la cohorte real y que no genera combinaciones biológicamente absurdas (como un varón embarazado).
+- **Privacidad frente a memorización:** verificar mediante métricas de distancia al vecino más cercano que el generador no ha copiado casi literalmente la fila de un paciente real vulnerable [@Hyrup2025].
+
+## Sesgo algorítmico en datos clínicos: el caso Obermeyer {#sec-c06-05-preprocesamient-sesgo-algoritmico-datos-clinicos-cas}
+
+Véase @fig-obermeyer-algorithm-bias.
+
+![Ciclo vicioso del sesgo en la sociedad, los datos, los algoritmos y la atención sanitaria. Este gráfico ilustra cómo los sesgos históricos en los datos pueden perpetuarse a través de algoritmos, generando desigualdades en la atención médica. (Fuente: Chakradeo, K., Huynh, I., Balaganeshan, S.B. et al. Navigating fairness aspects of clinical prediction models. BMC Med 2, CC BY 4.0)](images/fig-obermeyer-algorithm-bias.png){#fig-obermeyer-algorithm-bias .column-body-outset}
+
+::: {.callout-note .column-margin}
+## Nota: Sesgo de representación y de etiqueta
+
+Los datos históricos pueden contener sesgos de representación (bajo número de pacientes de ciertos grupos) o de etiqueta (uso de proxies económicos en lugar de variables clínicas reales). Para mitigar estos sesgos, auditar el rendimiento por subgrupos y evitar proxies que no reflejen la gravedad clínica real.
+:::
+
+Los datos históricos no reflejan únicamente la biología humana, sino también las desigualdades sociales y las decisiones del sistema sanitario. Existen dos mecanismos frecuentes de sesgo en datos clínicos [@Obermeyer2019; @Chin2023]:
+
+- **Sesgo de representación:** si una base de datos contiene casi exclusivamente pacientes de un rango de edad, sexo o grupo étnico, el algoritmo fallará al aplicarse sobre poblaciones infrarrepresentadas.
+- **Sesgo de etiqueta (*Label bias*):** ocurre cuando elegimos mal la variable objetivo que el algoritmo está diseñado para predecir.
+
+El ejemplo emblemático lo publicaron **Obermeyer et al. (2019)** en *Science* [@Obermeyer2019]. Analizaron un algoritmo comercial utilizado en Estados Unidos sobre millones de pacientes para asignar recursos de seguimiento complejo. Para entrenar el modelo, sus diseñadores habían utilizado el **gasto sanitario futuro** como sustituto (*proxy*) de la gravedad clínica del paciente. El resultado fue un sesgo racial profundo: a igualdad de puntuación de riesgo asignada por el algoritmo, los pacientes negros presentaban significativamente más enfermedades crónicas descontroladas (hipertensión, diabetes, insuficiencia renal) que los pacientes blancos, porque históricamente habían tenido menor acceso asistencial y, por tanto, generaban menos gasto médico para igual carga de enfermedad [@Obermeyer2019].
+
+Para mitigar estos sesgos es imprescindible auditar el rendimiento por subgrupos (edad, sexo, etnia, nivel socioeconómico), utilizar etiquetas clínicas directas en lugar de proxies económicos o administrativos, y documentar cualquier disparidad detectada antes del despliegue asistencial [@Chin2023].

@@ -1,0 +1,140 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/imagen-grado/quarto_book/05-explicabilidad-robustez-privacidad-imagen.qmd",
+  "title": "Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen",
+  "language": "es",
+  "word_count": 1928,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen",
+      "id": "sec-c06-05-explicabilidad-explicabilidad-visual-robustez-clini"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Fuga de PHI en texto quemado (*burned-in*)",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Explicabilidad Visual (XAI): mapas de saliencia, Grad-CAM y atención",
+      "id": "sec-c06-05-explicabilidad-explicabilidad-visual-xai-mapas-sali"
+    },
+    {
+      "level": 2,
+      "title": "Precaución: Limitaciones de fidelidad espacial en XAI",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "*Shortcut Learning* (efecto *Clever Hans*)",
+      "id": "sec-c06-05-explicabilidad-shortcut-learning-efecto-clever-hans"
+    },
+    {
+      "level": 2,
+      "title": "Importante: Validación cruz-hospitalaria obligatoria",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Generalización, *Domain Shift* y evaluación en cribado",
+      "id": "sec-c06-05-explicabilidad-generalizacion-domain-shift-evaluaci"
+    },
+    {
+      "level": 2,
+      "title": "Consejo: Elija la métrica correcta según la prevalencia",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Sesgo de automatización y diseño de flujos humano-IA",
+      "id": "sec-c06-05-explicabilidad-sesgo-automatizacion-diseno-flujos-h"
+    },
+    {
+      "level": 2,
+      "title": "Privacidad específica en imagen médica",
+      "id": "sec-c06-05-explicabilidad-privacidad-especifica-imagen-medica"
+    },
+    {
+      "level": 2,
+      "title": "Importante: Anonimización DICOM conforme a estándares",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": "wrn-phi-burned-in",
+      "title": "Advertencia: Fuga de PHI en texto quemado (*burned-in*)",
+      "attrs": ""
+    },
+    {
+      "type": "caution",
+      "id": "cau-xai-limitaciones",
+      "title": "Precaución: Limitaciones de fidelidad espacial en XAI",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": "imp-shortcut-validation",
+      "title": "Importante: Validación cruz-hospitalaria obligatoria",
+      "attrs": ""
+    },
+    {
+      "type": "tip",
+      "id": "tip-roc-vs-pr",
+      "title": "Consejo: Elija la métrica correcta según la prevalencia",
+      "attrs": ".column-margin"
+    },
+    {
+      "type": "important",
+      "id": "imp-dicom-anonimizacion",
+      "title": "Importante: Anonimización DICOM conforme a estándares",
+      "attrs": ""
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-domain-shift",
+    "fig-sesgo-automatizacion",
+    "fig-shortcut-learning",
+    "fig-vid-a-horse-from-1904-taught-us-how-to-t",
+    "fig-vid-test-time-adaptable-neural-networks",
+    "fig-xai-grad-cam",
+    "tbl-privacidad-imagen"
+  ],
+  "citation_keys": [
+    "DICOMPS315",
+    "DeGrave2021",
+    "Gao2023",
+    "Liu2022",
+    "Minderer2021",
+    "Selvaraju2020"
+  ],
+  "key_concepts": [
+    "Explicabilidad Visual (XAI)",
+    "Mapas de saliencia",
+    "limitaciones severas de fidelidad espacial",
+    "no demuestra causalidad clínica",
+    "equipo portátil",
+    "tubos de drenaje",
+    "Fabricantes y escáneres distintos",
+    "Protocolos de contraste y postura",
+    "Artefactos de movimiento",
+    "Precisión-Recall",
+    "Calibración",
+    "excesivamente confiadas",
+    "Curvas ROC frente a Precisión-Recall en cribado",
+    "sensibilidad",
+    "ROC",
+    "precisión",
+    "sesgo de automatización",
+    "RGPD",
+    "DICOM PS 3.15 Anexo E",
+    "Metadatos DICOM ocultos",
+    "Riesgos de memorización e inversión de modelos",
+    "defacing",
+    "paralelismo con la cirugía de colgajos",
+    "límite de la analogía",
+    "Metadatos DICOM"
+  ]
+}

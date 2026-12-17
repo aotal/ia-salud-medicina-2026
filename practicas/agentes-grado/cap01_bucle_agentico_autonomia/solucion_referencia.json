@@ -1,0 +1,58 @@
+{
+  "seed": 42,
+  "total_casos_sinteticos": 8,
+  "escalados_por_dato_faltante": 2,
+  "propuestas_nivel_1": 1,
+  "requieren_firma_nivel_2": 3,
+  "rutinas_nivel_3": 2,
+  "detalle": [
+    {
+      "case_id": "SIM-001",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 1
+    },
+    {
+      "case_id": "SIM-002",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 2
+    },
+    {
+      "case_id": "SIM-003",
+      "estado": "escalar_humano",
+      "motivo": "falta_parametro_renal",
+      "nivel": 2
+    },
+    {
+      "case_id": "SIM-004",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 3
+    },
+    {
+      "case_id": "SIM-005",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 2
+    },
+    {
+      "case_id": "SIM-006",
+      "estado": "escalar_humano",
+      "motivo": "falta_texto_base",
+      "nivel": 2
+    },
+    {
+      "case_id": "SIM-007",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 2
+    },
+    {
+      "case_id": "SIM-008",
+      "estado": "propuesta_lista",
+      "motivo": "verificado",
+      "nivel": 3
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "source_file": "/home/agente/antigravity_quarto/projects/llm/quarto_book/05-alucinaciones-sesgos-linguisticos-seguridad-clinica.qmd",
+  "title": "Alucinaciones, Sesgos Lingüísticos y Seguridad en Modelos de Lenguaje",
+  "language": "es",
+  "word_count": 1561,
+  "headings": [
+    {
+      "level": 1,
+      "title": "Alucinaciones, Sesgos Lingüísticos y Seguridad en Modelos de Lenguaje",
+      "id": "sec-c05-05-alucinaciones-alucinaciones-sesgos-linguisticos-se"
+    },
+    {
+      "level": 2,
+      "title": "Advertencia: Confabulaciones médicas peligrosas",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "Taxonomía de alucinaciones y confabulaciones médicas",
+      "id": "sec-c05-05-alucinaciones-taxonomia-alucinaciones-confabulacio"
+    },
+    {
+      "level": 2,
+      "title": "Estrategias de mitigación y detección de incertidumbre",
+      "id": "sec-c05-05-alucinaciones-estrategias-mitigacion-deteccion-inc"
+    },
+    {
+      "level": 2,
+      "title": "Sesgos sociolingüísticos y de representación en LLMs",
+      "id": "sec-c05-05-alucinaciones-sesgos-sociolinguisticos-representac"
+    },
+    {
+      "level": 2,
+      "title": "Privacidad lingüística y seguridad: *Shadow AI* y memorización",
+      "id": "sec-c05-05-alucinaciones-privacidad-linguistica-seguridad-sha"
+    },
+    {
+      "level": 2,
+      "title": "Requisito legal: Protección de datos clínicos",
+      "id": null
+    },
+    {
+      "level": 2,
+      "title": "El rol del clínico como garante: sesgo de automatización y el «Médico Aumentado»",
+      "id": "sec-c05-05-alucinaciones-rol-clinico-como-garante-sesgo-autom"
+    },
+    {
+      "level": 2,
+      "title": "Contexto: El concepto de «Médico Aumentado»",
+      "id": null
+    }
+  ],
+  "callouts": [
+    {
+      "type": "warning",
+      "id": null,
+      "title": "Advertencia: Confabulaciones médicas peligrosas",
+      "attrs": ""
+    },
+    {
+      "type": "important",
+      "id": null,
+      "title": "Requisito legal: Protección de datos clínicos",
+      "attrs": ""
+    },
+    {
+      "type": "note",
+      "id": null,
+      "title": "Contexto: El concepto de «Médico Aumentado»",
+      "attrs": ".column-margin"
+    }
+  ],
+  "display_equations": [],
+  "visual_and_table_ids": [
+    "fig-entropia-semantica",
+    "fig-medico-aumentado",
+    "fig-sesgos-sociolinguisticos",
+    "fig-shadow-ai",
+    "fig-taxonomia-alucinaciones",
+    "fig-vid-algorithmic-bias-in-ai-what-it-is-an",
+    "fig-vid-shadow-ai-risks-exposed-orphaned-dat",
+    "tbl-taxonomia-alucinaciones"
+  ],
+  "citation_keys": [
+    "Bellibatlu2026",
+    "Challen2019",
+    "Fanous2025",
+    "Farquhar2024",
+    "Goh2024",
+    "Kalai2026",
+    "Kim2026",
+    "Kossen2024",
+    "Omiye2023",
+    "Omiye2024",
+    "Pawlik2026",
+    "Peng2026",
+    "Ye2026"
+  ],
+  "key_concepts": [
+    "alucinación",
+    "confabulación estadística",
+    "Alucinación intrínseca (infidelidad al contexto)",
+    "Alucinación extrínseca (invención factual)",
+    "Citas bibliográficas fantasma",
+    "DOI",
+    "Alucinación intrínseca",
+    "Alucinación extrínseca",
+    "Cita fantasma",
+    "Decodificación restringida",
+    "Detección mediante entropía semántica",
+    "entropía semántica",
+    "Verificación cruzada",
+    "sesgos sociolingüísticos y de representación",
+    "Fórmulas históricas racializadas ya desacreditadas",
+    "Disparidades por género, etnia o forma de expresarse",
+    "Desequilibrio lingüístico",
+    "qué información introducimos en él",
+    "Shadow AI",
+    "RGPD",
+    "memorización y los ataques de extracción",
+    "datos sintéticos",
+    "«Médico Aumentado»"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "n_filas": 40,
+  "duplicados_patient_id": 2,
+  "errores_unidad_hb": 3,
+  "temperaturas_imposibles": 1,
+  "celdas_vacias": 5,
+  "completitud_pct": 96.88,
+  "hb_media_gdL_corregida": 12.94
+}
