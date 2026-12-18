@@ -1,0 +1,58 @@
+---
+title: "Práctica 1: Auditoría de *Dirty Data*, Síndrome DRIP y Principios FAIR"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo detectar en una tabla hospitalaria los fallos reales de *Dirty Data* que originan el síndrome DRIP (`@sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip`).
+2. Qué diferencia existe entre *Accessible* bajo principios FAIR y «datos públicos abiertos» (`@sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l`).
+3. Cuándo conviene elegir un *Data Warehouse*, un *Data Lake* o un *Data Lakehouse* (`@sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Síndrome DRIP en urgencias:** Un hospital acumula 50 TB de historias clínicas, pero al consultar qué pacientes tuvieron anemia el mes pasado el informe mezcla hemoglobinas en $\text{g/dL}$ (`13.2`) y en $\text{g/L}$ (`132`). ¿Por qué este fallo ilustra el síndrome DRIP y qué consecuencias tendría entrenar un algoritmo sin normalizar unidades?
+2. **Principio FAIR «Accessible»:** Un compañero afirma que hacer un archivo clínico «Accesible» según FAIR significa colgar el Excel en abierto en internet para que cualquier estudiante lo descargue. Corregid ese malentendido explicando qué exige realmente la letra *A* de FAIR en medicina.
+3. **Caso IBM Watson y *Datasheets*:** Si antes de desplegar un sistema de apoyo oncológico en Europa revisarais su *Datasheet* (*Data Card*), ¿qué dos apartados buscaríais primero para saber si se entrenó con casos locales poco representativos (`@sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso`)?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Ilustra el síndrome DRIP (*Data Rich, Information Poor*) porque hay gran cantidad de datos almacenados, pero no producen información fiable al mezclar escalas ($132\text{ g/L}$ es idéntico a $13{,}2\text{ g/dL}$, pero un algoritmo sin unidades creerá que es diez veces mayor).
+2. En medicina, *Accessible* significa disponer de un protocolo claro y automatizado de autenticación y autorización ética/legal para obtener el dato si se tiene permiso, **nunca** exponer historiales clínicos sin control.
+3. Conviene revisar la **composición y procedencia de la cohorte** (si proviene de casos reales multicéntricos o casos hipotéticos de un único hospital) y los **usos recomendados y limitaciones** para poblaciones fuera de esa región.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre el archivo sintético `cohorte_urgencias_sucia_sintetica.csv` (40 filas simuladas). Completad únicamente los tres bloques `# TODO` de `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1`:** detectad identificadores `patient_id` repetidos.
+- **`# TODO 2`:** localizad valores de hemoglobina mayores que `30` (expresados en $\text{g/L}$) y divididlos entre `10.0` para homogeneizarlos en $\text{g/dL}$.
+- **`# TODO 3`:** contabilizad temperaturas fisiológicamente imposibles ($> 45\,^\circ\text{C}$ o $< 25\,^\circ\text{C}$).
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` sobre la cohorte sintética (`SEED = 42`) se obtienen determinísticamente:
+
+- `n_filas`: `40`
+- `duplicados_patient_id`: `2`
+- `errores_unidad_hb`: `3`
+- `temperaturas_imposibles`: `1` (`368.0` °C)
+- `celdas_vacias`: `5` (`completitud_pct = 96.88 %`)
+:::

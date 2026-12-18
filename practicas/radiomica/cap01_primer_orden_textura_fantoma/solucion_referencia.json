@@ -1,0 +1,28 @@
+{
+  "first_order_ibsi": {
+    "voxel_count": 5045,
+    "mean": 100.76679,
+    "std": 15.55079,
+    "median": 100.39794,
+    "p10": 80.89445,
+    "p90": 122.07696,
+    "iqr": 20.12015,
+    "energy": 52446670.147,
+    "skewness": 0.10335,
+    "kurtosis": 2.75317,
+    "entropy": 4.59073,
+    "grad_energy": 5409203.3995
+  },
+  "spatial_blindness": {
+    "ordered_mean": 1.5,
+    "shuffled_mean": 1.5,
+    "ordered_local_contrast": 0.0,
+    "shuffled_local_contrast": 2.6125
+  },
+  "morphology_approx": {
+    "volume_voxels": 5045,
+    "exposed_voxel_faces": 2270,
+    "raw_voxel_sphericity": 0.62666
+  },
+  "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap01_primer_orden_textura_fantoma/resultado_verificado_cap01.png"
+}

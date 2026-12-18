@@ -1,0 +1,72 @@
+{
+  "seed": 42,
+  "total_solicitudes": 8,
+  "errores_calculo_llm_evitados": 5,
+  "casos_escalados_revision_humana": 6,
+  "detalle": [
+    {
+      "solicitud_id": "SOL-001",
+      "indice_determinista": 37.89,
+      "dosis_exacta": 350,
+      "dosis_llm_texto": 450,
+      "error_calculo_llm": true,
+      "requiere_revision_humana_conflicto": true
+    },
+    {
+      "solicitud_id": "SOL-002",
+      "indice_determinista": 107.2,
+      "dosis_exacta": 500,
+      "dosis_llm_texto": 500,
+      "error_calculo_llm": false,
+      "requiere_revision_humana_conflicto": false
+    },
+    {
+      "solicitud_id": "SOL-003",
+      "indice_determinista": 18.9,
+      "dosis_exacta": 250,
+      "dosis_llm_texto": 620,
+      "error_calculo_llm": true,
+      "requiere_revision_humana_conflicto": true
+    },
+    {
+      "solicitud_id": "SOL-004",
+      "indice_determinista": 86.87,
+      "dosis_exacta": 500,
+      "dosis_llm_texto": 500,
+      "error_calculo_llm": false,
+      "requiere_revision_humana_conflicto": true
+    },
+    {
+      "solicitud_id": "SOL-005",
+      "indice_determinista": 26.19,
+      "dosis_exacta": 250,
+      "dosis_llm_texto": 310,
+      "error_calculo_llm": true,
+      "requiere_revision_humana_conflicto": true
+    },
+    {
+      "solicitud_id": "SOL-006",
+      "indice_determinista": 44.61,
+      "dosis_exacta": 350,
+      "dosis_llm_texto": 480,
+      "error_calculo_llm": true,
+      "requiere_revision_humana_conflicto": true
+    },
+    {
+      "solicitud_id": "SOL-007",
+      "indice_determinista": 118.06,
+      "dosis_exacta": 500,
+      "dosis_llm_texto": 500,
+      "error_calculo_llm": false,
+      "requiere_revision_humana_conflicto": false
+    },
+    {
+      "solicitud_id": "SOL-008",
+      "indice_determinista": 15.28,
+      "dosis_exacta": 250,
+      "dosis_llm_texto": 400,
+      "error_calculo_llm": true,
+      "requiere_revision_humana_conflicto": true
+    }
+  ]
+}

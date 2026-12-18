@@ -1,0 +1,9 @@
+traza_id,sesion_id,pasos_ejecutados,reintentos_misma_herramienta,memoria_limpia_al_cierre,autorizacion_rgpd,estado_final
+TR-001,SES-A,3,1,si,si,completado
+TR-002,SES-B,7,5,si,si,bucle_infinito
+TR-003,SES-C,4,1,no,si,riesgo_fuga_sesion
+TR-004,SES-D,5,2,si,no,bloqueo_rgpd
+TR-005,SES-E,2,0,si,si,completado
+TR-006,SES-F,6,4,si,si,bucle_infinito
+TR-007,SES-G,4,1,si,si,completado
+TR-008,SES-H,5,3,no,no,bloqueo_multiple

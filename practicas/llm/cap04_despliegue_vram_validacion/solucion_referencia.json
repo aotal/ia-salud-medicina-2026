@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "vram_32b_fp16_gb": 64.0,
+  "vram_32b_int8_gb": 32.0,
+  "vram_32b_int4_gb": 16.0,
+  "cabe_32b_int4_en_vram_libre_525_gb": false,
+  "solapamiento_negacion_invertida": 0.6667,
+  "solapamiento_sinonimo_correcto": 0.0,
+  "imc_kg_m2": 22.86
+}

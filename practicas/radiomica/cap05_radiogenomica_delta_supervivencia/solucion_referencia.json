@@ -1,0 +1,39 @@
+{
+  "compare_delta_recidiva_vs_radionecrosis": {
+    "n_a": 30,
+    "n_b": 30,
+    "mean_a": 0.15835,
+    "sd_a": 0.06788,
+    "median_a": 0.1569,
+    "mean_b": -0.09711,
+    "sd_b": 0.04809,
+    "median_b": -0.09625,
+    "normality_shapiro_p": [
+      0.85466,
+      0.09277
+    ],
+    "test_used": "welch_t_test",
+    "statistic": 16.81888,
+    "p_value": 0.0,
+    "effect_size_d": 4.34262
+  },
+  "kaplan_meier_logrank": {
+    "n": 60,
+    "events": 36,
+    "groups": {
+      "Radionecrosis": {
+        "n": 30,
+        "events": 11,
+        "median_survival": 36.0
+      },
+      "Recidiva_Real": {
+        "n": 30,
+        "events": 25,
+        "median_survival": 10.4
+      }
+    },
+    "logrank_p_value": 0.0,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap05_radiogenomica_delta_supervivencia/fig_kaplan_meier_cap05.png"
+  },
+  "figure_boxplot": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap05_radiogenomica_delta_supervivencia/fig_delta_boxplot_cap05.png"
+}

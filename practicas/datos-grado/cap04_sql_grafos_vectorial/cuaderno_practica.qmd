@@ -1,0 +1,52 @@
+---
+title: "Práctica 4: Bases de Datos SQL (ACID), NoSQL, Grafos y Búsqueda Vectorial"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo las propiedades ACID y las claves foráneas SQL protegen la seguridad del paciente (`@sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade`).
+2. Por qué un grafo de conocimiento biomédico (tripletas tipo PrimeKG) resuelve mejor consultas relacionales fármaco–gen–enfermedad (`@sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg`).
+3. Cómo mide la similitud del coseno la cercanía entre dos vectores clínicos (*embeddings*) (`@sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Propiedad de Atomicidad (ACID):** Al prescribir un antibiótico en planta se descuenta la dosis del almacén de farmacia y se anota la orden en la hoja de enfermería. Si se cae el servidor entre ambos pasos, ¿qué garantiza la atomicidad?
+2. **Elección de motor:** Tenéis tres necesidades en un hospital: (a) registrar prescripciones críticas, (b) guardar 500 muestras/segundo de monitores UCI de 200 camas, y (c) explorar interacciones fármaco–proteína–enfermedad. Asociad cada una con SQL, NoSQL columnar o Grafo (`@tbl-bases-datos-salud`).
+3. **Tubería DICOM a FHIR:** Explicad qué papel cumple un bus de eventos como Apache Kafka entre el aparato de radiología (PACS/DICOM) y el servidor clínico FHIR (`@sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu`).
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Garantiza el principio de «todo o nada» (*rollback*): si falla el segundo paso, se deshace el primero para que nunca quede un vial descontado sin quedar registrada la pauta médica.
+2. (a) **SQL** por sus garantías ACID; (b) **NoSQL columnar** (ej. Cassandra) por su altísima velocidad de escritura en series temporales; (c) **Grafo de conocimiento** (ej. Neo4j / PrimeKG) para recorrer relaciones multicapa.
+3. Actúa como una cinta transportadora ordenada en tiempo real que avisa automáticamente cuando llega un estudio nuevo para extraer metadatos seguros y transformarlos en un recurso `ImagingStudy` de HL7 FHIR.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres bloques `# TODO` en `lab_actividad.py` (usando `sqlite3` integrado en Python, sin instalar servidores externos) y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Resultados esperados en `solucion_referencia.json`:
+
+- `bloqueo_clave_foranea_acid`: `true` (`prescripciones_validas: 1`, la inserción huérfana para `SINT-999` queda bloqueada por consistencia).
+- `tripletas_metformina`: 2 tripletas (`trata` Diabetes tipo 2, `contraindicada_en` Insuficiencia renal grave).
+- `similitud_coseno_neumonia`: `0.997` (dos vectores de síntomas respiratorios apuntan casi en la misma dirección).
+:::

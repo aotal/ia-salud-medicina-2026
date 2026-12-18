@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas – Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./04-calidad-metodologica-traslacion-clinica.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-radiogenomica-delta-aplicaciones-clinicas.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Descifrar-la-Textura-Invisible--Radiómica,-Armonización-y-Biomarcadores-Cuantitativos.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-biologicos-textura-fenotipado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-flujo-tecnico-ingenieria-radiomica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El Flujo Técnico End-to-End y la Ingeniería Radiómica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-estandarizacion-tecnica-armonizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estandarización Técnica y Armonización Multicéntrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-calidad-metodologica-traslacion-clinica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-radiogenomica-delta-aplicaciones-clinicas.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro" id="toc-sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro" class="nav-link active" data-scroll-target="#sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro"><span class="header-section-number">5.1</span> Radio-genómica: la «biopsia virtual» del microambiente y las mutaciones</a>
+  <ul class="collapse">
+  <li><a href="#sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap" id="toc-sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap"><span class="header-section-number">5.1.1</span> Cáncer de pulmón: <code>EGFR</code>, <code>ALK</code> e inmunoterapia (<code>PD-L1</code> y TILs)</a></li>
+  <li><a href="#sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met" id="toc-sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met"><span class="header-section-number">5.1.2</span> Neuro-oncología (Glioblastoma): <code>IDH</code> y metilación del promotor <code>MGMT</code></a></li>
+  </ul></li>
+  <li><a href="#sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum" id="toc-sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum"><span class="header-section-number">5.2</span> Delta-Radiómica: seguir la evolución del tumor bajo tratamiento</a></li>
+  <li><a href="#sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama" id="toc-sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama"><span class="header-section-number">5.3</span> Casos de uso clínico en próstata y mama</a>
+  <ul class="collapse">
+  <li><a href="#sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi" id="toc-sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi"><span class="header-section-number">5.3.1</span> Cáncer de próstata: reclasificación de lesiones equívocas PI-RADS 3</a></li>
+  <li><a href="#sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp" id="toc-sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp"><span class="header-section-number">5.3.2</span> Cáncer de mama: imitadores benignos y respuesta patológica completa</a></li>
+  </ul></li>
+  <li><a href="#sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om" id="toc-sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om" class="nav-link" data-scroll-target="#sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om"><span class="header-section-number">5.4</span> Horizonte hacia la integración multi-ómica</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c04-05-radiogenomica-radio-genomica-delta-radiomica-aplic" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Una vez comprendido cómo se extraen, estandarizan y auditan los biomarcadores cuantitativos, surge la pregunta decisiva para cualquier estudiante de Medicina: <strong>¿en qué escenarios clínicos concretos aporta la radiómica información que cambie el manejo del paciente?</strong> A diferencia de una biopsia invasiva —que obtiene apenas un fragmento milimétrico de un único punto del tumor en un momento aislado—, la imagen médica observa el <strong>tumor completo en tres dimensiones y de forma repetida a lo largo del tiempo</strong> sin pinchar al paciente<span class="citation" data-cites="Aerts2014 Liu2023"><sup><a href="references.html#ref-Aerts2014" role="doc-biblioref">1</a>,<a href="references.html#ref-Liu2023" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro" class="level2 page-columns page-full" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-radio-genomica-biopsia-virtual-micro"><span class="header-section-number">5.1</span> Radio-genómica: la «biopsia virtual» del microambiente y las mutaciones</h2>
+<p>La <strong>radio-genómica</strong> estudia la asociación entre los patrones cuantitativos visibles en la imagen médica (el fenotipo radiológico) y las alteraciones moleculares o inmunológicas del tejido (el genotipo y el transcriptoma)<span class="citation" data-cites="Liu2023"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a></sup></span>. Su meta no es reemplazar la biología molecular cuando se dispone de tejido, sino ofrecer una «biopsia virtual» no invasiva que oriente decisiones cuando biopsiar es arriesgado, cuando el tumor es inaccesible o cuando sospechamos heterogeneidad entre distintas metástasis (véase <a href="#fig-flujo-radiogenomica" class="quarto-xref">Figura&nbsp;<span>5.1</span></a>).</p>
+<div id="fig-flujo-radiogenomica" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flujo-radiogenomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph LR
+    subgraph Imagen_Medica ["Imagen Médica (Fenotipo)"]
+        A[TAC / RM] --&gt; B[Segmentación de ROI]
+        B --&gt; C["Extracción de Características\n(Textura, Forma, Intensidad)"]
+    end
+    subgraph Analisis_Radiomico ["Modelos Computacionales"]
+        C --&gt; D{Firmas Radiómicas}
+        D --&gt;|Entrenamiento/Validación| E[Correlación Genómica]
+    end
+    subgraph Biopsia_Virtual ["Salidas Clínicas (Genotipo)"]
+        E --&gt; F[Estado EGFR / ALK]
+        E --&gt; G[Expresión PD-L1 / TILs]
+        E --&gt; H[Metilación MGMT / IDH]
+    end
+    style Imagen_Medica fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Analisis_Radiomico fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style Biopsia_Virtual fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flujo-radiogenomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.1: Flujo conceptual de la radio-genómica: desde la imagen médica cuantitativa hasta la inferencia de biomarcadores moleculares (biopsia virtual).
+</figcaption>
+</figure>
+</div>
+<section id="sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-cancer-pulmon-egfr-alk-e-inmunoterap"><span class="header-section-number">5.1.1</span> Cáncer de pulmón: <code>EGFR</code>, <code>ALK</code> e inmunoterapia (<code>PD-L1</code> y TILs)</h3>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Los modelos radiómicos predicen probabilidades, no sustituyen la confirmación molecular
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Verificar siempre el resultado de la firma radiómica frente al ensayo molecular estándar (NGS o PCR) antes de iniciar una terapia dirigida. Un falso negativo radiómico puede privar al paciente de un tratamiento altamente eficaz, y un falso positivo puede exponerle a toxicidad indeseada sin beneficio real.</p>
+</div>
+</div>
+<p>En el adenocarcinoma pulmonar, identificar mutaciones accionables como <strong><code>EGFR</code></strong> o reordenamientos <strong><code>ALK</code></strong> determina si el paciente puede recibir terapias dirigidas orales altamente eficaces. Diversos estudios demuestran que los tumores con mutación <code>EGFR</code> tienden a mostrar patrones texturales distintivos en TC (como componentes en vidrio deslustrado mezclados con áreas sólidas y menor heterogeneidad necrótica central en estadios tempranos), capturados por firmas radiómicas que complementan la sospecha clínica antes o cuando falta muestra genética suficiente<span class="citation" data-cites="Mei2018 Liu2023"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Mei2018" role="doc-biblioref">3</a></sup></span>.</p>
+<p>En paralelo, la revolución de la <strong>inmunoterapia</strong> (inhibidores de puntos de control inmunitario como anti-PD-1 / anti-PD-L1) exige saber si el microambiente tumoral está «inflamado» —es decir, infiltrado por <strong>linfocitos T citotóxicos (TILs, especialmente células <code>CD8+</code>)</strong>— o si es un «desierto inmunitario» que apenas responderá al fármaco. La radiómica permite inferir de forma no invasiva patrones de textura asociados tanto con la densidad de infiltrado inmunitario (linfocitos y macrófagos asociados al tumor) como con la expresión de <strong><code>PD-L1</code></strong>, ayudando a estratificar qué pacientes obtendrán mayor beneficio de la inmunoterapia<span class="citation" data-cites="Liu2023 Li2022"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Li2022" role="doc-biblioref">4</a></sup></span>.</p>
+</section>
+<section id="sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met"><span class="header-section-number">5.1.2</span> Neuro-oncología (Glioblastoma): <code>IDH</code> y metilación del promotor <code>MGMT</code></h3>
+<p>En los gliomas difusos y el glioblastoma, dos marcadores moleculares gobiernan el pronóstico y el tratamiento desde la clasificación moderna de la OMS:</p>
+<ul>
+<li><strong>Estado mutacional de <code>IDH</code> (<em>isocitrato deshidrogenasa</em>):</strong> en bioquímica celular, la mutación de <code>IDH</code> produce un oncometabolito (2-hidroxiglutarato) que altera la epigenética y frena en parte la angiogénesis explosiva frente al glioblastoma <code>IDH</code> <em>wild-type</em>. En RM multiparamétrica, los gliomas <code>IDH</code>-mutados suelen exhibir bordes mejor definidos, menor realce anular necrótico y patrones texturales más uniformes, lo que permite estimar el estado <code>IDH</code> de forma no invasiva antes de la resección quirúrgica<span class="citation" data-cites="Liu2023 Kocher2020"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Kocher2020" role="doc-biblioref">5</a></sup></span>.</li>
+<li><strong>Metilación del promotor <code>MGMT</code>:</strong> la enzima MGMT repara el daño causado por la quimioterapia con temozolomida en el ADN tumoral; cuando su promotor está metilado (silenciado), la célula tumoral no puede reparar ese daño y responde mejor al fármaco. Los modelos radiómicos sobre RM preoperatoria extraen diferencias sutiles de textura en el componente realzante y en el edema peritumoral que ayudan a predecir la metilación de <code>MGMT</code> y la supervivencia global<span class="citation" data-cites="Sasaki2019 Li2022"><sup><a href="references.html#ref-Li2022" role="doc-biblioref">4</a>,<a href="references.html#ref-Sasaki2019" role="doc-biblioref">6</a></sup></span>.</li>
+</ul>
+</section>
+</section>
+<section id="sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum" class="level2 page-columns page-full" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum"><span class="header-section-number">5.2</span> Delta-Radiómica: seguir la evolución del tumor bajo tratamiento</h2>
+<p>Mientras que la radiómica clásica toma una «foto fija» antes de empezar la terapia, la <strong>delta-radiómica</strong> (<span class="math inline">\(\Delta\)</span>-radiómica) mide <strong>cómo cambia la textura del mismo tumor entre dos o más momentos del tratamiento</strong> (por ejemplo, antes y durante las primeras semanas de radioterapia, o tras inmunoterapia)<span class="citation" data-cites="Kocher2020 Kocak2025"><sup><a href="references.html#ref-Kocher2020" role="doc-biblioref">5</a>,<a href="references.html#ref-Kocak2025" role="doc-biblioref">7</a></sup></span>:</p>
+<p><span class="math display">\[
+\Delta F_{\text{rel}} = \frac{F(t_1) - F(t_0)}{F(t_0)}
+\]</span></p>
+<p>donde <span class="math inline">\(F(t_0)\)</span> es una característica radiómica basal y <span class="math inline">\(F(t_1)\)</span> es esa misma característica medida tras iniciar la terapia (idealmente tras comprobar estabilidad longitudinal y armonización entre escáneres). Su valor clínico brilla al resolver uno de los dilemas más angustiosos de la oncología moderna: <strong>distinguir la pseudoprogresión o radionecrosis de la recidiva tumoral real</strong>.</p>
+<p>Cuando un paciente con <strong>glioblastoma</strong> tratado con radioquimioterapia o un paciente con <strong>cáncer de pulmón</strong> tratado con radioterapia estereotáxica corporal (<strong>SBRT</strong>) presenta un aparente aumento del tamaño o del realce con contraste en el control de imagen, el ojo clínico suele dudar entre dos escenarios opuestos:</p>
+<ul>
+<li><strong>Pseudoprogresión / Radionecrosis:</strong> inflamación intensa, respuesta inmunitaria eficaz o daño vascular benigno inducido por la radiación; requiere mantener la calma y tratamiento sintomático, evitando cambiar erróneamente de línea terapéutica o reintervenir sin necesidad.</li>
+<li><strong>Recidiva o progresión tumoral real:</strong> células neoplásicas activas que vuelven a proliferar y exigen cambiar de estrategia terapéutica de inmediato.</li>
+</ul>
+<p>Al analizar los cambios seriados de textura en RM multiparamétrica o TC —donde la proliferación celular densa altera la entropía, el contraste local y la heterogeneidad espacial de forma distinta a la necrosis inflamatoria—, la delta-radiómica mejora de manera significativa la diferenciación entre radionecrosis y progresión real respecto a la medición simple del diámetro<span class="citation" data-cites="Kocak2025 Kocher2020"><sup><a href="references.html#ref-Kocher2020" role="doc-biblioref">5</a>,<a href="references.html#ref-Kocak2025" role="doc-biblioref">7</a></sup></span> (véase <a href="#fig-delta-radiomica-flujo" class="quarto-xref">Figura&nbsp;<span>5.2</span></a>).</p>
+<div id="fig-delta-radiomica-flujo" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-delta-radiomica-flujo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    A[Escaneo basal t0] --&gt; B[Extracción de características F t0]
+    C[Escaneo de seguimiento t1] --&gt; D[Extracción de características F t1]
+    B &amp; D --&gt; E[Armonización de escáneres y protocolos]
+    E --&gt; F["Cálculo de ΔF_rel = (F t1 - F t0) / F t0"]
+    F --&gt; G{Análisis de cambios texturales}
+    G --&gt;|Cambios compatibles con inflamación/necrosis| H[Pseudoprogresión / Radionecrosis]
+    G --&gt;|Cambios compatibles con proliferación celular| I[Recidiva o progresión tumoral real]
+    H --&gt; J[Mantener tratamiento y vigilancia]
+    I --&gt; K[Cambiar estrategia terapéutica]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-delta-radiomica-flujo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.2: Flujo de trabajo de la delta-radiómica para la diferenciación entre pseudoprogresión/radionecrosis y progresión tumoral real.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Armonización obligatoria entre escáneres antes de calcular Δ-radiómica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Asegurar que los escáneres, protocolos y parámetros de adquisición sean comparables entre <span class="math inline">\(t_0\)</span> y <span class="math inline">\(t_1\)</span>. Las variaciones de hardware y secuencia introducen deriva no biológica que puede falsear la detección de cambios texturales y llevar a una reclasificación errónea entre radionecrosis y progresión tumoral.</p>
+</div>
+</div>
+</section>
+<section id="sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama" class="level2 page-columns page-full" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-casos-uso-clinico-prostata-mama"><span class="header-section-number">5.3</span> Casos de uso clínico en próstata y mama</h2>
+<p>Dos órganos en los que la biopsia repetida o la sobretratamiento tienen un impacto directo en la calidad de vida ilustran el potencial práctico de la radiómica:</p>
+<section id="sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi" class="level3 page-columns page-full" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-cancer-prostata-reclasificacion-lesi"><span class="header-section-number">5.3.1</span> Cáncer de próstata: reclasificación de lesiones equívocas PI-RADS 3</h3>
+<p>En la resonancia magnética multiparamétrica o biparamétrica de próstata, el sistema <strong>PI-RADS v2.1</strong> clasifica las lesiones del <span class="math inline">\(1\)</span> al <span class="math inline">\(5\)</span>. Mientras que las categorías <span class="math inline">\(1\)</span>–<span class="math inline">\(2\)</span> sugieren benignidad y las <span class="math inline">\(4\)</span>–<span class="math inline">\(5\)</span> indican alta sospecha de cáncer clínicamente significativo, la categoría <strong>PI-RADS 3 representa una «zona gris» indeterminada</strong>: muchos varones con PI-RADS 3 se someten a biopsias prostáticas invasivas —con riesgo de infección, sangrado y ansiedad— que finalmente resultan negativas o detectan tumores indolentes. La radiómica aplicada sobre las secuencias T2 y difusión (ADC) dentro de la lesión PI-RADS 3 cuantifica la microarquitectura glandular y la restricción celular para <strong>reclasificar qué lesiones equívocas albergan realmente cáncer significativo</strong> (grado ISUP <span class="math inline">\(\ge 2\)</span>) y cuáles pueden vigilarse sin biopsia inmediata<span class="citation" data-cites="Li2021 Hua2026"><sup><a href="references.html#ref-Li2021" role="doc-biblioref">8</a>,<a href="references.html#ref-Hua2026" role="doc-biblioref">9</a></sup></span> (véase <a href="#fig-flujo-decision-prostata-pirads3" class="quarto-xref">Figura&nbsp;<span>5.3</span></a>).</p>
+<div id="fig-flujo-decision-prostata-pirads3" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flujo-decision-prostata-pirads3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    A[Paciente con Lesión PI-RADS 3] --&gt; B[RM Multiparamétrica: T2 y Difusión/ADC]
+    B --&gt; C[Análisis Radiómico: Microarquitectura y Restricción Celular]
+    C --&gt; D{Reclasificación del Riesgo}
+    D --&gt;|Alta Probabilidad| E["Cáncer Significativo (ISUP ≥ 2)"]
+    D --&gt;|Baja Probabilidad| F[Lesión Indolente/Benigna]
+    E --&gt; G[Biopsia Prostática Guiada]
+    F --&gt; H["Vigilancia Activa (Evitar Biopsia Invasiva)"]
+    style A fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style D fill:#fff2cc,stroke:#d6b656,stroke-width:2px
+    style E fill:#f8cecc,stroke:#b85450,stroke-width:2px
+    style F fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+    style G fill:#f8cecc,stroke:#b85450,stroke-width:2px
+    style H fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flujo-decision-prostata-pirads3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.3: Flujo de decisión clínica asistido por radiómica para la reclasificación de lesiones equívocas PI-RADS 3 en RM de próstata.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-cancer-mama-imitadores-benignos-resp"><span class="header-section-number">5.3.2</span> Cáncer de mama: imitadores benignos y respuesta patológica completa</h3>
+<p>En la mama, lesiones benignas como los fibroadenomas complejos o cambios fibroquísticos focales pueden imitar carcinomas en RM dinámica con contraste, provocando biopsias innecesarias. Además, en pacientes con carcinoma de mama localmente avanzado que reciben <strong>quimioterapia neoadyuvante</strong> (antes de la cirugía), saber con antelación quién alcanzará una <strong>respuesta patológica completa (pCR)</strong> —desaparición total de tumor infiltrante viable en la pieza quirúrgica— permite personalizar la intensidad quirúrgica y evitar toxicidad inútil. Modelos multicéntricos que combinan características texturales intratumorales y de la región peritumoral inmediata en RM multiparamétrica basal y de seguimiento precoz han mostrado capacidad predictiva sólida de la pCR frente a modelos puramente clínicos<span class="citation" data-cites="Liu2019a Flaiban2025"><sup><a href="references.html#ref-Liu2019a" role="doc-biblioref">10</a>,<a href="references.html#ref-Flaiban2025" role="doc-biblioref">11</a></sup></span>.</p>
+<div id="tbl-aplicaciones-clinicas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aplicaciones-clinicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;5.1: Síntesis de aplicaciones clínicas representativas de la radio-genómica y la delta-radiómica en oncología
+</figcaption>
+<div aria-describedby="tbl-aplicaciones-clinicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dominio clínico</th>
+<th style="text-align: left;">Modalidad principal</th>
+<th style="text-align: left;">Pregunta clínica que resuelve</th>
+<th style="text-align: left;">Ejemplo de aporte radiómico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pulmón (<code>EGFR</code>, <code>PD-L1</code>/TILs)</strong></td>
+<td style="text-align: left;">TC torácica</td>
+<td style="text-align: left;">¿Qué perfil molecular/inmunitario predomina sin biopsia repetida?</td>
+<td style="text-align: left;">Diferenciación no invasiva de <code>EGFR</code> y estimación de infiltrado linfocitario <code>CD8+</code><span class="citation" data-cites="Mei2018 Liu2023"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Mei2018" role="doc-biblioref">3</a></sup></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Glioblastoma (<code>IDH</code>, <code>MGMT</code>, AI-RANO)</strong></td>
+<td style="text-align: left;">RM multiparamétrica</td>
+<td style="text-align: left;">¿Mutación <code>IDH</code> / metilación <code>MGMT</code>? ¿Radionecrosis o recidiva?</td>
+<td style="text-align: left;">Clasificación molecular basal y delta-radiómica longitudinal post-tratamiento<span class="citation" data-cites="Sasaki2019 Kocak2025"><sup><a href="references.html#ref-Sasaki2019" role="doc-biblioref">6</a>,<a href="references.html#ref-Kocak2025" role="doc-biblioref">7</a></sup></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Próstata (PI-RADS 3)</strong></td>
+<td style="text-align: left;">RM T2 + difusión (ADC)</td>
+<td style="text-align: left;">¿Biopsiar o vigilar una lesión indeterminada PI-RADS 3?</td>
+<td style="text-align: left;">Reducción de biopsias innecesarias discriminando tumores ISUP <span class="math inline">\(\ge 2\)</span><span class="citation" data-cites="Li2021 Hua2026"><sup><a href="references.html#ref-Li2021" role="doc-biblioref">8</a>,<a href="references.html#ref-Hua2026" role="doc-biblioref">9</a></sup></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Mama (neoadyuvancia)</strong></td>
+<td style="text-align: left;">RM dinámica con contraste</td>
+<td style="text-align: left;">¿Alcanzará respuesta patológica completa (pCR) tras quimioterapia?</td>
+<td style="text-align: left;">Predicción precoz combinando textura intratumoral y anillo peritumoral<span class="citation" data-cites="Liu2019a Flaiban2025"><sup><a href="references.html#ref-Liu2019a" role="doc-biblioref">10</a>,<a href="references.html#ref-Flaiban2025" role="doc-biblioref">11</a></sup></span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om" class="level2 page-columns page-full" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-c04-05-radiogenomica-horizonte-hacia-integracion-multi-om"><span class="header-section-number">5.4</span> Horizonte hacia la integración multi-ómica</h2>
+<p>Ninguna prueba aislada contiene toda la verdad de una enfermedad tan compleja como el cáncer. El futuro cercano de la oncología computacional avanza hacia la <strong>integración multi-ómica</strong>, uniendo datos generados a distintas escalas espaciales y moleculares<span class="citation" data-cites="Flaiban2025 Liu2023"><sup><a href="references.html#ref-Liu2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Flaiban2025" role="doc-biblioref">11</a></sup></span>:</p>
+<ul>
+<li><strong>Radiómica (escala macroscópica del órgano y hábitats):</strong> fotografía tridimensional completa del tumor primario, las metástasis y el estroma peritumoral en cada visita.</li>
+<li><strong>Patómica (<em>Pathomics</em>, escala microscópica celular):</strong> cuantificación automatizada de morfología nuclear, mitosis y arquitectura del estroma sobre láminas histológicas digitalizadas (<em>Whole Slide Imaging</em>).</li>
+<li><strong>Genómica y biopsia líquida (<em>ctDNA</em>):</strong> secuenciación de mutaciones en tejido y seguimiento dinámico del ADN tumoral circulante en sangre periférica.</li>
+<li><strong>Datos clínicos longitudinales:</strong> edad, comorbilidades, función orgánica y tratamientos previos.</li>
+</ul>
+<p>Al fusionar estas cuatro fuentes mediante modelos multimodales bien calibrados y auditados, el médico dispondrá de un retrato biológico coherente desde el gen hasta el vóxel, manteniendo siempre la validación clínica prospectiva y la decisión humana en el centro del cuidado del paciente<span class="citation" data-cites="Flaiban2025 Pozzi2026"><sup><a href="references.html#ref-Flaiban2025" role="doc-biblioref">11</a>,<a href="references.html#ref-Pozzi2026" role="doc-biblioref">12</a></sup></span> (véase <a href="#fig-integracion-multiomica" class="quarto-xref">Figura&nbsp;<span>5.4</span></a>).</p>
+<div id="fig-integracion-multiomica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-integracion-multiomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-integracion-multiomica.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-integracion-multiomica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.4: Integración multi-ómica en oncología computacional: fusión de radiómica, patómica, genómica/ctDNA y datos clínicos longitudinales en un modelo multimodal para construir un retrato biológico coherente desde el gen hasta el vóxel.
+</figcaption>
+</figure>
+</div>
+
+
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Validación prospectiva como condición regulatoria para la integración multi-ómica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los modelos multi-ómicos que aspiren a uso clínico requieren ensayos prospectivos y cumplimiento del marco MDR / FDA SaMD. La fusión de radiómica, patómica, genómica y datos clínicos multiplica el espacio de sobreajuste; sin validación externa independiente, el riesgo de decisiones automatizadas erróneas crece de forma no lineal.</p>
+</div>
+</div></div><div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Aerts2014" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Aerts HJWL, Velazquez ER, Leijenaar RTH, et&nbsp;al. Decoding tumour phenotype by noninvasive imaging using a quantitative radiomics approach. <em>Nature Communications</em>. 2014;5(1). doi:<a href="https://doi.org/10.1038/ncomms5006">10.1038/ncomms5006</a></div>
+</div>
+<div id="ref-Liu2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Liu Z, Duan T, Zhang Y, et&nbsp;al. Radiogenomics: a key component of precision cancer medicine. <em>British Journal of Cancer</em>. 2023;129(5):741-753. doi:<a href="https://doi.org/10.1038/s41416-023-02317-8">10.1038/s41416-023-02317-8</a></div>
+</div>
+<div id="ref-Mei2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Mei D, Luo Y, Wang Y, Gong J. CT texture analysis of lung adenocarcinoma: can Radiomic features be surrogate biomarkers for EGFR mutation statuses. <em>Cancer Imaging</em>. 2018;18(1). doi:<a href="https://doi.org/10.1186/s40644-018-0184-2">10.1186/s40644-018-0184-2</a></div>
+</div>
+<div id="ref-Li2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Li G, Li L, Li Y, et&nbsp;al. An MRI radiomics approach to predict survival and tumour-infiltrating macrophages in gliomas. <em>Brain</em>. 2022;145(3):1151-1161. doi:<a href="https://doi.org/10.1093/brain/awab340">10.1093/brain/awab340</a></div>
+</div>
+<div id="ref-Kocher2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Kocher M, Ruge MI, Galldiks N, Lohmann P. Applications of radiomics and machine learning for radiotherapy of malignant brain tumors. <em>Strahlentherapie und Onkologie</em>. 2020;196(10):856-867. doi:<a href="https://doi.org/10.1007/s00066-020-01626-8">10.1007/s00066-020-01626-8</a></div>
+</div>
+<div id="ref-Sasaki2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Sasaki T, Kinoshita M, Fujita K, et&nbsp;al. Radiomics and MGMT promoter methylation for prognostication of newly diagnosed glioblastoma. <em>Scientific Reports</em>. 2019;9(1). doi:<a href="https://doi.org/10.1038/s41598-019-50849-y">10.1038/s41598-019-50849-y</a></div>
+</div>
+<div id="ref-Kocak2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Kocak B, Mese I, Ates Kus E. Radiomics for differentiating radiation-induced brain injury from recurrence in gliomas: systematic review, meta-analysis, and methodological quality evaluation using METRICS and RQS. <em>European Radiology</em>. 2025;35(8):4490-4505. doi:<a href="https://doi.org/10.1007/s00330-025-11401-x">10.1007/s00330-025-11401-x</a></div>
+</div>
+<div id="ref-Li2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Li M, Yang L, Yue Y, Xu J, Huang C, Song B. Use of Radiomics to Improve Diagnostic Performance of PI-RADS v2.1 in Prostate Cancer. <em>Frontiers in Oncology</em>. 2021;10. doi:<a href="https://doi.org/10.3389/fonc.2020.631831">10.3389/fonc.2020.631831</a></div>
+</div>
+<div id="ref-Hua2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Hua X, Liang J, Wang J. Biparametric MRI radiomics for the preoperative prediction of ISUP grade group in prostate cancer: incremental value over clinical and PI-RADS baselines. <em>Frontiers in Oncology</em>. 2026;16. doi:<a href="https://doi.org/10.3389/fonc.2026.1975317">10.3389/fonc.2026.1975317</a></div>
+</div>
+<div id="ref-Liu2019a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Liu Z, Li Z, Qu J, et&nbsp;al. Radiomics of Multiparametric MRI for Pretreatment Prediction of Pathologic Complete Response to Neoadjuvant Chemotherapy in Breast Cancer: A Multicenter Study. <em>Clinical Cancer Research</em>. 2019;25(12):3538-3547. doi:<a href="https://doi.org/10.1158/1078-0432.ccr-18-3190">10.1158/1078-0432.ccr-18-3190</a></div>
+</div>
+<div id="ref-Flaiban2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Flaiban E, Orhan K, Gonçalves BC, Lopes SLP de C, Costa ALF. Radiomics in Action: Multimodal Synergies for Imaging Biomarkers. <em>Bioengineering</em>. 2025;12(11):1139. doi:<a href="https://doi.org/10.3390/bioengineering12111139">10.3390/bioengineering12111139</a></div>
+</div>
+<div id="ref-Pozzi2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Pozzi J, D’Argenzio J, Carriero S, et&nbsp;al. Why Radiomics Rarely Reaches the Clinic: Reproducibility, Validation, and Evidence Gap—A Critical Narrative Review. <em>Diagnostics</em>. 2026;16(14):2266. doi:<a href="https://doi.org/10.3390/diagnostics16142266">10.3390/diagnostics16142266</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./04-calidad-metodologica-traslacion-clinica.html" class="pagination-link" aria-label="Calidad Metodológica, Guías de Reporte y Traslación Clínica">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Síntesis Integradora para Futuros Médicos">
+        <span class="nav-page-text">Síntesis Integradora para Futuros Médicos</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

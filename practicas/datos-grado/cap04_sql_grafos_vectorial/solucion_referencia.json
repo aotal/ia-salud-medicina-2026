@@ -1,0 +1,19 @@
+{
+  "sql_acid": {
+    "prescripciones_validas": 1,
+    "bloqueo_clave_foranea_acid": true
+  },
+  "tripletas_metformina": [
+    [
+      "Metformina",
+      "trata",
+      "Diabetes tipo 2"
+    ],
+    [
+      "Metformina",
+      "contraindicada_en",
+      "Insuficiencia renal grave"
+    ]
+  ],
+  "similitud_coseno_neumonia": 0.997
+}

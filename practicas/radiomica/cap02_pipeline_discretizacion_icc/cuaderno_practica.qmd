@@ -1,0 +1,64 @@
+---
+title: "Práctica 2: Discretización, Estabilidad Inter-Observador (ICC) y Redundancia"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo afecta la discretización por ancho fijo (*Fixed Bin Width*, FBW) a una escala física en Unidades Hounsfield (`@sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt`).
+2. Cómo se cuantifica la estabilidad de un biomarcador frente a tres médicos distintos que delinean el tumor usando el **Coeficiente de Correlación Intraclase `ICC(2,1)`** (`@sec-c02-02-flujo-seleccion-caracteristicas-control-so`).
+3. Cómo detectar rasgos **redundantes con el volumen tumoral** para evitar la maldición de la dimensionalidad ($p \gg n$).
+
+# Preguntas Conceptuales (Nivel 1.º de Grado en Medicina)
+
+1. **Elección de discretización:** Trabajáis con una cohorte de TC torácica en Unidades Hounsfield calibradas. ¿Por qué suele preferirse *Fixed Bin Width* (p. ej. ancho de $25\text{ HU}$) frente a *Fixed Bin Count* (dividir siempre en $64$ cajones)?
+2. **Umbral ICC:** Un descriptor `A` obtiene $\text{ICC}(2,1) = 0{,}95$ entre tres observadores, mientras que el descriptor `B` obtiene $\text{ICC}(2,1) = 0{,}21$. ¿Cuál debéis descartar antes de entrenar el modelo LASSO y por qué?
+3. **Confusión por volumen:** El área superficial presenta una correlación $r = 0{,}99$ con el volumen tumoral, mientras que la entropía GLCM muestra $r = -0{,}21$. ¿Cuál aporta información textural independiente del tamaño?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Porque en TC los valores HU tienen significado físico absoluto: con ancho fijo, cada intervalo equivale siempre a $25\text{ HU}$ en todos los pacientes; en cambio, el conteo fijo estira el rango de lesiones muy homogéneas y amplifica el ruido.
+2. Hay que descartar el descriptor `B`, porque un $\text{ICC} < 0{,}75$ indica que su valor depende más de pequeñas variaciones al dibujar el contorno que de la biología del tumor.
+3. La entropía GLCM ($r = -0{,}21$), ya que el área superficial ($r = 0{,}99$) prácticamente repite la información del volumen tumoral.
+:::
+
+# Mini-Laboratorio Guiado en Python
+
+Trabajamos sobre la cohorte sintética `datos_estabilidad_icc_sinteticos.csv` (`40` lesiones medidas por `3` observadores, semilla `SEED = 42`, cero PHI real). Completad `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1`:** discretizad el vector `voxeles_tc` con ancho fijo de $25\text{ HU}$.
+- **`# TODO 2`:** calculad la correlación de Pearson entre `glcm_entropia_obs1` y `volumen_cm3`.
+- **`# TODO 3`:** contrastad los valores `ICC(2,1)` e `ICC(3,1)` obtenidos con `biostats_suite.py icc`:
+
+```bash
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/biostats-figure-lab/scripts/biostats_suite.py icc \
+  --csv datos_estabilidad_icc_sinteticos.csv --cols glcm_entropia_obs1 glcm_entropia_obs2 glcm_entropia_obs3
+```
+
+![Comparación determinista de estabilidad inter-observador ICC(2,1) y detección de redundancia frente al volumen tumoral.](fig_icc_estabilidad_cap02.png){#fig-cap02-ref}
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_referencia.json`)
+
+Resultados calculados con `biostats_suite.py`:
+
+- **Niveles discretos FBW ($25\text{ HU}$):** `[1, 2, 3, 4, 5, 6]`
+- **`glcm_entropia` (estable):** `ICC(2,1) = 0.95503`, `ICC(3,1) = 0.95419` (IC 95 %: `[0.92418, 0.97389]`)
+- **`log_curtosis` (inestable):** `ICC(2,1) = 0.20804`, `ICC(3,1) = 0.23439` (IC 95 %: `[0.04314, 0.44558]`)
+- **Correlación con el volumen:** `r(entropía, volumen) = -0.2067` frente a `r(área superficial, volumen) = 0.9925`.
+:::

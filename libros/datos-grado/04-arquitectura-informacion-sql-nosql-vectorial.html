@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial – Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-preprocesamiento-ingenieria-caracteristicas-sinteticos.html" rel="next">
+<link href="./03-etica-ley-privacidad-registros.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-arquitectura-informacion-sql-nosql-vectorial.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Auscultar-el-Dato-Clínico--Arquitectura,-Gobernanza-e-Ingeniería-del-Dato-en-Salud.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-ecosistema-gobernanza-dato-salud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-arquitectura-ontologia-datos-clinicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-etica-ley-privacidad-registros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley, Privacidad y Registros Sanitarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-arquitectura-informacion-sql-nosql-vectorial.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-preprocesamiento-ingenieria-caracteristicas-sinteticos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-anotacion-datos-factor-humano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">La Anotación de Datos y el Factor Humano</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade" id="toc-sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade" class="nav-link active" data-scroll-target="#sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade"><span class="header-section-number">4.1</span> El fundamento relacional (SQL) y las propiedades ACID en la seguridad del paciente</a></li>
+  <li><a href="#sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad" id="toc-sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad" class="nav-link" data-scroll-target="#sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad"><span class="header-section-number">4.2</span> Bases de datos NoSQL: variedad y velocidad clínica</a></li>
+  <li><a href="#sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg" id="toc-sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg" class="nav-link" data-scroll-target="#sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg"><span class="header-section-number">4.3</span> Grafos de conocimiento biomédicos: navegando relaciones complejas</a></li>
+  <li><a href="#sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion" id="toc-sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion" class="nav-link" data-scroll-target="#sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion"><span class="header-section-number">4.4</span> Bases de datos vectoriales e indexación aproximada (ANN / HNSW)</a></li>
+  <li><a href="#sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu" id="toc-sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu" class="nav-link" data-scroll-target="#sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu"><span class="header-section-number">4.5</span> Integración de estándares: del DICOM al recurso FHIR por flujo de eventos</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c05-04-arquitectura-arquitectura-informacion-sql-nosql-g" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Si alguna vez habéis ordenado vuestros apuntes de primero de Medicina, sabéis que no guardáis todo de la misma manera: las fechas de exámenes caben en una tabla de calendario, los esquemas metabólicos necesitan flechas que conecten moléculas entre sí, y las notas rápidas del laboratorio se apilan por orden de llegada. En la informática hospitalaria sucede exactamente lo mismo: <strong>no existe una única base de datos universal</strong> que sirva igual de bien para registrar una prescripción de urgencias, almacenar millones de electrocardiogramas continuos y explorar relaciones entre genes y fármacos<span class="citation" data-cites="Mollaie2026 Kondylakis2023"><sup><a href="references.html#ref-Mollaie2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Kondylakis2023" role="doc-biblioref">2</a></sup></span>. Comprender qué motor de almacenamiento corresponde a cada necesidad clínica evita cuellos de botella y fallos de seguridad.</p>
+<section id="sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade" class="level2 page-columns page-full" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-c05-04-arquitectura-fundamento-relacional-sql-propiedade"><span class="header-section-number">4.1</span> El fundamento relacional (SQL) y las propiedades ACID en la seguridad del paciente</h2>
+<p>Las <strong>bases de datos relacionales (SQL, <em>Structured Query Language</em>)</strong> llevan décadas sosteniendo los sistemas administrativos y clínicos centrales del hospital. Su estructura intuitiva se parece a un juego de hojas de cálculo conectadas entre sí mediante códigos clave (véase <a href="#fig-acid-transactions" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>):</p>
+<div id="fig-acid-transactions" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-acid-transactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A[Inicio de transacción] --&gt; B[Atomicidad: todo o nada]
+    B --&gt; C[Consistencia: reglas clínicas]
+    C --&gt; D[Aislamiento: operaciones concurrentes]
+    D --&gt; E[Durabilidad: datos permanentes]
+    E --&gt; F[Confirmación de transacción]
+
+    classDef propiedades fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef transaccion fill:#cce,stroke:#333,stroke-width:2px;
+
+    class B,C,D,E propiedades
+    class A,F transaccion
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-acid-transactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Representación visual de las propiedades ACID (Atomicidad, Consistencia, Aislamiento, Durabilidad) en una transacción de base de datos SQL para la gestión de datos clínicos.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li>Una tabla <code>Pacientes</code> guarda una fila por persona con su <strong>clave primaria</strong> única (<code>PatientID</code>, nombre, fecha de nacimiento).</li>
+<li>Otra tabla <code>Analiticas</code> guarda cada determinación y apunta al paciente correspondiente mediante la <strong>clave foránea</strong> <code>PatientID</code>, evitando repetir todos los datos personales en cada extracción sanguínea.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito previo: Configuración de transacciones ACID en bases clínicas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de implementar cualquier base de datos relacional en un entorno clínico, verificar que el motor soporte transacciones ACID y que estén activadas en todas las operaciones que afecten la seguridad del paciente (prescripciones, diagnósticos, historias clínicas).</p>
+</div>
+</div>
+<p>La mayor fortaleza de SQL para la seguridad del paciente son las cuatro propiedades <strong>ACID</strong>, que podemos ilustrar con el registro de una prescripción farmacológica en planta:</p>
+<ol type="1">
+<li><strong>Atomicidad (<em>Atomicity</em> — todo o nada):</strong> si al registrar una orden médica que descuenta un vial de farmacia y anota la administración en enfermería se corta la electricidad a mitad del proceso, la base de datos deshace toda la operación. Jamás queda el vial descontado sin quedar registrada la orden.</li>
+<li><strong>Consistencia (<em>Consistency</em>):</strong> ninguna operación puede romper las reglas clínicas definidas en el esquema; por ejemplo, es imposible guardar una analítica asignada a un <code>PatientID</code> inexistente o una edad negativa.</li>
+<li><strong>Aislamiento (<em>Isolation</em>):</strong> si dos médicos modifican o consultan simultáneamente la pauta del mismo paciente desde ordenadores distintos, sus operaciones se ordenan sin mezclarse a medias ni pisarse.</li>
+<li><strong>Durabilidad (<em>Durability</em>):</strong> una vez confirmada la transacción, el dato queda grabado de forma permanente incluso si el servidor se reinicia un segundo después.</li>
+</ol>
+</section>
+<section id="sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad" class="level2 page-columns page-full" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-c05-04-arquitectura-bases-datos-nosql-variedad-velocidad"><span class="header-section-number">4.2</span> Bases de datos NoSQL: variedad y velocidad clínica</h2>
+<p>Véase <a href="#fig-bases-nosql" class="quarto-xref">Figura&nbsp;<span>4.3</span></a> (véase <a href="#fig-vid-nosql-databases-explained-cap-theore" class="quarto-xref">Figura&nbsp;<span>4.2</span></a>).</p>
+<div id="fig-vid-nosql-databases-explained-cap-theore" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-nosql-databases-explained-cap-theore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/6lWTPZBgT28" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-nosql-databases-explained-cap-theore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Explicación detallada de bases de datos NoSQL, incluyendo MongoDB, CAP Theorem y sharding, ideal para entender su aplicación en datos clínicos flexibles y dinámicos.
+</figcaption>
+</figure>
+</div>
+<div id="fig-bases-nosql" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-bases-nosql-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-bases-nosql.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bases-nosql-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.3: Comparación de los tipos de bases de datos NoSQL (documentos, clave-valor, columnas anchas) con sus casos de uso clínicos. (Fuente: Branddiaries429, CC BY 4.0)
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de incoherencia en bases NoSQL sin esquema
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En bases de documentos o clave-valor, la falta de esquema estricto puede permitir la inserción de datos clínicos incompletos o mal formateados. Activar validaciones de entrada y controles de calidad para evitar errores en diagnósticos o alertas críticas.</p>
+</div>
+</div>
+<p>Cuando entran en juego formularios médicos muy cambiantes, millones de registros por segundo procedentes de monitores o caché instantánea de sesiones clínicas, las tablas rígidas de SQL pierden agilidad. Para resolverlo nacieron las bases de datos <strong>NoSQL (<em>Not Only SQL</em>)</strong>, divididas en tres familias principales según su modelo de almacenamiento:</p>
+<ul>
+<li><strong>Bases de documentos (ej. MongoDB):</strong> guardan cada registro como un documento flexible en formato tipo JSON, muy similar a una ficha clínica con apartados anidados. Son ideales para almacenar recursos <strong>HL7 FHIR</strong> o cuestionarios médicos donde un paciente cardiológico tiene campos muy distintos a los de un paciente dermatológico, sin dejar miles de columnas vacías.</li>
+<li><strong>Bases clave-valor en memoria (ej. Redis):</strong> funcionan como una libreta de notas ultrarrápida donde cada etiqueta apunta directamente a un valor en memoria RAM. Se usan para almacenar sesiones activas de usuarios, colas de tareas urgentes o paneles en tiempo real con tiempos de respuesta inferiores al milisegundo.</li>
+<li><strong>Bases de columnas anchas (ej. Cassandra):</strong> están diseñadas para escribir enormes volúmenes de series temporales repartidas entre muchos servidores a la vez. Resultan idóneas para ingestar señales continuas de cientos de monitores de cuidados intensivos o sensores portátiles sin saturar un único disco.</li>
+</ul>
+</section>
+<section id="sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg" class="level2 page-columns page-full" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-c05-04-arquitectura-grafos-conocimiento-biomedicos-naveg"><span class="header-section-number">4.3</span> Grafos de conocimiento biomédicos: navegando relaciones complejas</h2>
+<p>Véase <a href="#fig-estructura-tripleta-semantica" class="quarto-xref">Figura&nbsp;<span>4.4</span></a>.</p>
+<div id="fig-estructura-tripleta-semantica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-estructura-tripleta-semantica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-estructura-tripleta-semantica.jpg" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estructura-tripleta-semantica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.4: Representación visual de tripletas semánticas en un grafo de conocimiento biomédico conectando fármacos, enfermedades, genes y riesgos clínicos. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ejemplo de tripleta semántica en investigación clínica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una tripleta típica en un grafo biomédico podría ser: <span class="math inline">\((\text{Aspirina}) \rightarrow (\text{antiagregante}) \rightarrow (\text{Tratamiento de riesgo cardiovascular})\)</span>. Este tipo de relaciones facilita la minería de conocimiento en bases como PrimeKG.</p>
+</div>
+</div></div><p>Muchas preguntas médicas importantes no tratan sobre una lista plana de pacientes, sino sobre <strong>redes de relaciones</strong>: <em>¿qué fármacos bloquean una proteína codificada por un gen alterado en esta enfermedad y qué efecto secundario comparten?</em> Intentar responder esto uniendo diez tablas SQL distintas resulta lento y confuso.</p>
+<p>Las <strong>bases de datos de grafos</strong> (como <strong>Neo4j</strong>) almacenan la información directamente como una red de <strong>nodos</strong> (entidades: un fármaco, un gen, una enfermedad, un síntoma) unidos por <strong>aristas</strong> (relaciones etiquetadas). La unidad básica es la <strong>tripleta semántica</strong>:</p>
+<p><span class="math display">\[
+(\text{Sujeto}) \xrightarrow{\text{Relación}} (\text{Objeto})
+\]</span></p>
+<p>Por ejemplo: <span class="math inline">\((\text{Metformina}) \xrightarrow{\text{trata}} (\text{Diabetes tipo 2})\)</span> o <span class="math inline">\((\text{Ibuprofeno}) \xrightarrow{\text{contraindicado\_en}} (\text{Insuficiencia renal grave})\)</span>. En investigación biomédica destaca <strong>PrimeKG</strong> (<em>Precision Medicine Knowledge Graph</em>)<span class="citation" data-cites="Chandak2023"><sup><a href="references.html#ref-Chandak2023" role="doc-biblioref">3</a></sup></span>, un grafo multimodal público que integra millones de relaciones entre más de 17 000 enfermedades, genes, proteínas, vías metabólicas, fármacos y fenotipos clínicos procedentes de veinte bases científicas de referencia<span class="citation" data-cites="Chandak2023"><sup><a href="references.html#ref-Chandak2023" role="doc-biblioref">3</a></sup></span>.</p>
+</section>
+<section id="sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion" class="level2 page-columns page-full" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-c05-04-arquitectura-bases-datos-vectoriales-e-indexacion"><span class="header-section-number">4.4</span> Bases de datos vectoriales e indexación aproximada (ANN / HNSW)</h2>
+<p>Las bases anteriores buscan coincidencias exactas (<code>PatientID = 4021</code> o relación <code>trata</code>). Pero ¿qué ocurre cuando queremos buscar «informes clínicos cuyo significado se parezca a este caso» o «señales de ECG con morfología similar a esta arritmia» (véase <a href="#fig-bases-datos-vectoriales" class="quarto-xref">Figura&nbsp;<span>4.5</span></a>)?</p>
+<div id="fig-bases-datos-vectoriales" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-bases-datos-vectoriales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-bases-datos-vectoriales.jpg" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bases-datos-vectoriales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.5: Búsqueda aproximada de vecinos más cercanos (ANN/HNSW) sobre un espacio de <em>embeddings</em> clínicos agrupados por patología. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optimización: Uso de modelos preentrenados para embeddings clínicos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para acelerar la generación de embeddings médicos, utilizar modelos preentrenados como BioClinicalBERT o SBERT adaptados a textos clínicos, que reducen el tiempo de entrenamiento y mejoran la calidad de las búsquedas por similitud.</p>
+</div>
+</div></div><p>Para hacerlo, primero se transforma cada registro en un <strong>vector numérico de características (<em>embedding</em>)</strong>, es decir, una lista ordenada de números <span class="math inline">\(\mathbf{v} = (v_1, v_2, \dots, v_d)\)</span> que sitúa cada concepto como un punto en un mapa geométrico multidimensional donde las cosas parecidas caen cerca unas de otras. Medir el parecido entre dos vectores <span class="math inline">\(\mathbf{a}\)</span> y <span class="math inline">\(\mathbf{b}\)</span> suele hacerse mediante la <strong>similitud del coseno</strong>, que mide si dos flechas apuntan en la misma dirección:</p>
+<p><span class="math display">\[
+\operatorname{sim}(\mathbf{a}, \mathbf{b}) = \frac{\sum_{i=1}^{d} a_i b_i}{\sqrt{\sum_{i=1}^{d} a_i^2}\,\sqrt{\sum_{i=1}^{d} b_i^2}}
+\]</span></p>
+<p>Cuando un repositorio guarda millones de vectores, comparar uno contra todos uno por uno sería lentísimo. Las <strong>bases de datos vectoriales</strong> resuelven este problema mediante algoritmos de <strong>búsqueda aproximada de vecinos más cercanos (ANN, <em>Approximate Nearest Neighbors</em>)</strong>, entre los que sobresale <strong>HNSW (<em>Hierarchical Navigable Small World</em>)</strong>. Intuitivamente, HNSW construye una red de carreteras con varios niveles: las capas superiores tienen autopistas largas para cruzar rápido el mapa y caer cerca de la zona adecuada, y las capas inferiores tienen calles locales para encontrar con precisión los vecinos más próximos en milisegundos.</p>
+<p>Entre los motores vectoriales más utilizados destacan <strong>FAISS</strong> (biblioteca de altísima velocidad muy usada en investigación local y GPU), <strong>Milvus</strong> y <strong>Weaviate</strong> (bases distribuidas de código abierto con filtros combinados de metadatos) y <strong>Pinecone</strong> (servicio gestionado en la nube; en datos clínicos con identificadores personales debe vigilarse siempre el cumplimiento RGPD antes de salir del hospital).</p>
+<div class="column-body-outset">
+<div id="tbl-bases-datos-salud" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bases-datos-salud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.1: Comparativa práctica de arquitecturas de bases de datos en salud
+</figcaption>
+<div aria-describedby="tbl-bases-datos-salud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Paradigma de base de datos</th>
+<th style="text-align: left;">Unidad de almacenamiento</th>
+<th style="text-align: left;">Fortaleza principal</th>
+<th style="text-align: left;">Ejemplos habituales</th>
+<th style="text-align: left;">Caso de uso clínico típico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Relacional (SQL)</strong></td>
+<td style="text-align: left;">Tablas con filas y claves</td>
+<td style="text-align: left;">Garantía estricta ACID e integridad</td>
+<td style="text-align: left;">PostgreSQL, MySQL</td>
+<td style="text-align: left;">Historia clínica nuclear, prescripción, facturación</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>NoSQL (Documentos / KV / Columnas)</strong></td>
+<td style="text-align: left;">Documentos JSON, pares clave-valor o series</td>
+<td style="text-align: left;">Flexibilidad de esquema y alta velocidad</td>
+<td style="text-align: left;">MongoDB, Redis, Cassandra</td>
+<td style="text-align: left;">Mensajes FHIR, caché de alertas, monitores UCI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Grafos</strong></td>
+<td style="text-align: left;">Nodos y aristas (tripletas)</td>
+<td style="text-align: left;">Consultas multicapa sobre relaciones</td>
+<td style="text-align: left;">Neo4j, PrimeKG</td>
+<td style="text-align: left;">Interacciones fármaco-gen-enfermedad<span class="citation" data-cites="Chandak2023"><sup><a href="references.html#ref-Chandak2023" role="doc-biblioref">3</a></sup></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Vectorial</strong></td>
+<td style="text-align: left;">Vectores <em>embedding</em> + índices ANN/HNSW</td>
+<td style="text-align: left;">Búsqueda por similitud geométrica rápida</td>
+<td style="text-align: left;">FAISS, Milvus, Weaviate, Pinecone</td>
+<td style="text-align: left;">Búsqueda de casos clínicos o señales similares</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu" class="level2 page-columns page-full" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-c05-04-arquitectura-integracion-estandares-dicom-al-recu"><span class="header-section-number">4.5</span> Integración de estándares: del DICOM al recurso FHIR por flujo de eventos</h2>
+<p>Véase <a href="#fig-vid-healthcare-api-and-fhir-best-practic" class="quarto-xref">Figura&nbsp;<span>4.6</span></a>.</p>
+<div id="fig-vid-healthcare-api-and-fhir-best-practic" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-healthcare-api-and-fhir-best-practic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/XkshcRvHhqg" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-healthcare-api-and-fhir-best-practic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.6: Explicación sobre mejores prácticas en APIs de salud y FHIR, con enfoque en la interoperabilidad y la integración de datos clínicos.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito previo: Seguridad en la transmisión de datos DICOM-FHIR
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de integrar DICOM con FHIR, asegurar que el proceso de seudonimización de identificadores cumple con la normativa de protección de datos (RGPD, HIPAA) y que las claves de cifrado se gestionen en un almacén de credenciales aislado.</p>
+</div>
+</div>
+<p>En un hospital real, estos motores trabajan coordinados mediante tuberías automáticas (<em>pipelines</em>). Un flujo moderno muy ilustrativo conecta el aparato de radiología con el repositorio clínico interoperable<span class="citation" data-cites="Kondylakis2023 Bossenko2024"><sup><a href="references.html#ref-Kondylakis2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Bossenko2024" role="doc-biblioref">4</a></sup></span>:</p>
+<ol type="1">
+<li>Cuando termina una TC en urgencias, el escáner envía el estudio DICOM al servidor de imagen (PACS).</li>
+<li>Un <strong>bus de eventos</strong> en tiempo real —como <strong>Apache Kafka</strong>, que funciona igual que una cinta transportadora ordenada con buzones temáticos— recibe la notificación de «nuevo estudio disponible».</li>
+<li>Un servicio extractor lee de forma segura la cabecera DICOM (modalidad, fecha, descripción anatómica, identificador seudonimizado), convierte esa información en un recurso estándar <strong><code>ImagingStudy</code> de HL7 FHIR</strong> en formato JSON y lo guarda en un almacén documental o lo mapea hacia <strong>OMOP CDM</strong> para investigación<span class="citation" data-cites="Bossenko2024 Jayathissa2025"><sup><a href="references.html#ref-Bossenko2024" role="doc-biblioref">4</a>,<a href="references.html#ref-Jayathissa2025" role="doc-biblioref">5</a></sup></span>.</li>
+</ol>
+<p>De este modo, la imagen pesada permanece protegida en su archivo especializado mientras sus metadatos clínicos viajan en milisegundos hacia el ecosistema interoperable del hospital sin duplicar innecesariamente información sensible.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Mollaie2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Mollaie F, Shakoor MH, Sepahvand M, Boostani R. Medical data types in machine learning and their challenges: A comprehensive review. <em>Intelligence-Based Medicine</em>. 2026;15:100427. doi:<a href="https://doi.org/10.1016/j.ibmed.2026.100427">10.1016/j.ibmed.2026.100427</a></div>
+</div>
+<div id="ref-Kondylakis2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Kondylakis H, Kalokyri V, Sfakianakis S, et&nbsp;al. Data infrastructures for AI in medical imaging: a report on the experiences of five EU projects. <em>European Radiology Experimental</em>. 2023;7(1). doi:<a href="https://doi.org/10.1186/s41747-023-00336-x">10.1186/s41747-023-00336-x</a></div>
+</div>
+<div id="ref-Chandak2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Chandak P, Huang K, Zitnik M. Building a knowledge graph to enable precision medicine. <em>Scientific Data</em>. 2023;10(1). doi:<a href="https://doi.org/10.1038/s41597-023-01960-3">10.1038/s41597-023-01960-3</a></div>
+</div>
+<div id="ref-Bossenko2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Bossenko I, Randmaa R, Piho G, Ross P. Interoperability of health data using FHIR Mapping Language: transforming HL7 CDA to FHIR with reusable visual components. <em>Frontiers in Digital Health</em>. 2024;6. doi:<a href="https://doi.org/10.3389/fdgth.2024.1480600">10.3389/fdgth.2024.1480600</a></div>
+</div>
+<div id="ref-Jayathissa2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Jayathissa P, Rohatsch L, Sauermann S, Hussein R. OMOP-on-FHIR: Integrating the Clinical Data Through FHIR Bundle to OMOP CDM. En: <em>Studies in Health Technology and Informatics</em>. IOS Press; 2025. doi:<a href="https://doi.org/10.3233/shti250432">10.3233/shti250432</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-etica-ley-privacidad-registros.html" class="pagination-link" aria-label="Ética, Ley, Privacidad y Registros Sanitarios">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley, Privacidad y Registros Sanitarios</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-preprocesamiento-ingenieria-caracteristicas-sinteticos.html" class="pagination-link" aria-label="Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

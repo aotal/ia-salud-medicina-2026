@@ -1,0 +1,124 @@
+---
+title: "Práctica Reproducible: Concordancia Bland-Altman, ICC y Curvas ROC"
+subtitle: "Actividad práctica reproducible (Grado Universitario)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# 1. Objetivos de Aprendizaje
+
+Al completar este mini-laboratorio el estudiante será capaz de:
+
+1. Inspeccionar una **cohorte sintética reproducible** (`seed=42`, cero PHI real) identificando artefactos, valores perdidos o discrepancias de protocolo.
+2. Implementar el análisis cuantitativo en Python (`uv run --project /home/agente/mayordomo python lab_actividad.py`) respetando el rigor estadístico y metodológico.
+3. Contrastar sus métricas frente al oráculo determinista de referencia (`solucion_referencia.json`).
+
+## Alineación con Capítulo Base
+
+- **Capítulo:** La Anotación de Datos y el Factor Humano (`06-anotacion-datos-factor-humano.qmd`)
+- **Secciones ancladas:**
+- `La Anotación de Datos y el Factor Humano` (`@sec-c07-06-anotacion-anotacion-datos-factor-humano`)
+- `La crisis de la anotación médica` (`@sec-c07-06-anotacion-crisis-anotacion-medica`)
+- `Riesgo de sobrecarga asistencial en anotación médica`
+- `Variabilidad inter-observador, Índice Kappa de Cohen y ruido en la etiqueta` (`@sec-c07-06-anotacion-variabilidad-inter-observador-indice`)
+- `Taxonomías y ontologías clínicas para etiquetado estándar` (`@sec-c07-06-anotacion-taxonomias-ontologias-clinicas-etiqu`)
+- `Requisito obligatorio: uso de ontologías clínicas normalizadas`
+
+# 2. Entorno y Archivos de Trabajo
+
+| Archivo | Función |
+| :--- | :--- |
+| `datos_concordancia_sinteticos.csv` | Conjunto de datos **100 % sintético** generado con semilla `42` |
+| `lab_actividad.py` | Script plantilla para completar los bloques `# TODO` |
+| `solucion_verificada.py` | Implementación de referencia del docente |
+| `solucion_referencia.json` | Métricas verificadas determinísticamente |
+
+# 3. Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Acuerdo bruto vs. Índice Kappa de Cohen ($\kappa$):** Si una enfermedad aparece solo en el 4 % de los casos y dos médicos responden casi siempre «no», coincidirán más del 90 % de las veces por mero azar. ¿Por qué el índice $\kappa$ corrige esa ilusión (`@sec-c07-06-anotacion-variabilidad-inter-observador-indice`)?
+2. **Negación en NER clínico:** En la frase *«Paciente con disnea de esfuerzo; niega fiebre ni dolor torácico»*, ¿qué fallo clínico grave cometería un algoritmo de etiquetado que no distinguiera el atributo de negación (`@sec-c07-06-anotacion-anotacion-texto-clinico-ner-enlace-e`)?
+3. ***Active Learning* (*Human-in-the-loop*):** Si solo tenéis tiempo médico para revisar 500 de 10 000 electrocardiogramas sin etiquetar, ¿por qué conviene elegir aquellos en los que el modelo duda cerca de `0,50` en lugar de seleccionarlos al azar (`@sec-c07-06-anotacion-aprendizaje-activo-active-learning-g`)?
+
+::: {#nte-preguntas-cap06 .callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Porque $\kappa = (p_o - p_e) / (1 - p_e)$ descuenta explícitamente la proporción de coincidencia esperada por azar ($p_e$), evaluando el acuerdo real más allá de la prevalencia desequilibrada.
+2. Registraría como síntomas presentes la fiebre y el dolor torácico que el médico descartó explícitamente, contaminando la historia clínica estructurada y el diagnóstico.
+3. El muestreo por incertidumbre prioriza los casos fronterizos más informativos para corregir los errores del modelo, reduciendo drásticamente las horas médicas necesarias frente al muestreo aleatorio.
+:::
+
+# 4. Ejercicios Guiados (`lab_actividad.py`)
+
+1. **Exploración inicial:** ejecutad `uv run --project /home/agente/mayordomo python lab_actividad.py` y verificad dimensiones, unidades y posibles anomalías en `datos_concordancia_sinteticos.csv`.
+2. **Implementación cuantitativa:** completad secuencialmente cada bloque `# TODO` de `lab_actividad.py`.
+3. **Discusión metodológica (Grado Universitario):** redactad una conclusión breve justificando las decisiones técnicas (control de fugas *train/test*, límites de concordancia, restricciones EMBRACE II o estabilidad IBSI según el tema).
+
+::: {#nte-solucion-docente .callout-note collapse="true"}
+## Guía Docente: Valores de Referencia Verificados
+
+Los resultados esperados calculados determinísticamente en `solucion_referencia.json` son:
+
+```json
+{
+  "bland_altman": {
+    "n": 40,
+    "bias": 0.85697,
+    "bias_ci95": [
+      0.59504,
+      1.11891
+    ],
+    "sd_diff": 0.81903,
+    "loa_lower": -0.74833,
+    "loa_upper": 2.46228,
+    "figure": "/home/agente/antigravity_quarto/projects/datos-grado/practicas/cap06_anotacion_concordancia/fig_bland_altman_ref.png"
+  },
+  "icc": {
+    "n_subjects": 40,
+    "k_raters": 2,
+    "icc_2_1_absolute_agreement": 0.98876,
+    "icc_3_1_consistency": 0.99454,
+    "icc_3_1_ci95": [
+      0.9897,
+      0.99711
+    ]
+  },
+  "roc": {
+    "n": 40,
+    "positives": 20,
+    "auc": 1.0,
+    "auc_ci95_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "youden_threshold": 0.5216,
+    "youden_sensitivity": 1.0,
+    "youden_specificity": 1.0,
+    "figure": "/home/agente/antigravity_quarto/projects/datos-grado/practicas/cap06_anotacion_concordancia/fig_roc_ref.png"
+  },
+  "paired_comparison": {
+    "n_a": 40,
+    "n_b": 40,
+    "mean_a": 82.37272,
+    "sd_a": 7.75164,
+    "median_a": 82.2595,
+    "mean_b": 81.51575,
+    "sd_b": 7.92195,
+    "median_b": 81.608,
+    "normality_shapiro_p": [
+      0.91404,
+      0.9633
+    ],
+    "test_used": "paired_t_test",
+    "statistic": 6.61756,
+    "p_value": 0.0,
+    "effect_size_d": 1.04633
+  }
+}
+```
+:::

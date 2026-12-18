@@ -1,0 +1,56 @@
+---
+title: "Práctica 2: Jerarquía DICOM, Señales Bioeléctricas y Recursos HL7 FHIR"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo se organiza un archivo DICOM en cuatro niveles jerárquicos y por qué no equivale a una foto `.jpg` (`@sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m`).
+2. Cómo calcular el intervalo temporal $\Delta t$ y el número de muestras de un ECG digital a partir de su frecuencia de muestreo $f_s$ (`@sec-c03-02-arquitectura-senales-series-temporales-bioelectri`).
+3. Qué diferencia existe entre intercambiar datos en tiempo real con HL7 FHIR y hacer investigación federada con OMOP CDM (`@sec-c03-02-arquitectura-interoperabilidad-semantica-modelos`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Regla del 80/20 en la consulta:** Si una tabla solo registra `Fiebre: Sí`, mientras la nota evolutiva indica *«Picos febriles vespertinos de 38,6 °C tras el quinto día de antibiótico»*, ¿qué porcentaje aproximado de riqueza clínica queda fuera si ignoramos el texto libre (`@sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati`)?
+2. **Frecuencia de muestreo en ECG:** Un monitor de urgencias registra un ECG de 10 segundos a $f_s = 500\text{ Hz}$. ¿Cada cuántos milisegundos toma una medida y cuántas muestras genera por derivación?
+3. **Granularidad:** En una investigación sobre mortalidad por neumonía, un paciente ingresó una vez pero tuvo 18 analíticas de sangre. Si contáis cada analítica como un paciente distinto, ¿qué nivel de granularidad estáis confundiendo (`@sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g`)?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Según la regla del 80/20 en informática clínica, alrededor del **80 %** del contexto clínico matizado reside en la narrativa no estructurada, frente a ~20 % en casillas tabulares estructuradas.
+2. El intervalo es $\Delta t = 1 / 500 = 0{,}002\text{ s} = 2\text{ ms}$, generando $500 \times 10 = 5\,000$ muestras por derivación.
+3. Se está confundiendo el **nivel de instancia/medición** (cada analítica) con el **nivel de encuentro o paciente**, inflando artificialmente el tamaño muestral.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres bloques `# TODO` en `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1`:** calculad `delta_t_ms` y `n_muestras` de la señal sintética de 10 segundos a $500\text{ Hz}$.
+- **`# TODO 2`:** contad cuántos estudios, series e instancias únicas existen en el catálogo DICOM simulado.
+- **`# TODO 3`:** construid el diccionario JSON de un recurso HL7 FHIR `Observation` con código LOINC `8867-4`.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Resultados esperados en `solucion_referencia.json`:
+
+- `delta_t_ms`: `2.0` ms | `n_muestras`: `5000`
+- Jerarquía DICOM: `1` paciente, `2` estudios (`EST-A`, `EST-B`), `3` series, `4` instancias.
+- Recurso FHIR `Observation` válido en JSON con `code_loinc: "8867-4"` y `value: 72`.
+:::

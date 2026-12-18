@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "entropia_coherente_bits": 0.0,
+  "entropia_contradictoria_bits": 1.9219,
+  "dni_detectado": true,
+  "telefono_detectado": true,
+  "tasa_cambio_contrafactual": 0.4
+}

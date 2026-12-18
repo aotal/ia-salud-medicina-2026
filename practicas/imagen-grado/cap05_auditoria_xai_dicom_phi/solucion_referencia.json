@@ -1,0 +1,7 @@
+{
+  "seed": 42,
+  "max_banda_superior_original": 2500,
+  "max_banda_superior_limpia": 0,
+  "ppv_prevalencia_30pct": 0.7941,
+  "ppv_prevalencia_1pct": 0.0833
+}

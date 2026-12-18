@@ -1,0 +1,57 @@
+---
+title: "Práctica 1: Tokenización Clínica, Control Estocástico y Datos Tabulares"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Por qué un modelo de lenguaje calcula la palabra siguiente más probable en lugar de comprobar la realidad biológica (`@sec-c02-01-fundamentos-paradigma-discriminativo-al-modelado`, `@wrn-fluidez-vs-verdad-medica` y `@tbl-discriminativo-vs-generativo`).
+2. Cómo trocea el vocabulario médico la tokenización BPE y por qué separar decimales en dosis supone un riesgo asistencial (`@sec-c02-01-fundamentos-tokenizacion-clinica-bpe-adaptacione` y `@cau-tokenizacion-numeros`).
+3. Cómo influyen la temperatura $\tau$ y la serialización tabular sobre el riesgo de errores numéricos (`@sec-c02-01-fundamentos-inferencia-control-estocastico-model`, `@fig-inferencia-control-stocastico` y `@fig-desafio-datos-tabulares`).
+
+# Preguntas Conceptuales y Detección de Errores (Nivel Grado Inicial)
+
+1. **Fluidez frente a veracidad (Bloom 2):** Un compañero lee una respuesta muy bien redactada generada por un LLM sobre un fármaco y concluye que el modelo «entiende» la fisiología renal porque no cometió faltas de ortografía. Usando `@sec-c02-01-fundamentos-paradigma-discriminativo-al-modelado` y `@wrn-fluidez-vs-verdad-medica`, corregid esa afirmación sin usar antropomorfismos.
+2. **Identificación de error en dosis por tokenización (Bloom 3):** Observad `@fig-tokenizacion-bpe` y `@cau-tokenizacion-numeros`. Si un tokenizador generalista parte `0,25 mg` en los bloques `0`, `,`, `25`, `mg`, ¿por qué un cambio de una sola coma o espacio puede provocar un error grave al estimar la dosis?
+3. **Guía de observación visual (Bloom 1–2):** Revisad `@fig-transformer-mecanica` y `@fig-vid-nlp-pipeline-explained-from-raw-data`. ¿Qué papel cumplen las tres etiquetas *Query* ($\mathbf{Q}$), *Key* ($\mathbf{K}$) y *Value* ($\mathbf{V}$) para conectar una alergia escrita al principio de una nota con una receta escrita al final? ¿Qué limitación aparece si la historia ocupa decenas de páginas (`@nte-limitaciones-atencion`)?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Un LLM no «entiende» fisiología ni verifica hechos externos: optimiza la entropía cruzada prediciendo qué *token* suele continuar mejor un texto según patrones estadísticos previos. La fluidez gramatical refleja verosimilitud lingüística, nunca validez biológica ni clínica.
+2. Al fragmentar la cifra decimal en símbolos independientes (`0`, `,`, `25`), el modelo pierde la noción continua del número real en la recta numérica; perder la coma o cambiar su separación transforma `0,25 mg` en `25 mg` (cien veces más dosis) sin percibir el salto aritmético.
+3. La *Query* representa la búsqueda de la palabra actual, la *Key* actúa como etiqueta índice de cada palabra previa y el *Value* aporta el contenido que se copia al coincidir ambas. Si el texto es muy largo, el coste cuadrático $\mathcal{O}(T^2)$ y la dilución central pueden hacer que datos en mitad del documento pierdan peso.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis con recetas sintéticas ficticias y una cohorte numérica simulada sin datos reales de pacientes. Completad únicamente los tres bloques `# TODO` en `lab_actividad.py` siguiendo las pistas y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`softmax_con_temperatura`):** convertid las puntuaciones crudas `[4.0, 2.5, 1.0]` en probabilidades con $\tau = 0{,}2$ y $\tau = 1{,}5$.
+- **`# TODO 2` (`contar_recetas_con_decimal`):** contad cuántas recetas contienen decimales vulnerables a la fragmentación.
+- **`# TODO 3` (`comparar_regla_tabular_vs_texto`):** comparad la exactitud de los cortes numéricos exactos de un árbol (`K > 5.5` o `Glucosa > 140`) frente a una búsqueda ingenua sobre texto serializado.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` con semilla `SEED = 42` se obtiene determinísticamente:
+
+- `tokens_generalista`: `50` frente a `tokens_adaptado`: `33` (`reduccion_tokens_pct = 34.0 %`).
+- `recetas_con_decimal`: `3`.
+- Probabilidad asignada al error `200 mmHg`: `0.0` con $\tau = 0{,}2$, `0.0122` ($1{,}22\,\%$) con $\tau = 0{,}7$ y `0.09` ($9{,}0\,\%$) con $\tau = 1{,}5$.
+- Cohorte tabular ($N = 120$): `exactitud_arbol = 1.0` frente a `exactitud_texto_ingenuo = 0.8167`.
+:::

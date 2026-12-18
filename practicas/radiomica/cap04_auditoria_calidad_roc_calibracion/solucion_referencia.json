@@ -1,0 +1,62 @@
+{
+  "roc_clinico_volumen": {
+    "n": 60,
+    "positives": 30,
+    "auc": 0.80667,
+    "auc_ci95_bootstrap": [
+      0.68738,
+      0.90365
+    ],
+    "youden_threshold": 0.5949,
+    "youden_sensitivity": 0.56667,
+    "youden_specificity": 0.96667,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap04_auditoria_calidad_roc_calibracion/fig_roc_volumen.png"
+  },
+  "roc_radiomico_honesto": {
+    "n": 60,
+    "positives": 30,
+    "auc": 0.97333,
+    "auc_ci95_bootstrap": [
+      0.93665,
+      0.99554
+    ],
+    "youden_threshold": 0.5968,
+    "youden_sensitivity": 0.8,
+    "youden_specificity": 1.0,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap04_auditoria_calidad_roc_calibracion/fig_roc_ref.png"
+  },
+  "roc_con_leakage_inflado": {
+    "n": 60,
+    "positives": 30,
+    "auc": 1.0,
+    "auc_ci95_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "youden_threshold": 0.552,
+    "youden_sensitivity": 1.0,
+    "youden_specificity": 1.0,
+    "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap04_auditoria_calidad_roc_calibracion/fig_roc_leakage.png"
+  },
+  "calibracion_terciles": [
+    {
+      "tercil": "Bajo",
+      "n": 20,
+      "pred_media": 0.1616,
+      "obs_prop": 0.0
+    },
+    {
+      "tercil": "Medio",
+      "n": 20,
+      "pred_media": 0.5175,
+      "obs_prop": 0.5
+    },
+    {
+      "tercil": "Alto",
+      "n": 20,
+      "pred_media": 0.8148,
+      "obs_prop": 1.0
+    }
+  ],
+  "figure_calibration": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap04_auditoria_calidad_roc_calibracion/fig_calibracion_cap04.png"
+}

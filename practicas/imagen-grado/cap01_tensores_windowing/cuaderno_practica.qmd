@@ -1,0 +1,55 @@
+---
+title: "Práctica 1: Tensores, Anisotropía Espacial y Ventaneo Hounsfield"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo se representa una exploración 3D como un tensor numérico `(D, H, W)` y por qué los vóxeles clínicos suelen ser anisotrópicos (`@sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p`).
+2. Qué ocurre si se interpola mal una máscara binaria frente a una imagen continua al hacer *resampling* isotrópico.
+3. Cómo cambia la visibilidad de estructuras al ajustar el nivel ($WL$) y el ancho ($WW$) de la ventana Hounsfield (`@sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Anisotropía en el hospital:** Una TC torácica se adquiere con píxeles de $0{,}75 \times 0{,}75\text{ mm}$ en el plano horizontal y cortes separados cada $3{,}0\text{ mm}$ en altura. Si una red analiza cubos de $3 \times 3 \times 3$ vóxeles sin reescalar antes la imagen, ¿mide lo mismo en todas las direcciones? ¿Qué pasaría con un nódulo esférico?
+2. **Ventaneo Hounsfield:** Tenéis un nódulo pulmonar de $+25\text{ HU}$ rodeado de aire alveolar ($-750\text{ HU}$). ¿Por qué se distingue mejor con una ventana pulmonar ($WL = -600, WW = 1500$) que con una ventana cerebral estrecha ($WL = 40, WW = 80$)?
+3. **Aumento de datos coherente:** Un compañero propone duplicar el tamaño de la base de radiografías de tórax volteándolas horizontalmente como un espejo. Explicad por qué ese truco rompe la anatomía si la etiqueta clínica distingue lado derecho e izquierdo.
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. No mide lo mismo: en el plano cubre $2{,}25\text{ mm}$, mientras que verticalmente cubre $9{,}0\text{ mm}$ ($4$ veces más). Un nódulo esférico parecería aplastado en vertical.
+2. Porque la ventana cerebral ($0$ a $+80\text{ HU}$) satura todo el aire pulmonar ($-750\text{ HU}$) a negro absoluto; en cambio, la ventana pulmonar abarca desde $-1350$ hasta $+150\text{ HU}$ y muestra con nitidez tanto el parénquima aireado como el nódulo.
+3. El corazón y el hemitórax izquierdo pasarían al lado derecho (simulando una *dextrocardia*), invalidando cualquier etiqueta de lateralidad anatómica.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Este laboratorio genera un fantoma torácico sintético en memoria (sin datos reales de pacientes). Completad únicamente los tres bloques `# TODO` en `lab_actividad.py` siguiendo las pistas y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`aplicar_ventaneo_hu`):** recortad el rango entre `lim_inf` y `lim_sup` con `np.clip` y normalizad al intervalo `[0, 1]`.
+- **`# TODO 2` (`reescalado_isotropico`):** aplicad `zoom(..., order=0)` para máscaras binarias y `order=1` para intensidades.
+- **`# TODO 3` (`mask_mal`):** observad qué porcentaje de vóxeles inventa valores intermedios falsos (entre `0` y `1`) si usáis `order=1` sobre una máscara.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- Dimensiones originales: `[32, 128, 128]` $\rightarrow$ isotrópicas ($1{,}0\text{ mm}$): `[96, 96, 96]`.
+- Valores únicos en máscara con `order=0`: `[0, 1]`; error relativo del volumen tras reescalar: `0.065667` (`6,57%`).
+- Con `order=1` sobre máscara convertida a decimal aparecen valores fraccionarios intermedios espurios en el contorno del nódulo (`0.00119` de los vóxeles).
+- Para probar la aceleración GPU de una convolución 3D en `raptor` tras comprobar VRAM libre (`run-gpu --check-vram`), ejecutar `run-gpu solucion_verificada.py --env medagents -- --cuda`.
+:::

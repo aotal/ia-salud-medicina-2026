@@ -1,0 +1,82 @@
+---
+title: "Práctica Reproducible: Limpieza de Datos Clínicos, Imputación y Validación ROC"
+subtitle: "Actividad práctica reproducible (Grado Universitario)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# 1. Objetivos de Aprendizaje
+
+Al completar este mini-laboratorio el estudiante será capaz de:
+
+1. Inspeccionar una **cohorte sintética reproducible** (`seed=42`, cero PHI real) identificando artefactos, valores perdidos o discrepancias de protocolo.
+2. Implementar el análisis cuantitativo en Python (`uv run --project /home/agente/mayordomo python lab_actividad.py`) respetando el rigor estadístico y metodológico.
+3. Contrastar sus métricas frente al oráculo determinista de referencia (`solucion_referencia.json`).
+
+## Alineación con Capítulo Base
+
+- **Capítulo:** Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos (`05-preprocesamiento-ingenieria-caracteristicas-sinteticos.qmd`)
+- **Secciones ancladas:**
+- `Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos` (`@sec-c06-05-preprocesamient-preprocesamiento-ingenieria-caracter`)
+- `Requisito previo: Validación de datos antes del entrenamiento`
+- `Calidad del dato: errores imposibles frente a emergencias clínicas` (`@sec-c06-05-preprocesamient-calidad-dato-errores-imposibles-fren`)
+- `Cuidado con la eliminación automática de valores atípicos`
+- `Mecanismos de ausencia (MCAR, MAR, MNAR) e imputación` (`@sec-c06-05-preprocesamient-mecanismos-ausencia-mcar-mar-mnar-e`)
+- `Cuidado con la pérdida de representatividad en muestras`
+
+# 2. Entorno y Archivos de Trabajo
+
+| Archivo | Función |
+| :--- | :--- |
+| `datos_cohorte_salud_sintetica.csv` | Conjunto de datos **100 % sintético** generado con semilla `42` |
+| `lab_actividad.py` | Script plantilla para completar los bloques `# TODO` |
+| `solucion_verificada.py` | Implementación de referencia del docente |
+| `solucion_referencia.json` | Métricas verificadas determinísticamente |
+
+# 3. Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Error imposible vs. emergencia clínica:** Al revisar una cohorte de urgencias encontráis dos valores extremos: una temperatura de `368 °C` y un lactato arterial de `11,5 mmol/L`. ¿Cuál debe corregirse/excluirse y cuál debe conservarse obligatoriamente (`@sec-c06-05-preprocesamient-calidad-dato-errores-imposibles-fren`)?
+2. **Mecanismos de ausencia:** Un paciente grave ingresado en UCI no puede bajar a realizarse una espirometría y esa casilla queda vacía en la tabla. ¿Corresponde a MCAR, MAR o MNAR? ¿Qué sesgo aparece si borráis esa fila (`@sec-c06-05-preprocesamient-mecanismos-ausencia-mcar-mar-mnar-e`)?
+3. ***Data leakage* por paciente y sesgo de etiqueta:** Explicad por qué dividir aleatoriamente por filas cuando un mismo paciente tuvo 4 ingresos produce una fuga silenciosa, y qué demostró Obermeyer et al. (2019) sobre usar el gasto sanitario como sustituto de gravedad (`@sec-c06-05-preprocesamient-sesgo-algoritmico-datos-clinicos-cas`).
+
+::: {#nte-preguntas-cap05 .callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. `368 °C` es un error tipográfico fisiológicamente imposible (falta la coma decimal en `36,8 °C`) y debe depurarse; en cambio, un lactato de `11,5 mmol/L` refleja un *shock* clínico real y representa precisamente el caso crítico que el modelo debe detectar.
+2. Es **MNAR (*Missing Not At Random*)** porque la ausencia depende de la propia gravedad no medida. Borrar esas filas elimina a los pacientes más graves y sesga la cohorte hacia casos leves.
+3. Si un mismo paciente aparece en entrenamiento y prueba, el modelo memoriza rasgos individuales en lugar de generalizar (por eso debe particionarse por `PatientID`). En Obermeyer et al. (2019), usar el gasto médico como *proxy* subestimó la gravedad de pacientes negros que históricamente accedían menos al sistema sanitario.
+:::
+
+# 4. Ejercicios Guiados (`lab_actividad.py`)
+
+1. **Exploración inicial:** ejecutad `uv run --project /home/agente/mayordomo python lab_actividad.py` y verificad dimensiones, unidades y posibles anomalías en `datos_cohorte_salud_sintetica.csv`.
+2. **Implementación cuantitativa:** completad secuencialmente cada bloque `# TODO` de `lab_actividad.py`.
+3. **Discusión metodológica (Grado Universitario):** redactad una conclusión breve justificando las decisiones técnicas (control de fugas *train/test*, límites de concordancia, restricciones EMBRACE II o estabilidad IBSI según el tema).
+
+::: {#nte-solucion-docente .callout-note collapse="true"}
+## Guía Docente: Valores de Referencia Verificados
+
+Los resultados esperados calculados determinísticamente en `solucion_referencia.json` son:
+
+```json
+{
+  "n_rows": 40,
+  "missing_glucose_count": 5,
+  "impossible_sbp_count": 1,
+  "unit_errors_height_cm_count": 4,
+  "mean_height_m_normalized": 1.7087,
+  "roc_auc": 0.75824,
+  "roc_auc_ci95_bootstrap": [
+    0.56962,
+    0.88036
+  ],
+  "youden_threshold": 0.2084
+}
+```
+:::

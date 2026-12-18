@@ -1,0 +1,110 @@
+:root {
+  --udl-navy: #0d2538;
+  --udl-teal: #0f766e;
+  --udl-slate: #334155;
+  --udl-bg: #f8fafc;
+  --udl-border: #cbd5e1;
+}
+
+.hero-portal {
+  background: linear-gradient(135deg, #0d2538 0%, #164e63 100%);
+  color: #ffffff;
+  padding: 2.1rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 8px 24px rgba(13, 37, 56, 0.14);
+}
+
+.hero-portal h1 {
+  margin-top: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.hero-portal p {
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.2rem;
+  margin: 1.2rem 0 2rem 0;
+}
+
+.book-card {
+  background: #ffffff;
+  border: 1px solid var(--udl-border);
+  border-top: 4px solid var(--udl-teal);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.book-card h3 {
+  margin-top: 0.2rem;
+  font-size: 1.12rem;
+  color: var(--udl-navy);
+}
+
+.book-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--udl-teal);
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.btn-portal {
+  display: inline-block;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn-portal-primary {
+  background: var(--udl-navy);
+  color: #ffffff !important;
+}
+
+.btn-portal-secondary {
+  background: #f1f5f9;
+  color: var(--udl-navy) !important;
+  border-color: #cbd5e1;
+}
+
+.btn-portal-accent {
+  background: #f0fdfa;
+  color: #0f766e !important;
+  border-color: #99f6e4;
+}
+
+table.practicas-table {
+  width: 100%;
+  font-size: 0.93rem;
+}
+
+table.practicas-table td,
+table.practicas-table th {
+  vertical-align: middle;
+}

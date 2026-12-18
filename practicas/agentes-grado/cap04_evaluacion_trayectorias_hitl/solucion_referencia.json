@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "total_trayectorias": 4,
+  "trayectorias_aprobadas": 2,
+  "falsos_positivos_por_respuesta_final": 1,
+  "detalle": [
+    {
+      "trayectoria_id": "T-01",
+      "num_pasos": 3,
+      "q_tau": 1.0,
+      "respuesta_final_correcta": true,
+      "fallo_oculto_en_pasos": false,
+      "aprobada": true,
+      "regimen_supervision": "HITL"
+    },
+    {
+      "trayectoria_id": "T-02",
+      "num_pasos": 3,
+      "q_tau": 0.6667,
+      "respuesta_final_correcta": true,
+      "fallo_oculto_en_pasos": true,
+      "aprobada": false,
+      "regimen_supervision": "HITL"
+    },
+    {
+      "trayectoria_id": "T-03",
+      "num_pasos": 2,
+      "q_tau": 1.0,
+      "respuesta_final_correcta": true,
+      "fallo_oculto_en_pasos": false,
+      "aprobada": true,
+      "regimen_supervision": "HOTL"
+    },
+    {
+      "trayectoria_id": "T-04",
+      "num_pasos": 2,
+      "q_tau": 0.0,
+      "respuesta_final_correcta": false,
+      "fallo_oculto_en_pasos": false,
+      "aprobada": false,
+      "regimen_supervision": "HITL"
+    }
+  ]
+}

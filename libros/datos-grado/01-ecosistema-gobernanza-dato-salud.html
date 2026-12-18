@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; El Ecosistema y la Gobernanza del Dato en Salud – Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-arquitectura-ontologia-datos-clinicos.html" rel="next">
+<link href="./index.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-ecosistema-gobernanza-dato-salud.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Auscultar-el-Dato-Clínico--Arquitectura,-Gobernanza-e-Ingeniería-del-Dato-en-Salud.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-ecosistema-gobernanza-dato-salud.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-arquitectura-ontologia-datos-clinicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-etica-ley-privacidad-registros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley, Privacidad y Registros Sanitarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-arquitectura-informacion-sql-nosql-vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-preprocesamiento-ingenieria-caracteristicas-sinteticos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-anotacion-datos-factor-humano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">La Anotación de Datos y el Factor Humano</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos" id="toc-sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos" class="nav-link active" data-scroll-target="#sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos"><span class="header-section-number">1.1</span> De exabytes a zettabytes: motores de la explosión biomédica</a></li>
+  <li><a href="#sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip" id="toc-sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip" class="nav-link" data-scroll-target="#sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip"><span class="header-section-number">1.2</span> El problema del <em>Dirty Data</em> y el síndrome DRIP</a></li>
+  <li><a href="#sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l" id="toc-sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l" class="nav-link" data-scroll-target="#sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l"><span class="header-section-number">1.3</span> Gobernanza moderna: principios FAIR, linaje y <em>Datasheets</em></a></li>
+  <li><a href="#sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso" id="toc-sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso" class="nav-link" data-scroll-target="#sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso"><span class="header-section-number">1.4</span> Lecciones históricas en IA clínica: el caso IBM Watson</a></li>
+  <li><a href="#sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak" id="toc-sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak" class="nav-link" data-scroll-target="#sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak"><span class="header-section-number">1.5</span> Del <em>Data Warehouse</em> y <em>Data Lake</em> al <em>Data Lakehouse</em></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c02-01-ecosistema-ecosistema-gobernanza-dato-salud" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cuando un médico de cabecera ausculta un tórax con el fonendoscopio, no se limita a escuchar un ruido indistinto: separa el murmullo vesicular normal, los crepitantes o un soplo cardíaco, y sabe en qué contexto clínico interpretar cada sonido. En la medicina contemporánea, el fonendoscopio convive con otro instrumento invisible: los sistemas de información que registran millones de datos por segundo. Antes de que cualquier algoritmo de inteligencia artificial (IA) pueda ayudar en un diagnóstico o en la gestión hospitalaria, el futuro médico debe aprender a «auscultar» el dato digital: entender de dónde nace, por qué suele llegar sucio o desordenado y qué reglas garantizan que pueda usarse con rigor y seguridad<span class="citation" data-cites="Wilkinson2016 Mollaie2026"><sup><a href="references.html#ref-Wilkinson2016" role="doc-biblioref">1</a>,<a href="references.html#ref-Mollaie2026" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos" class="level2 page-columns page-full" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-c02-01-ecosistema-exabytes-a-zettabytes-motores-explos"><span class="header-section-number">1.1</span> De exabytes a zettabytes: motores de la explosión biomédica</h2>
+<p>Si nunca habéis trabajado con unidades de almacenamiento informático, conviene construir una escala mental sencilla. Un <strong>megabyte (MB)</strong> equivale aproximadamente a una fotografía comprimida o una novela breve; mil megabytes forman un <strong>gigabyte (GB)</strong>, cercano a una película o a cientos de radiografías; mil gigabytes son un <strong>terabyte (TB)</strong>; mil terabytes alcanzan el <strong>petabyte (PB)</strong>; mil petabytes llegan al <strong>exabyte (EB)</strong>; y mil exabytes forman un <strong>zettabyte (ZB)</strong>, es decir, <span class="math inline">\(10^{21}\)</span> bytes. En términos cotidianos, pasar del exabyte al zettabyte equivale a pasar del archivo completo de una red nacional de bibliotecas al tráfico mundial de vídeo y sensores de todo el planeta (véase <a href="#fig-escala-unidades-datos" class="quarto-xref">Figura&nbsp;<span>1.2</span></a>) (véase <a href="#fig-vid-every-data-storage-device-explained" class="quarto-xref">Figura&nbsp;<span>1.1</span></a>).</p>
+<div id="fig-vid-every-data-storage-device-explained" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-every-data-storage-device-explained-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/0hexdhZOO_M" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-every-data-storage-device-explained-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.1: Explicación clara de todos los dispositivos de almacenamiento de datos, desde unidades básicas hasta almacenamiento de datos de alta capacidad, con enfoque en su relevancia en el contexto de la digitalización biomédica.
+</figcaption>
+</figure>
+</div>
+<div id="fig-escala-unidades-datos" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-escala-unidades-datos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-escala-unidades-datos.jpg" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-escala-unidades-datos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.2: Escala logarítmica de unidades de almacenamiento de datos sanitarios desde kilobytes hasta zettabytes con ejemplos clínicos cotidianos. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito previo: Gobernanza desde el diseño de sistemas de adquisición
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de que los datos lleguen a un almacén o lago de datos, es fundamental que los sistemas de adquisición (HCE, dispositivos médicos, laboratorios) estén diseñados con gobernanza integrada. Esto incluye validación de entradas, normalización de unidades y mecanismos de auditoría. Ignorar esta capa de control desde el origen genera <em>Dirty Data</em> que no se puede limpiar posteriormente sin riesgo de pérdida de fidelidad clínica.</p>
+</div>
+</div>
+<p>El sector sanitario genera hoy una fracción creciente de ese volumen mundial de información debido a cuatro motores simultáneos:</p>
+<ol type="1">
+<li><strong>Digitalización de la historia clínica electrónica (HCE / EHR):</strong> cada ingreso, consulta de atención primaria, constante vital, prescripción farmacológica y nota evolutiva queda registrada en bases de datos hospitalarias de forma continua.</li>
+<li><strong>Exploraciones de alta resolución:</strong> un único estudio de tomografía computarizada (TC) multicorte o una preparación histológica digitalizada ocupa cientos de megabytes o varios gigabytes frente a unos pocos kilobytes de una analítica sanguínea clásica.</li>
+<li><strong>Secuenciación genómica y ciencias «ómicas»:</strong> leer el genoma completo de un paciente y sus variantes biológicas genera decenas o cientos de gigabytes de archivos crudos por persona.</li>
+<li><strong>Monitorización continua y dispositivos portátiles:</strong> monitores de cuidados intensivos, electrocardiogramas continuos, relojes inteligentes y sensores domésticos registran miles de puntos por minuto fuera incluso de las paredes del hospital.</li>
+</ol>
+<p>Sin embargo, acumular volumen bruto no equivale automáticamente a generar conocimiento médico útil<span class="citation" data-cites="Kondylakis2023 Mollaie2026"><sup><a href="references.html#ref-Mollaie2026" role="doc-biblioref">2</a>,<a href="references.html#ref-Kondylakis2023" role="doc-biblioref">3</a></sup></span>.</p>
+</section>
+<section id="sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-c02-01-ecosistema-problema-dirty-data-sindrome-drip"><span class="header-section-number">1.2</span> El problema del <em>Dirty Data</em> y el síndrome DRIP</h2>
+<p>En los sistemas informáticos sanitarios abunda el llamado <strong><em>Dirty Data</em></strong> («dato sucio»): información clínica real que llega incompleta, duplicada, con erratas tipográficas, unidades de medida inconsistentes o formatos incompatibles. Al igual que una muestra de sangre hemolizada o mal etiquetada en el laboratorio impide interpretar correctamente los electrolitos, un dato digital contaminado conduce a conclusiones falsas cuando alimenta un sistema estadístico o un modelo de IA.</p>
+<p>Entre los defectos más frecuentes del <em>Dirty Data</em> en un hospital destacan:</p>
+<ul>
+<li><strong>Duplicidad e inconsistencia de identificadores:</strong> un mismo paciente registrado con dos números de historia clínica distintos tras acudir a urgencias sin tarjeta sanitaria.</li>
+<li><strong>Unidades mezcladas sin etiqueta:</strong> valores de hemoglobina expresados en <span class="math inline">\(\text{g/dL}\)</span> junto a registros en <span class="math inline">\(\text{g/L}\)</span>, o temperaturas en grados Celsius mezcladas con errores de tecleo imposibles (por ejemplo, <code>368</code> en lugar de <code>36,8</code>).</li>
+<li><strong>Valores faltantes silenciosos:</strong> celdas vacías que unas veces significan «no se midió» y otras veces «el parámetro era normal y nadie lo anotó».</li>
+<li><strong>Campos de texto libre usados para todo:</strong> alergias graves o dosis de fármacos escritas en prosa abreviada dentro de un campo de observaciones generales en vez de registrarse en una casilla estructurada.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de DRIP: Costos ocultos de la falta de interoperabilidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El síndrome DRIP no solo retrasa análisis clínicos, sino que también incrementa costos operativos por duplicación de esfuerzos, errores diagnósticos y reingresos evitables. En hospitales grandes, el costo anual de DRIP puede superar los millones de euros por falta de integración semántica entre sistemas de laboratorio, imágenes y HCE.</p>
+</div>
+</div>
+<p>Esta situación da lugar al <strong>síndrome DRIP (<em>Data Rich, Information Poor</em>)</strong>: hospitales «ricos en datos, pero pobres en información». El centro almacena petabytes de discos llenos de registros, pero cuando un clínico necesita saber cuántos pacientes con insuficiencia cardíaca han reingresado en los últimos treinta días con función renal deteriorada, el sistema tarda semanas en cruzar tablas incompatibles o arroja cifras contradictorias.</p>
+</section>
+<section id="sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l" class="level2 page-columns page-full" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-c02-01-ecosistema-gobernanza-moderna-principios-fair-l"><span class="header-section-number">1.3</span> Gobernanza moderna: principios FAIR, linaje y <em>Datasheets</em></h2>
+<p>Para transformar un almacén caótico de registros en conocimiento clínico fiable se necesita <strong>gobernanza del dato</strong>, es decir, el conjunto de normas, responsabilidades y procesos técnicos que aseguran quién puede acceder a cada dato, cómo se describe y cómo se comprueba su calidad a lo largo del tiempo.</p>
+<p>El marco internacional de referencia para que los datos científicos y biomédicos puedan reutilizarse sin perder su significado son los <strong>principios FAIR</strong><span class="citation" data-cites="Wilkinson2016 Sinaci2020"><sup><a href="references.html#ref-Wilkinson2016" role="doc-biblioref">1</a>,<a href="references.html#ref-Sinaci2020" role="doc-biblioref">4</a></sup></span>:</p>
+<ol type="1">
+<li><strong><em>Findable</em> (Localizable):</strong> todo conjunto de datos y cada registro relevante debe tener un identificador único y persistente junto con metadatos descriptivos claros que permitan encontrarlo en un catálogo, igual que cada libro en una biblioteca médica tiene una signatura exacta.</li>
+<li><strong><em>Accessible</em> (Accesible):</strong> una vez localizado, debe existir un protocolo transparente y seguro de acceso (autenticación, autorización y auditoría). «Accesible» en medicina <strong>no significa público ni abierto a cualquiera</strong>, sino obtenible bajo reglas legales y éticas verificables.</li>
+<li><strong><em>Interoperable</em> (Interoperable):</strong> los datos deben usar formatos y vocabularios estándar compartidos para que distintos programas y hospitales «hablen el mismo idioma» sin ambigüedad semántica.</li>
+<li><strong><em>Reusable</em> (Reutilizable):</strong> los datos deben ir acompañados de documentación precisa sobre cómo se recogieron, qué criterios de inclusión se aplicaron, qué licencias tienen y qué limitaciones presentan (véase <a href="#fig-fair-principles" class="quarto-xref">Figura&nbsp;<span>1.3</span></a>).</li>
+</ol>
+<div id="fig-fair-principles" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-fair-principles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-fair-principles.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fair-principles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.3: Principios FAIR (Findable, Accessible, Interoperable, Reusable) ilustrados con un diagrama que muestra su relación con otros marcos como el CARE y la Open Data Charter. (Fuente: Stephanie Russo Carroll, Ibrahim Garba, Oscar L. Figueroa-Rodríguez, Jarita Holbrook, Raymond Lovett, Simeon Materechera, CC BY 4.0)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Contexto histórico: Origen de los principios FAIR
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los principios FAIR fueron introducidos en 2016 por Wilkinson et al.&nbsp;como respuesta a la crisis de reutilización de datos científicos. Su adopción en el ámbito biomédico ha sido impulsada por la necesidad de compartir datos clínicos entre centros de investigación y hospitales, especialmente en estudios multicéntricos de enfermedades raras o pandémicas.</p>
+</div>
+</div></div><p>Para garantizar esa reutilización segura en el ámbito biomédico se emplean dos herramientas prácticas de trazabilidad:</p>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optimización: Plantillas de <em>Data Cards</em> para IA clínica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Existen plantillas estandarizadas de <em>Data Cards</em> específicas para IA clínica que incluyen secciones obligatorias como ‘Inclusión y exclusión’, ‘Evaluación de sesgos’ y ‘Limitaciones clínicas’. Usar estas plantillas reduce el tiempo de revisión por parte de comités éticos y facilita la replicabilidad de estudios.</p>
+</div>
+</div></div><ul>
+<li><strong>Linaje de datos (<em>data lineage</em>):</strong> es el «árbol genealógico» técnico de cada cifra o cohorte. Permite responder en cualquier momento de dónde salió un valor (qué hospital, qué analizador bioquímico, qué fecha), qué filtros de limpieza se aplicaron y qué transformaciones matemáticas sufrió antes de llegar a un modelo. En clínica funciona de modo análogo a la cadena de custodia de una muestra anatomopatológica desde el quirófano hasta el microscopio.</li>
+<li><strong>Documentación de cohortes (<em>Datasheets for Datasets</em> / <em>Data Cards</em>):</strong> propuesta inspirada en las hojas de especificaciones técnicas de componentes electrónicos<span class="citation" data-cites="Gebru2021"><sup><a href="references.html#ref-Gebru2021" role="doc-biblioref">5</a></sup></span>. Antes de usar un conjunto de datos para entrenar un algoritmo médico, sus creadores redactan una ficha estandarizada que responde a preguntas clave: con qué propósito asistencial se recogió la cohorte, qué rango de edades o sexos incluye, qué grupos están infrarrepresentados, qué errores conocidos contiene y en qué contextos clínicos <strong>no</strong> debe utilizarse<span class="citation" data-cites="Gebru2021"><sup><a href="references.html#ref-Gebru2021" role="doc-biblioref">5</a></sup></span>.</li>
+</ul>
+</section>
+<section id="sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso" class="level2 page-columns page-full" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-c02-01-ecosistema-lecciones-historicas-ia-clinica-caso"><span class="header-section-number">1.4</span> Lecciones históricas en IA clínica: el caso IBM Watson</h2>
+<p>Véase <a href="#fig-ibm-watson-oncology" class="quarto-xref">Figura&nbsp;<span>1.4</span></a>.</p>
+<div id="fig-ibm-watson-oncology" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-ibm-watson-oncology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-ibm-watson-oncology.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ibm-watson-oncology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.4: Interfaz del sistema IBM Watson en una demostración temprana. Este sistema de inteligencia artificial, aunque exitoso en competencias de conocimiento general, enfrentó desafíos significativos al aplicarse a entornos clínicos sin validación prospectiva. (Fuente: Clockready, CC BY-SA 3.0)
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Riesgo crítico: Extrapolación de IA genérica a entornos clínicos sin validación prospectiva
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La migración de sistemas de IA genérica (como IBM Watson) a entornos clínicos sin validación prospectiva en pacientes reales puede llevar a recomendaciones terapéuticas peligrosas. En el caso de Watson for Oncology, el sistema recomendó tratamientos inadecuados o contraindicados en más del 90% de los casos revisados por oncólogos independientes.</p>
+</div>
+</div>
+<p>Uno de los ejemplos educativos más claros sobre por qué la calidad y gobernanza de los datos importan más que la fama de un algoritmo es la experiencia de <strong>IBM Watson for Oncology</strong>. Tras demostrar en 2011 una gran capacidad para responder preguntas de cultura general en el concurso televisivo <em>Jeopardy!</em>, el sistema se presentó como una herramienta capaz de recomendar tratamientos oncológicos personalizados leyendo miles de artículos científicos e historias clínicas.</p>
+<p>Sin embargo, cuando se desplegó en hospitales reales de distintos países surgieron problemas graves que enseñaron tres lecciones permanentes a la informática médica:</p>
+<ol type="1">
+<li><strong>Entrenamiento sobre casos sintéticos o locales no representativos:</strong> en lugar de aprender de grandes cohortes clínicas reales y multicéntricas gobernadas con rigor, buena parte de las recomendaciones se entrenaron con un número reducido de casos hipotéticos redactados por especialistas de un único centro estadounidense, reflejando protocolos y disponibilidad farmacológica locales que no encajaban en hospitales de Europa o Asia.</li>
+<li><strong>Dificultad para leer historia clínica sucia y heterogénea:</strong> la narrativa clínica real contiene negaciones («se descarta infección»), abreviaturas ambiguas y cronologías fragmentadas que confundían la extracción automática cuando no existía estandarización previa.</li>
+<li><strong>Brecha entre demostración mediática y validación clínica prospectiva:</strong> un sistema de apoyo a la decisión médica debe demostrar seguridad, reproducibilidad y trazabilidad del dato en pacientes reales antes de prometer impacto asistencial.</li>
+</ol>
+</section>
+<section id="sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak" class="level2 page-columns page-full" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-c02-01-ecosistema-data-warehouse-data-lake-al-data-lak"><span class="header-section-number">1.5</span> Del <em>Data Warehouse</em> y <em>Data Lake</em> al <em>Data Lakehouse</em></h2>
+<p>Véase <a href="#fig-warehouse-lake-lakehouse" class="quarto-xref">Figura&nbsp;<span>1.6</span></a> (véase <a href="#fig-vid-why-a-data-lakehouse-architecture" class="quarto-xref">Figura&nbsp;<span>1.5</span></a>).</p>
+<div id="fig-vid-why-a-data-lakehouse-architecture" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-why-a-data-lakehouse-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/N8TFwV4Q_w0" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-why-a-data-lakehouse-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.5: Explicación sobre la arquitectura Data Lakehouse y su relevancia en la evolución de almacenamiento de datos.
+</figcaption>
+</figure>
+</div>
+<div id="fig-warehouse-lake-lakehouse" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-warehouse-lake-lakehouse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-warehouse-lake-lakehouse.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-warehouse-lake-lakehouse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.6: Comparación visual entre arquitecturas de <em>Data Warehouse</em>, <em>Data Lake</em> y <em>Data Lakehouse</em> en entornos sanitarios, mostrando el esquema en escritura (<em>schema-on-write</em>), el esquema en lectura (<em>schema-on-read</em>) y las capas híbridas de gobernanza. (Fuente: Nekouš, CC0)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Contexto técnico: Evolución de arquitecturas de almacenamiento
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La transición de <em>Data Warehouse</em> a <em>Data Lakehouse</em> refleja la necesidad de equilibrar flexibilidad y gobernanza. Mientras que los primeros se inspiraron en bases de datos relacionales tradicionales, los segundos incorporan tecnologías de almacenamiento distribuido como Apache Hadoop y Spark, con capas de metadatos gestionadas por sistemas como Apache Iceberg o Delta Lake.</p>
+</div>
+</div></div><p>¿Dónde se guardan físicamente todos estos datos dentro de una red sanitaria? A lo largo de las últimas décadas han evolucionado tres arquitecturas principales de almacenamiento analítico. Podéis entenderlas comparándolas con distintas formas de organizar los suministros y archivos de un gran hospital:</p>
+<ul>
+<li><strong><em>Data Warehouse</em> (Almacén de datos):</strong> equivale a una farmacia hospitalaria con estanterías etiquetadas al milímetro. Antes de guardar cualquier dato, hay que limpiarlo, darle estructura tabular estricta (filas y columnas) y encajarlo en un esquema rígido (<em>schema-on-write</em>). Ofrece gran fiabilidad y rapidez para informes administrativos o consultas estadísticas clásicas, pero resulta rígido y costoso cuando queremos guardar notas clínicas de texto libre, trazados continuos de electrocardiograma o archivos de imagen médica.</li>
+<li><strong><em>Data Lake</em> (Lago de datos):</strong> equivale a una gran nave logística donde se depositan cajas cerradas de cualquier tamaño y formato tal como llegan (tablas, textos, PDF, señales bioeléctricas, imágenes), posponiendo la organización para el momento en que alguien necesite leerlas (<em>schema-on-read</em>). Es flexible y barato para almacenar grandes volúmenes, pero sin gobernanza estricta degenera fácilmente en un <strong>«pantano de datos» (<em>data swamp</em>)</strong>, donde nadie sabe qué versión es válida, si existen duplicados o si los archivos cumplen las normas de calidad.</li>
+<li><strong><em>Data Lakehouse</em> (Lago-almacén):</strong> combina la capacidad del <em>Data Lake</em> para alojar todo tipo de datos heterogéneos con una capa intermedia de gobernanza, metadatos, control transaccional y linaje heredada del <em>Data Warehouse</em><span class="citation" data-cites="Kondylakis2023"><sup><a href="references.html#ref-Kondylakis2023" role="doc-biblioref">3</a></sup></span>. Permite que un mismo repositorio alimente de forma ordenada tanto cuadros de mando clínicos como cohortes de investigación reproducible.</li>
+</ul>
+<div id="tbl-warehouse-lake-lakehouse" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-warehouse-lake-lakehouse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.1: Comparación estructural entre las arquitecturas <em>Data Warehouse</em>, <em>Data Lake</em> y <em>Data Lakehouse</em> en entornos sanitarios
+</figcaption>
+<div aria-describedby="tbl-warehouse-lake-lakehouse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;"><em>Data Warehouse</em></th>
+<th style="text-align: left;"><em>Data Lake</em></th>
+<th style="text-align: left;"><em>Data Lakehouse</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tipos de datos</strong></td>
+<td style="text-align: left;">Estructurados y tabulares</td>
+<td style="text-align: left;">Estructurados, semiestructurados y no estructurados</td>
+<td style="text-align: left;">Todos los tipos clínicos (tablas, texto, señales, imagen)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Momento del esquema</strong></td>
+<td style="text-align: left;">Al escribir (<em>schema-on-write</em>)</td>
+<td style="text-align: left;">Al leer (<em>schema-on-read</em>)</td>
+<td style="text-align: left;">Híbrido con metadatos y validación continua</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gobernanza y calidad</strong></td>
+<td style="text-align: left;">Alta por diseño, pero poco flexible</td>
+<td style="text-align: left;">Baja si no se controla (riesgo de <em>data swamp</em>)</td>
+<td style="text-align: left;">Alta mediante catálogos, linaje y transacciones</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Coste de escalado</strong></td>
+<td style="text-align: left;">Elevado para grandes volúmenes</td>
+<td style="text-align: left;">Bajo en almacenamiento de objetos</td>
+<td style="text-align: left;">Bajo-moderado con alta eficiencia analítica</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Uso sanitario típico</strong></td>
+<td style="text-align: left;">Cuadros de mando y facturación</td>
+<td style="text-align: left;">Archivo bruto de sensores e investigación exploratoria</td>
+<td style="text-align: left;">Plataforma unificada de analítica e IA clínica</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Wilkinson2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Wilkinson MD, Dumontier M, Aalbersberg IjJ, et&nbsp;al. The FAIR Guiding Principles for scientific data management and stewardship. <em>Scientific Data</em>. 2016;3(1). doi:<a href="https://doi.org/10.1038/sdata.2016.18">10.1038/sdata.2016.18</a></div>
+</div>
+<div id="ref-Mollaie2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Mollaie F, Shakoor MH, Sepahvand M, Boostani R. Medical data types in machine learning and their challenges: A comprehensive review. <em>Intelligence-Based Medicine</em>. 2026;15:100427. doi:<a href="https://doi.org/10.1016/j.ibmed.2026.100427">10.1016/j.ibmed.2026.100427</a></div>
+</div>
+<div id="ref-Kondylakis2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Kondylakis H, Kalokyri V, Sfakianakis S, et&nbsp;al. Data infrastructures for AI in medical imaging: a report on the experiences of five EU projects. <em>European Radiology Experimental</em>. 2023;7(1). doi:<a href="https://doi.org/10.1186/s41747-023-00336-x">10.1186/s41747-023-00336-x</a></div>
+</div>
+<div id="ref-Sinaci2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Sinaci AA, Núñez-Benjumea FJ, Gencturk M, et&nbsp;al. From Raw Data to FAIR Data: The FAIRification Workflow for Health Research. <em>Methods of Information in Medicine</em>. 2020;59(S 01):e21-e32. doi:<a href="https://doi.org/10.1055/s-0040-1713684">10.1055/s-0040-1713684</a></div>
+</div>
+<div id="ref-Gebru2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Gebru T, Morgenstern J, Vecchione B, et&nbsp;al. Datasheets for datasets. <em>Communications of the ACM</em>. 2021;64(12):86-92. doi:<a href="https://doi.org/10.1145/3458723">10.1145/3458723</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Prefacio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Prefacio</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-arquitectura-ontologia-datos-clinicos.html" class="pagination-link" aria-label="Arquitectura y Ontología de los Datos Clínicos">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

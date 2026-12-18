@@ -1,0 +1,61 @@
+---
+title: "Práctica 3: Ruido Rician, Armonización Multicéntrica sin Fuga de Datos y Bland-Altman"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Qué características radiómicas resisten mejor el ruido de adquisición (**energía**) frente a las más vulnerables (**curtosis**) bajo ruido Rician (`@sec-c04-03-estandarizacion-crisis-reproducibilidad-adquisicion`).
+2. Cómo corrige la armonización estadística el **efecto de lote** entre dos hospitales preservando la biología del estadio tumoral (`@sec-c04-03-estandarizacion-armonizacion-dominio-caracteristicas`).
+3. Por qué los parámetros de armonización deben ajustarse **solo con entrenamiento** para evitar *data leakage* y cómo verificarlo con **Bland-Altman** (`@sec-c04-03-estandarizacion-pitfalls-metodologicos-criticos-data`).
+
+# Preguntas Conceptuales (Nivel 1.º de Grado en Medicina)
+
+1. **Sensibilidad al ruido:** En un experimento sobre fantomas 3D sintéticos con ruido Rician, la energía mantiene $r = 0{,}99999$ mientras la curtosis cae a $r = 0{,}188$. ¿Por qué sufre tanto la curtosis?
+2. **Efecto de lote hospitalario:** El Hospital B reconstruye sus imágenes con un filtro más nítido que desplaza la entropía hacia arriba $+1{,}8$ unidades respecto al Hospital A. ¿Significa eso que los pacientes del Hospital B tienen tumores más agresivos?
+3. **Regla anti-leakage:** Si calculáis la media y desviación estándar de ComBat juntando los pacientes de entrenamiento y los del hospital externo de prueba, ¿qué error cometéis?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Porque la curtosis depende de la cuarta potencia de las desviaciones respecto a la media, amplificando de forma extrema cualquier pico de ruido en las colas del histograma.
+2. No necesariamente: se trata de un **efecto de lote técnico** debido al filtro de reconstrucción; sin armonización, el modelo confundirá el hospital de origen con la biología tumoral.
+3. Se comete **fuga de datos (*data leakage*)**: el algoritmo conoce la distribución estadística del conjunto de prueba antes de evaluarse, inflando artificialmente el rendimiento publicado.
+:::
+
+# Mini-Laboratorio Guiado en Python
+
+Trabajamos con el fantoma 3D sintético y la cohorte multicéntrica sintética `cohorte_multicentro_sintetica.csv` (`60` casos divididos en `train` y `test`, `SEED = 42`, cero PHI). Completad `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+Para comprobar el benchmark masivo en GPU de `raptor` sin detener `vLLM`:
+
+```bash
+run-gpu /home/agente/mayordomo/.agents/skills/radiomics-cuda-lab/scripts/radiomics_sim.py --env medagents -- --benchmark-stability --phantoms 20 --shape 128,128,64 --device cuda
+```
+
+![Comparación antes y después de la armonización por lotes ajustada exclusivamente en el conjunto de entrenamiento.](fig_armonizacion_cap03.png){#fig-cap03-ref}
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_referencia.json`)
+
+Resultados deterministas calculados con `radiomics_sim.py` y `biostats_suite.py`:
+
+- **Estabilidad ruido Rician (CPU 5 fantomas):** `energy_pearson_r = 0.99999`, `kurtosis_pearson_r = 0.18806`.
+- **Estabilidad ruido Rician (GPU `raptor` RTX 6000 Ada, 20 fantomas `128×128×64`, `4.11 s`):** `energy_pearson_r = 1.0`, `kurtosis_pearson_r = 0.99679` en fantomas de mayor tamaño/señal.
+- **Bland-Altman en `test` ANTES de armonizar:** sesgo = `0.89609` (IC 95 %: `[0.44397, 1.34821]`), límites de concordancia `[-0.99734, 2.78952]`.
+- **Bland-Altman en `test` DESPUÉS de armonizar (`train`-only):** sesgo reducido a `0.21167` (IC 95 %: `[0.10224, 0.3211]`), límites estrechados a `[-0.2466, 0.66994]`.
+:::

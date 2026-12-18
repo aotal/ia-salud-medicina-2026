@@ -1,0 +1,48 @@
+---
+title: "Práctica 2: Espacio Latente, Generación y Difusión"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+1. Comprender qué es una coordenada en el **espacio latente** y cómo permite pasar de forma continua de una anatomía sana a una con lesión (`@sec-c03-02-modelos-reduccion-dimensionalidad-espacio-la`).
+2. Distinguir intuitivamente los riesgos y virtudes de VAE, GAN (*mode collapse*) y modelos de difusión (`@sec-c03-02-modelos-modelos-difusion-probabilistica-tran`).
+3. Simular cómo la difusión directa va diluyendo progresivamente la señal anatómica en ruido gaussiano.
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Transcripción biológica y VAE:** En la analogía del capítulo entre un Autoencoder Variacional y la transcripción de ADN a ARN mensajero, ¿qué papel cumple el cuello de botella latente y qué riesgo aparece si forzáis una compresión excesiva?
+2. **El falsificador repetitivo (*mode collapse*):** Una GAN entrenada para generar radiografías aprende a dibujar con perfección absoluta un único tórax de varón adulto y repite variaciones mínimas de esa única imagen porque el Discriminador siempre la da por buena. ¿Cómo afecta esto si usáis esas imágenes para entrenar un detector de patologías raras?
+3. **Límite de la síntesis TC desde RM:** Un modelo de traducción imagen-a-imagen estima un TC sintético a partir de una RM para planificar radioterapia sin radiación extra. ¿Por qué sigue siendo obligatorio revisar posibles omisiones de lesiones pequeñas?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. El espacio latente actúa como un mensaje resumido que conserva las instrucciones esenciales sin guardar todos los píxeles; si se comprime demasiado, se pierden detalles finos y las imágenes salen borrosas.
+2. Aunque cada imagen individual parezca nítida, la cohorte sintética carece de diversidad anatómica y de variabilidad patológica, empeorando el rendimiento real del clasificador.
+3. Si una lesión pequeña no dejó señal clara en la RM de entrada, el modelo generativo puede "suavizarla" hacia tejido sano normal porque es lo más probable estadísticamente.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los bloques `# TODO 1`, `# TODO 2` y `# TODO 3` en `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- Distancia euclídea en el espacio latente entre `z_A = [0.0, 0.0]` y `z_B = [1.0, 0.8]`: `1.2806`.
+- Punto medio latente (`alpha = 0.5`): `[0.5, 0.4]`.
+- La relación señal-ruido desciende de `2.5615` ($t=0{,}30$) a `0.908` ($t=0{,}85$) conforme la difusión destruye la estructura visual.
+:::

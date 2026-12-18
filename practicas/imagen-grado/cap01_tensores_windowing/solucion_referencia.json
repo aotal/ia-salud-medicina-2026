@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "forma_original": [
+    32,
+    128,
+    128
+  ],
+  "forma_isotropica": [
+    96,
+    96,
+    96
+  ],
+  "valores_unicos_mascara_order0": [
+    0,
+    1
+  ],
+  "fraccion_etiquetas_invalidas_order1": 0.00119,
+  "volumen_original_mm3": 825.19,
+  "volumen_isotropico_mm3": 771.0,
+  "error_relativo_volumen": 0.065667,
+  "rango_ventana_pulmon": [
+    0.2122,
+    0.943
+  ],
+  "rango_ventana_tejido": [
+    0.0,
+    0.8057
+  ]
+}

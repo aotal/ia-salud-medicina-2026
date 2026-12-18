@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; El Flujo Técnico End-to-End y la Ingeniería Radiómica – Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03-estandarizacion-tecnica-armonizacion.html" rel="next">
+<link href="./01-fundamentos-biologicos-textura-fenotipado.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-flujo-tecnico-ingenieria-radiomica.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El Flujo Técnico End-to-End y la Ingeniería Radiómica</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Descifrar-la-Textura-Invisible--Radiómica,-Armonización-y-Biomarcadores-Cuantitativos.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-biologicos-textura-fenotipado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-flujo-tecnico-ingenieria-radiomica.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El Flujo Técnico End-to-End y la Ingeniería Radiómica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-estandarizacion-tecnica-armonizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estandarización Técnica y Armonización Multicéntrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-calidad-metodologica-traslacion-clinica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-radiogenomica-delta-aplicaciones-clinicas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c02-02-flujo-arquitectura-completa-pipeline-radio" id="toc-sec-c02-02-flujo-arquitectura-completa-pipeline-radio" class="nav-link active" data-scroll-target="#sec-c02-02-flujo-arquitectura-completa-pipeline-radio"><span class="header-section-number">2.1</span> Arquitectura completa del pipeline radiómico</a></li>
+  <li><a href="#sec-c02-02-flujo-decisiones-criticas-preprocesamiento" id="toc-sec-c02-02-flujo-decisiones-criticas-preprocesamiento" class="nav-link" data-scroll-target="#sec-c02-02-flujo-decisiones-criticas-preprocesamiento"><span class="header-section-number">2.2</span> Decisiones críticas de preprocesamiento</a>
+  <ul class="collapse">
+  <li><a href="#sec-c02-02-flujo-resampling-isotropico-voxeles" id="toc-sec-c02-02-flujo-resampling-isotropico-voxeles" class="nav-link" data-scroll-target="#sec-c02-02-flujo-resampling-isotropico-voxeles"><span class="header-section-number">2.2.1</span> <em>Resampling</em> isotrópico de vóxeles</a></li>
+  <li><a href="#sec-c02-02-flujo-normalizacion-intensidades" id="toc-sec-c02-02-flujo-normalizacion-intensidades" class="nav-link" data-scroll-target="#sec-c02-02-flujo-normalizacion-intensidades"><span class="header-section-number">2.2.2</span> Normalización de intensidades</a></li>
+  <li><a href="#sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt" id="toc-sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt" class="nav-link" data-scroll-target="#sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt"><span class="header-section-number">2.2.3</span> Discretización de niveles de gris: <em>Bin Width</em> fijo frente a <em>Bin Count</em> fijo</a></li>
+  </ul></li>
+  <li><a href="#sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano" id="toc-sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano" class="nav-link" data-scroll-target="#sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano"><span class="header-section-number">2.3</span> Filtros de imagen: Laplaciano de Gaussiano y Wavelets</a></li>
+  <li><a href="#sec-c02-02-flujo-seleccion-caracteristicas-control-so" id="toc-sec-c02-02-flujo-seleccion-caracteristicas-control-so" class="nav-link" data-scroll-target="#sec-c02-02-flujo-seleccion-caracteristicas-control-so"><span class="header-section-number">2.4</span> Selección de características y control del sobreajuste (<span class="math inline">\(p \gg n\)</span>)</a></li>
+  <li><a href="#sec-c02-02-flujo-deep-radiomics-fusion-hibrida" id="toc-sec-c02-02-flujo-deep-radiomics-fusion-hibrida" class="nav-link" data-scroll-target="#sec-c02-02-flujo-deep-radiomics-fusion-hibrida"><span class="header-section-number">2.5</span> <em>Deep Radiomics</em> y fusión híbrida</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c02-02-flujo-flujo-tecnico-end-to-end-ingenieria" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El Flujo Técnico End-to-End y la Ingeniería Radiómica</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Convertir una exploración hospitalaria en un modelo predictivo fiable requiere mucho más que pulsar un botón sobre una imagen DICOM. Si la preparación numérica previa cambia, la misma lesión de un mismo paciente puede arrojar valores de textura completamente distintos. Por ello, la ingeniería radiómica sigue una cadena secuencial estricta donde cada eslabón condiciona al siguiente<span class="citation" data-cites="vanTimmeren2020 vanGriethuysen2017"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a>,<a href="references.html#ref-vanGriethuysen2017" role="doc-biblioref">2</a></sup></span>.</p>
+<div id="imp-pipeline-secuencial" class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Importante&nbsp;2.1: Documentar cada parámetro de preprocesamiento antes de extraer características
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Registrar el <em>kernel</em> de resampling, la estrategia de discretización, el valor de <span class="math inline">\(\sigma\)</span> en LoG y los umbrales de selección. Sin trazabilidad completa, ningún resultado radiómico es reproducible ni comparable entre centros.</p>
+</div>
+</div>
+<section id="sec-c02-02-flujo-arquitectura-completa-pipeline-radio" class="level2 page-columns page-full" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-c02-02-flujo-arquitectura-completa-pipeline-radio"><span class="header-section-number">2.1</span> Arquitectura completa del pipeline radiómico</h2>
+<p>El flujo técnico completo (<em>pipeline</em> radiómico) se organiza en siete etapas concatenadas<span class="citation" data-cites="vanTimmeren2020 Forghani2019"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a>,<a href="references.html#ref-Forghani2019" role="doc-biblioref">3</a></sup></span> (véase <a href="#fig-pipeline-radiomico" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>):</p>
+<div id="fig-pipeline-radiomico" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pipeline-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["1. Adquisición&lt;br/&gt;TC / RM / PET"] --&gt; B["2. Segmentación&lt;br/&gt;ROI / VOI 3D"]
+    B --&gt; C["3. Preprocesamiento&lt;br/&gt;Resampling + Normalización + Discretización"]
+    C --&gt; D["4. Extracción&lt;br/&gt;Original + Filtros LoG / Wavelet"]
+    D --&gt; E["5. Selección&lt;br/&gt;ICC + mRMR / LASSO"]
+    E --&gt; F["6. Modelado&lt;br/&gt;Clasificación / Supervivencia"]
+    F --&gt; G["7. Validación&lt;br/&gt;Cruzada Anidada + Externa"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pipeline-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.1: Arquitectura del pipeline radiómico: flujo de trabajo desde la adquisición de la imagen médica hasta la validación del modelo predictivo.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Adquisición y reconstrucción:</strong> obtención de la imagen física (TC, RM o PET) con un protocolo documentado.</li>
+<li><strong>Delimitación o segmentación (ROI/VOI):</strong> definición de la región bidimensional o volumen tridimensional de interés —manual, semiautomática o automática— que aísla la lesión del resto de la anatomía.</li>
+<li><strong>Preprocesamiento físico y geométrico:</strong> homogeneización del tamaño de los vóxeles, normalización de intensidades y discretización en niveles de gris.</li>
+<li><strong>Extracción de características:</strong> cálculo matemático de descriptores de primer orden, textura, forma 3D y filtros multiescala<span class="citation" data-cites="vanGriethuysen2017"><sup><a href="references.html#ref-vanGriethuysen2017" role="doc-biblioref">2</a></sup></span>.</li>
+<li><strong>Filtrado de estabilidad y selección de variables:</strong> descarte de rasgos sensibles al observador o redundantes y reducción dimensional para evitar el sobreajuste.</li>
+<li><strong>Modelado predictivo:</strong> entrenamiento de clasificadores o modelos de supervivencia que combinan los biomarcadores elegidos con variables clínicas.</li>
+<li><strong>Validación interna y externa:</strong> comprobación del rendimiento, la calibración y la utilidad clínica en cohortes independientes<span class="citation" data-cites="vanTimmeren2020 Shao2026"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a>,<a href="references.html#ref-Shao2026" role="doc-biblioref">4</a></sup></span>.</li>
+</ol>
+</section>
+<section id="sec-c02-02-flujo-decisiones-criticas-preprocesamiento" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-c02-02-flujo-decisiones-criticas-preprocesamiento"><span class="header-section-number">2.2</span> Decisiones críticas de preprocesamiento</h2>
+<p>Antes de calcular una sola matriz de textura, deben tomarse tres decisiones técnicas determinantes para que los números tengan sentido físico comparable entre pacientes<span class="citation" data-cites="vanTimmeren2020 Whybra2024"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a>,<a href="references.html#ref-Whybra2024" role="doc-biblioref">5</a></sup></span>:</p>
+<section id="sec-c02-02-flujo-resampling-isotropico-voxeles" class="level3 page-columns page-full" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="sec-c02-02-flujo-resampling-isotropico-voxeles"><span class="header-section-number">2.2.1</span> <em>Resampling</em> isotrópico de vóxeles</h3>
+<p>Las exploraciones clínicas suelen ser <strong>anisotrópicas</strong>: por ejemplo, un corte axial de TC puede tener píxeles finos de <span class="math inline">\(0{,}6\text{ mm} \times 0{,}6\text{ mm}\)</span> pero un grosor entre cortes de <span class="math inline">\(3{,}0\text{ mm}\)</span>. Si calculamos una matriz GLCM buscando «vecinos a distancia de <span class="math inline">\(1\)</span> vóxel», en dirección horizontal estaremos comparando puntos separados <span class="math inline">\(0{,}6\text{ mm}\)</span>, mientras que en dirección vertical estaremos saltando <span class="math inline">\(3{,}0\text{ mm}\)</span> (<span class="math inline">\(5\)</span> veces más lejos). Esto rompe por completo el significado isotrópico de las matrices 3D.</p>
+<p>El <strong>reescalado isotrópico (<em>resampling</em>)</strong> reconstruye la rejilla para que todos los vóxeles sean cubos idénticos (habitualmente <span class="math inline">\(1 \times 1 \times 1\text{ mm}^3\)</span>), usando interpolación suave (trilineal o <em>B-spline</em> cúbica) para las intensidades de la imagen y <strong>vecino más cercano (<em>nearest neighbor</em>)</strong> para la máscara binaria de segmentación, de modo que nunca aparezcan etiquetas fraccionarias artificiales en el contorno<span class="citation" data-cites="vanTimmeren2020"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a></sup></span> (véase <a href="#fig-anisotropia-vs-isotropia" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>) (para los fundamentos matemáticos de la interpolación, véase <a href="apendice-fundamentos.html#sec-apendice-escalas-normalizacion" class="quarto-xref"><span>Sección A.2</span></a>).</p>
+<div id="fig-anisotropia-vs-isotropia" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-anisotropia-vs-isotropia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    subgraph Antes ["Antes: Rejilla Anisotrópica"]
+        direction TB
+        A1["Píxeles finos en plano: 0.6 mm x 0.6 mm"]
+        A2["Grosor de corte grueso: 3.0 mm"]
+        A3(("Distancia de salto\ndesigual según dirección"))
+        A1 --- A3
+        A2 --- A3
+    end
+
+    subgraph Despues ["Después: Rejilla Isotrópica (Resampling)"]
+        direction TB
+        B1["Vóxeles cúbicos idénticos: 1x1x1 mm³"]
+        B2(("Distancia isotrópica\ny homogénea"))
+        B1 --- B2
+    end
+
+    Antes == Interpolación Trilineal / B-spline ==&gt; Despues
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anisotropia-vs-isotropia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.2: Comparación entre una rejilla de vóxeles anisotrópica (resolución fina en el plano, grosor de corte elevado) y una rejilla isotrópica tras el reescalado, donde todos los vóxeles son cubos idénticos.
+</figcaption>
+</figure>
+</div>
+<div id="cau-interpolacion-mascara" class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Precaución&nbsp;2.1: Aplicar <em>nearest neighbor</em> exclusivamente a la máscara de segmentación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Utilizar interpolación trilineal o <em>B-spline</em> para las intensidades de imagen, pero <strong>nunca</strong> para la máscara binaria de la ROI. Una interpolación suave sobre etiquetas genera valores fraccionarios (p.&nbsp;ej., <span class="math inline">\(0{,}47\)</span>) que corrompen el contorno y alteran silenciosamente todos los descriptores de forma y textura posteriores.</p>
+</div>
+</div>
+</section>
+<section id="sec-c02-02-flujo-normalizacion-intensidades" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="sec-c02-02-flujo-normalizacion-intensidades"><span class="header-section-number">2.2.2</span> Normalización de intensidades</h3>
+<p>Mientras que la tomografía computarizada mide atenuación absoluta en <strong>Unidades Hounsfield (HU)</strong> calibradas respecto al agua (<span class="math inline">\(0\text{ HU}\)</span>) y al aire (<span class="math inline">\(-1000\text{ HU}\)</span>), la resonancia magnética convencional entrega intensidades relativas cuya escala arbitraria cambia de un paciente a otro y de un equipo a otro. Por eso, en RM suele aplicarse una normalización previa —como el reescalado <em>z-score</em> dentro de la región o del órgano de referencia— antes de extraer textura<span class="citation" data-cites="vanTimmeren2020"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a></sup></span>.</p>
+</section>
+<section id="sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="sec-c02-02-flujo-discretizacion-niveles-gris-bin-widt"><span class="header-section-number">2.2.3</span> Discretización de niveles de gris: <em>Bin Width</em> fijo frente a <em>Bin Count</em> fijo</h3>
+<p>Las matrices de textura (GLCM, GLRLM, GLSZM, NGTDM) no pueden trabajar con miles de valores decimales continuos porque la matriz resultaría gigantesca y casi vacía. Necesitamos agrupar las intensidades continuas en un número manejable de cajones o intervalos discretos (<em>bins</em>). En radiómica existen dos estrategias principales, cuya elección cambia radicalmente las métricas finales<span class="citation" data-cites="vanGriethuysen2017 Zwanenburg2020"><sup><a href="references.html#ref-vanGriethuysen2017" role="doc-biblioref">2</a>,<a href="references.html#ref-Zwanenburg2020" role="doc-biblioref">6</a></sup></span>:</p>
+<ul>
+<li><strong>Ancho de intervalo fijo (<em>Fixed Bin Width</em>, FBW):</strong> cada cajón mide siempre la misma amplitud física (por ejemplo, <span class="math inline">\(\text{bin width} = 25\text{ HU}\)</span> en TC). Es la opción recomendada cuando las unidades tienen significado físico absoluto (TC o PET en SUV), porque una diferencia de <span class="math inline">\(50\text{ HU}\)</span> representa siempre un salto de <span class="math inline">\(2\)</span> cajones en cualquier paciente. Si <span class="math inline">\(x_{\min}\)</span> es el límite inferior del rango, el nivel discreto asignado al vóxel <span class="math inline">\(x\)</span> viene dado por: <span class="math display">\[
+X_d(x) = \left\lfloor \frac{x - x_{\min}}{w} \right\rfloor + 1
+\]</span> donde <span class="math inline">\(w\)</span> es el ancho fijo elegido.</li>
+<li><strong>Número fijo de intervalos (<em>Fixed Bin Count</em>, FBC):</strong> fija de antemano cuántos cajones habrá dentro de cada tumor (por ejemplo, <span class="math inline">\(N_g = 64\)</span> o <span class="math inline">\(32\)</span> niveles entre el mínimo y el máximo de esa lesión). Actúa a la vez como discretización y como normalización de contraste relativa, por lo que suele utilizarse en <strong>RM convencional</strong> sin escala absoluta. Sin embargo, tiene un riesgo importante: si un tumor es muy homogéneo (rango estrecho) y otro muy heterogéneo (rango amplio), ambos terminan repartidos en <span class="math inline">\(64\)</span> cajones, amplificando artificialmente el ruido en lesiones homogéneas.</li>
+</ul>
+<div id="tbl-discretizacion-bins" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-discretizacion-bins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2.1: Comparación práctica entre las dos estrategias de discretización de niveles de gris
+</figcaption>
+<div aria-describedby="tbl-discretizacion-bins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estrategia de discretización</th>
+<th style="text-align: left;">Cómo funciona</th>
+<th style="text-align: left;">Modalidad recomendada</th>
+<th style="text-align: left;">Precaución clave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><em>Fixed Bin Width</em> (FBW)</strong></td>
+<td style="text-align: left;">Mantiene constante la amplitud física <span class="math inline">\(w\)</span> de cada intervalo</td>
+<td style="text-align: left;">TC (Unidades Hounsfield) y PET (SUV)</td>
+<td style="text-align: left;">Requiere que la escala de intensidad tenga significado físico comparable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><em>Fixed Bin Count</em> (FBC)</strong></td>
+<td style="text-align: left;">Divide el rango <span class="math inline">\([x_{\min}, x_{\max}]\)</span> de cada ROI en <span class="math inline">\(N_g\)</span> cajones fijos</td>
+<td style="text-align: left;">RM convencional (escala arbitraria)</td>
+<td style="text-align: left;">Puede amplificar el ruido en tejidos homogéneos al estirar su rango</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano" class="level2 page-columns page-full" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-c02-02-flujo-filtros-imagen-laplaciano-gaussiano"><span class="header-section-number">2.3</span> Filtros de imagen: Laplaciano de Gaussiano y Wavelets</h2>
+<p>Además de analizar la imagen original, la radiómica moderna aplica filtros matemáticos antes de extraer características para capturar patrones a <strong>múltiples escalas espaciales</strong>, desde detalles celulares finos hasta grandes estructuras arquitecturales<span class="citation" data-cites="Whybra2024 vanGriethuysen2017"><sup><a href="references.html#ref-vanGriethuysen2017" role="doc-biblioref">2</a>,<a href="references.html#ref-Whybra2024" role="doc-biblioref">5</a></sup></span> (véase <a href="#fig-filtrado-multiescala-radiomico" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>):</p>
+<div id="fig-filtrado-multiescala-radiomico" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-filtrado-multiescala-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    subgraph "Filtro Laplaciano de Gaussiano (LoG)"
+        A[Imagen Original] --&gt; B["Desenfoque Gaussiano (σ)"]
+        B --&gt; C["Operador Laplaciano"]
+        C --&gt; D["Realce de Bordes"]
+    end
+
+    subgraph "Transformada Wavelet 3D"
+        E[Volumen 3D Original] --&gt; F["Filtro Pasa-Bajas (L)"]
+        E --&gt; G["Filtro Pasa-Altas (H)"]
+        F &amp; G --&gt; H["8 Subvolúmenes (LLL, LLH, ..., HHH)"]
+    end
+
+    style A fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style E fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style D fill:#e6f3ff,stroke:#007bff,stroke-width:2px
+    style H fill:#e6f3ff,stroke:#007bff,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-filtrado-multiescala-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.3: Esquema del flujo de filtrado matemático en radiómica: a la izquierda, el proceso del Filtro Laplaciano de Gaussiano (LoG) que aplica un desenfoque gaussiano seguido de un operador laplaciano para resaltar bordes a diferentes escalas (controlado por σ). A la derecha, la descomposición de la Transformada Wavelet 3D, que filtra el volumen original en componentes de bajas y altas frecuencias a lo largo de los ejes x, y, z, generando 8 subvolúmenes (LLL, LLH, etc.) para el análisis multiescalar.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Filtro Laplaciano de Gaussiano (LoG):</strong> combina dos pasos intuitivos. Primero aplica un desenfoque gaussiano controlado por el parámetro <span class="math inline">\(\sigma\)</span> (en milímetros) que borra el ruido puntual fino; a continuación aplica un operador laplaciano (segunda derivada espacial) que resalta zonas donde la intensidad cambia rápido, como bordes, tabiques vasculares o nódulos internos. Valores pequeños de <span class="math inline">\(\sigma\)</span> (p.&nbsp;ej., <span class="math inline">\(1\text{ mm}\)</span>) capturan <strong>textura fina</strong>, mientras que valores grandes (<span class="math inline">\(\sigma = 4\text{ o }5\text{ mm}\)</span>) resaltan <strong>estructuras gruesas</strong><span class="citation" data-cites="Whybra2024"><sup><a href="references.html#ref-Whybra2024" role="doc-biblioref">5</a></sup></span>.</li>
+<li><strong>Transformada Wavelet:</strong> descompone el volumen 3D pasando filtros de frecuencias bajas (<code>L</code>, <em>low-pass</em>, que suavizan la imagen y conservan la forma general) y filtros de frecuencias altas (<code>H</code>, <em>high-pass</em>, que aíslan bordes y variaciones rápidas) a lo largo de los tres ejes espaciales (<span class="math inline">\(x, y, z\)</span>). Esto genera <span class="math inline">\(2^3 = 8\)</span> subvolúmenes filtrados (<code>LLL</code>, <code>LLH</code>, <code>LHL</code>, <code>LHH</code>, <code>HLL</code>, <code>HLH</code>, <code>HHL</code>, <code>HHH</code>). El canal <code>LLL</code> muestra una versión suavizada del tumor, mientras que <code>HHH</code> aísla exclusivamente los cambios bruscos tridimensionales de alta frecuencia<span class="citation" data-cites="vanGriethuysen2017 Whybra2024"><sup><a href="references.html#ref-vanGriethuysen2017" role="doc-biblioref">2</a>,<a href="references.html#ref-Whybra2024" role="doc-biblioref">5</a></sup></span>.</li>
+</ul>
+</section>
+<section id="sec-c02-02-flujo-seleccion-caracteristicas-control-so" class="level2 page-columns page-full" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-c02-02-flujo-seleccion-caracteristicas-control-so"><span class="header-section-number">2.4</span> Selección de características y control del sobreajuste (<span class="math inline">\(p \gg n\)</span>)</h2>
+<p>Al combinar características originales con filtros LoG y varias descomposiciones Wavelet, de un solo tumor se extraen fácilmente entre <span class="math inline">\(1000\)</span> y <span class="math inline">\(2000\)</span> variables (<span class="math inline">\(p\)</span>), mientras que las cohortes clínicas suelen reunir apenas entre <span class="math inline">\(80\)</span> y <span class="math inline">\(300\)</span> pacientes (<span class="math inline">\(n\)</span>). En estadística, este desequilibrio (<span class="math inline">\(p \gg n\)</span>) provoca un <strong>sobreajuste grave</strong>: un algoritmo con demasiadas variables puede memorizar coincidencias casuales de los pacientes de entrenamiento y fracasar por completo en pacientes nuevos<span class="citation" data-cites="vanTimmeren2020 Forghani2019"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a>,<a href="references.html#ref-Forghani2019" role="doc-biblioref">3</a></sup></span> (véase <a href="#fig-embudo-seleccion-caracteristicas" class="quarto-xref">Figura&nbsp;<span>2.4</span></a>).</p>
+<div id="fig-embudo-seleccion-caracteristicas" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-embudo-seleccion-caracteristicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    A["Características Iniciales (p &gt; 1000)"] --&gt; B{"1. Estabilidad (ICC &gt;= 0.75)"}
+    B -- "Descarta inestables" --&gt; C["Rasgos Robustos"]
+    C --&gt; D{"2. Redundancia (mRMR / |r| &lt; 0.85)"}
+    D -- "Elimina duplicados" --&gt; E["Conjunto Independiente"]
+    E --&gt; F{"3. Regularización (LASSO / Elastic Net)"}
+    F -- "Penaliza coeficientes" --&gt; G["Firma Compacta (5-15 biomarcadores)"]
+    G --&gt; H{"4. Validación Cruzada Anidada"}
+    H -- "Bucle externo" --&gt; I["Rendimiento Generalizable"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-embudo-seleccion-caracteristicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.4: Esquema del embudo de selección de características en radiómica para mitigar el problema <span class="math inline">\(p \gg n\)</span>. El proceso reduce miles de variables iniciales mediante cuatro etapas: filtrado por estabilidad (ICC), eliminación de redundancia (mRMR), regularización (LASSO/Elastic Net) y validación cruzada anidada para obtener una firma robusta.
+</figcaption>
+</figure>
+</div>
+<div id="cau-sobreajuste-pn" class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia&nbsp;2.2: Evitar reportar un modelo radiómico sin validación externa independiente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Con <span class="math inline">\(p \gg n\)</span>, un clasificador puede alcanzar una precisión del <span class="math inline">\(95\%\)</span> en entrenamiento memorizando ruido estadístico y colapsar a niveles aleatorios en nuevos pacientes. Reservar siempre una cohorte externa —de otro centro, otro escáner o ambos— antes de interpretar cualquier biomarcador como señal biológica real.</p>
+</div>
+</div>
+<p>Para domar esa explosión dimensional sin perder señal biológica, la ingeniería radiómica aplica un embudo en cuatro etapas:</p>
+<ol type="1">
+<li><strong>Estabilidad <em>test-retest</em> e inter-observador (ICC):</strong> primero se eliminan los descriptores que cambian mucho cuando se repite la exploración en pocos minutos (<em>test-retest</em>) o cuando dos radiólogos distintos trazan el contorno del mismo tumor. La fiabilidad se mide con el <strong>Coeficiente de Correlación Intraclase (ICC)</strong>, exigiendo habitualmente <span class="math inline">\(\text{ICC} \ge 0{,}75\)</span> o <span class="math inline">\(\ge 0{,}80\)</span> para retener un rasgo como robusto<span class="citation" data-cites="Zwanenburg2019 Xue2021"><sup><a href="references.html#ref-Zwanenburg2019" role="doc-biblioref">7</a>,<a href="references.html#ref-Xue2021" role="doc-biblioref">8</a></sup></span>.</li>
+<li><strong>Eliminación de redundancia:</strong> muchas métricas radiómicas están estrechamente emparentadas entre sí (por ejemplo, varios descriptores de tamaño crecen juntos con el volumen). Se eliminan pares con correlación muy elevada (p.&nbsp;ej., <span class="math inline">\(|r| &gt; 0{,}85\)</span>) o se utiliza el algoritmo <strong>mRMR</strong> (<em>Minimum Redundancy Maximum Relevance</em>), que premia variables informativas sobre el desenlace clínico que además aporten información distinta entre sí<span class="citation" data-cites="Forghani2019"><sup><a href="references.html#ref-Forghani2019" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Regularización (LASSO y Elastic Net):</strong> en lugar de ajustar una regresión tradicional sin restricciones, <strong>LASSO</strong> añade una penalización proporcional a la suma de los valores absolutos de los coeficientes (<span class="math inline">\(\lambda \sum |\beta_j|\)</span>), encogiendo automáticamente a cero exacto las variables irrelevantes y dejando una firma compacta de <span class="math inline">\(5\)</span> a <span class="math inline">\(15\)</span> biomarcadores. <strong>Elastic Net</strong> combina esa selección dispersa de LASSO con una penalización cuadrática (<em>Ridge</em>) para manejar grupos de variables correlacionadas de forma más estable<span class="citation" data-cites="vanTimmeren2020"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a></sup></span>.</li>
+<li><strong>Validación cruzada anidada (<em>Nested Cross-Validation</em>):</strong> cuando la muestra es limitada, ajustar los hiperparámetros del modelo y evaluar su precisión sobre los mismos pliegues introduce optimismo artificial. La validación cruzada anidada separa un bucle externo (reservado exclusivamente para medir el rendimiento real en datos no vistos) de un bucle interno donde se optimizan la selección de características y el parámetro <span class="math inline">\(\lambda\)</span> de LASSO<span class="citation" data-cites="vanTimmeren2020"><sup><a href="references.html#ref-vanTimmeren2020" role="doc-biblioref">1</a></sup></span>.</li>
+</ol>
+</section>
+<section id="sec-c02-02-flujo-deep-radiomics-fusion-hibrida" class="level2 page-columns page-full" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-c02-02-flujo-deep-radiomics-fusion-hibrida"><span class="header-section-number">2.5</span> <em>Deep Radiomics</em> y fusión híbrida</h2>
+<p>Frente a las características calculadas con fórmulas matemáticas cerradas (<em>handcrafted radiomics</em>), las redes neuronales profundas aprenden automáticamente representaciones internas llamadas <strong><em>embeddings</em></strong> a partir de parches o volúmenes 3D sin que nadie programe ecuaciones previas de textura<span class="citation" data-cites="Afshar2019 Shao2026"><sup><a href="references.html#ref-Shao2026" role="doc-biblioref">4</a>,<a href="references.html#ref-Afshar2019" role="doc-biblioref">9</a></sup></span>.</p>
+<p>Ambos enfoques presentan fortalezas complementarias. Las variables <em>handcrafted</em> son altamente <strong>interpretables</strong> (un médico entiende qué significan la esfericidad o la entropía de un tumor), funcionan bien en cohortes pequeñas de pocos cientos de casos y cuentan con estándares matemáticos estrictos, aunque pueden dejar escapar patrones complejos no capturados por fórmulas predefinidas. En cambio, los <em>embeddings</em> profundos capturan relaciones visuales sutiles a gran escala, pero exigen grandes bases de datos y resultan más opacos<span class="citation" data-cites="Afshar2019"><sup><a href="references.html#ref-Afshar2019" role="doc-biblioref">9</a></sup></span>.</p>
+<p>Por este motivo ha cobrado fuerza la <strong>fusión híbrida (<em>Deep Radiomics</em> integrada)</strong>: combina en un mismo modelo predictivo la firma clásica interpretable (por ejemplo, textura LoG, forma 3D y variables clínicas como estadio o edad) junto con un vector compacto de <em>embeddings</em> extraídos de una red profunda preentrenada<span class="citation" data-cites="Afshar2019 Shao2026"><sup><a href="references.html#ref-Shao2026" role="doc-biblioref">4</a>,<a href="references.html#ref-Afshar2019" role="doc-biblioref">9</a></sup></span>. Al mantener separadas las contribuciones de ambos bloques durante la validación, el equipo clínico puede evaluar si la red profunda aporta realmente información pronóstica adicional más allá de los biomarcadores clásicos explicables.</p>
+
+
+
+<div class="no-row-height column-margin column-container"><div id="tip-fusion-hibrida" class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip&nbsp;2.1: Evaluar la ganancia incremental del bloque profundo por separado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Informar la métrica de rendimiento (p.&nbsp;ej., C-index) del modelo clásico solo, del bloque de <em>embeddings</em> solo y del modelo fusionado. Si la mejora del modelo híbrido frente al clásico no es estadísticamente significativa, la interpretabilidad de las variables <em>handcrafted</em> sigue siendo la opción preferible para toma de decisiones clínicas.</p>
+</div>
+</div></div><div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-vanTimmeren2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Timmeren JE van, Cester D, Tanadini-Lang S, Alkadhi H, Baessler B. Radiomics in medical imaging—<span>«how-to»</span> guide and critical reflection. <em>Insights into Imaging</em>. 2020;11(1). doi:<a href="https://doi.org/10.1186/s13244-020-00887-2">10.1186/s13244-020-00887-2</a></div>
+</div>
+<div id="ref-vanGriethuysen2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Griethuysen JJM van, Fedorov A, Parmar C, et&nbsp;al. Computational Radiomics System to Decode the Radiographic Phenotype. <em>Cancer Research</em>. 2017;77(21):e104-e107. doi:<a href="https://doi.org/10.1158/0008-5472.can-17-0339">10.1158/0008-5472.can-17-0339</a></div>
+</div>
+<div id="ref-Forghani2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Forghani R, Savadjiev P, Chatterjee A, Muthukrishnan N, Reinhold C, Forghani B. Radiomics and Artificial Intelligence for Biomarker and Prediction Model Development in Oncology. <em>Computational and Structural Biotechnology Journal</em>. 2019;17:995-1008. doi:<a href="https://doi.org/10.1016/j.csbj.2019.07.001">10.1016/j.csbj.2019.07.001</a></div>
+</div>
+<div id="ref-Shao2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Shao J, Wei M, Li K, Lv G, Liu K, Guo Y. Radiomics: Current Applications and Future Directions. <em>MedComm</em>. 2026;7(6). doi:<a href="https://doi.org/10.1002/mco2.70773">10.1002/mco2.70773</a></div>
+</div>
+<div id="ref-Whybra2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Whybra P, Zwanenburg A, Andrearczyk V, et&nbsp;al. The Image Biomarker Standardization Initiative: Standardized Convolutional Filters for Reproducible Radiomics and Enhanced Clinical Insights. <em>Radiology</em>. 2024;310(2). doi:<a href="https://doi.org/10.1148/radiol.231319">10.1148/radiol.231319</a></div>
+</div>
+<div id="ref-Zwanenburg2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Zwanenburg A, Vallières M, Abdalah MA, et&nbsp;al. The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping. <em>Radiology</em>. 2020;295(2):328-338. doi:<a href="https://doi.org/10.1148/radiol.2020191145">10.1148/radiol.2020191145</a></div>
+</div>
+<div id="ref-Zwanenburg2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Zwanenburg A, Leger S, Agolli L, et&nbsp;al. Assessing robustness of radiomic features by image perturbation. <em>Scientific Reports</em>. 2019;9(1). doi:<a href="https://doi.org/10.1038/s41598-018-36938-4">10.1038/s41598-018-36938-4</a></div>
+</div>
+<div id="ref-Xue2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Xue C, Yuan J, Lo GG, et&nbsp;al. Radiomics feature reliability assessed by intraclass correlation coefficient: a systematic review. <em>Quantitative Imaging in Medicine and Surgery</em>. 2021;11(10):4431-4460. doi:<a href="https://doi.org/10.21037/qims-21-86">10.21037/qims-21-86</a></div>
+</div>
+<div id="ref-Afshar2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Afshar P, Mohammadi A, Plataniotis KN, Oikonomou A, Benali H. From Handcrafted to Deep-Learning-Based Cancer Radiomics: Challenges and Opportunities. <em>IEEE Signal Processing Magazine</em>. 2019;36(4):132-160. doi:<a href="https://doi.org/10.1109/msp.2019.2900993">10.1109/msp.2019.2900993</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./01-fundamentos-biologicos-textura-fenotipado.html" class="pagination-link" aria-label="Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03-estandarizacion-tecnica-armonizacion.html" class="pagination-link" aria-label="Estandarización Técnica y Armonización Multicéntrica">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estandarización Técnica y Armonización Multicéntrica</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

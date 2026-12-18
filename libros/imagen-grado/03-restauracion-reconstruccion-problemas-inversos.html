@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Restauración, Reconstrucción Acelerada y Problemas Inversos – Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-segmentacion-volumetrica-registro-evaluacion.html" rel="next">
+<link href="./02-modelos-generativos-sintesis-intermodalidad.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-restauracion-reconstruccion-problemas-inversos.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Restauración, Reconstrucción Acelerada y Problemas Inversos</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Aprender-a-Mirar-con-Inteligencia-Artificial--Imagenología-Médica-y-Visión-por-Computador.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-visuales-vision-discriminativa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-modelos-generativos-sintesis-intermodalidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos Generativos Visuales y Síntesis Inter-Modalidad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-restauracion-reconstruccion-problemas-inversos.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Restauración, Reconstrucción Acelerada y Problemas Inversos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-segmentacion-volumetrica-registro-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-explicabilidad-robustez-privacidad-imagen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-modelos-vision-lenguaje-multimodales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos Visión-Lenguaje y Multimodales en Radiología</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos-matematicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c04-03-restauracion-problemas-inversos-mal-planteados-es" id="toc-sec-c04-03-restauracion-problemas-inversos-mal-planteados-es" class="nav-link active" data-scroll-target="#sec-c04-03-restauracion-problemas-inversos-mal-planteados-es"><span class="header-section-number">3.1</span> Problemas inversos mal planteados, espacio nulo y regularización</a></li>
+  <li><a href="#sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma" id="toc-sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma" class="nav-link" data-scroll-target="#sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma"><span class="header-section-number">3.2</span> Super-Resolución e isomorfismo con la farmacocinética poblacional</a></li>
+  <li><a href="#sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio" id="toc-sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio" class="nav-link" data-scroll-target="#sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio"><span class="header-section-number">3.3</span> TC de baja dosis (<em>Low-Dose CT</em>) y principio ALARA</a></li>
+  <li><a href="#sec-c04-03-restauracion-alucinaciones-anatomicas-informacion" id="toc-sec-c04-03-restauracion-alucinaciones-anatomicas-informacion" class="nav-link" data-scroll-target="#sec-c04-03-restauracion-alucinaciones-anatomicas-informacion"><span class="header-section-number">3.4</span> Alucinaciones anatómicas, Información de Fisher e incertidumbre epistémica</a></li>
+  <li><a href="#sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es" id="toc-sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es" class="nav-link" data-scroll-target="#sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es"><span class="header-section-number">3.5</span> Reconstrucción acelerada de RM desde el espacio <em>k</em></a></li>
+  <li><a href="#sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa" id="toc-sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa" class="nav-link" data-scroll-target="#sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa"><span class="header-section-number">3.6</span> <em>Inpainting</em> profundo y Reducción de Artefactos Metálicos (MAR)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c04-03-restauracion-restauracion-reconstruccion-acelerad" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Restauración, Reconstrucción Acelerada y Problemas Inversos</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En los sistemas de imagen clásicos, una exploración médica funcionaba casi como una máquina fotográfica determinista: cuantos más rayos X o más tiempo dentro del imán de resonancia se empleaban, más limpia salía la imagen directamente tras aplicar una fórmula matemática fija. En la medicina moderna, en cambio, buscamos reducir la radiación y acortar el tiempo que el paciente permanece inmóvil dentro del escáner. Cuando recogemos menos mediciones físicas de las habituales, la fórmula clásica falla y debemos recurrir a la <strong>inferencia computacional</strong>: usar modelos estadísticos y aprendizaje profundo para deducir la imagen más plausible compatible con los datos limitados<span class="citation" data-cites="Webber2024 Singh2023"><sup><a href="references.html#ref-Webber2024" role="doc-biblioref">1</a>,<a href="references.html#ref-Singh2023" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="sec-c04-03-restauracion-problemas-inversos-mal-planteados-es" class="level2 page-columns page-full" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-c04-03-restauracion-problemas-inversos-mal-planteados-es"><span class="header-section-number">3.1</span> Problemas inversos mal planteados, espacio nulo y regularización</h2>
+<p>Para entender la diferencia entre adquirir y reconstruir, pensad en la sombra que proyecta una mano sobre una pared. Pasar de la mano tridimensional real a su sombra plana en la pared es un <strong>problema directo</strong>: para una posición fija de la mano y la lámpara, solo hay una sombra posible. En cambio, mirar únicamente una sombra borrosa en la pared y tratar de deducir la forma exacta de cada dedo y cada pliegue de la piel es un <strong>problema inverso</strong> (véase <a href="#fig-problema-inverso-directo" class="quarto-xref">Figura&nbsp;<span>3.1</span></a>).</p>
+<div id="fig-problema-inverso-directo" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-problema-inverso-directo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-problema-inverso-directo.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-problema-inverso-directo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.1: Esquema comparativo entre problema directo (único) y problema inverso mal planteado por el espacio nulo. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+<p>En matemáticas y física médica decimos que la señal medida <span class="math inline">\(\mathbf{y}\)</span> se relaciona con la anatomía real <span class="math inline">\(\mathbf{x}\)</span> mediante el operador físico del escáner <span class="math inline">\(\mathcal{A}\)</span> más un ruido inevitable <span class="math inline">\(\boldsymbol{\epsilon}\)</span>:</p>
+<p><span class="math display">\[
+\mathbf{y} = \mathcal{A}(\mathbf{x}) + \boldsymbol{\epsilon}
+\]</span></p>
+<p>Cuando faltan datos (por ejemplo, porque aceleramos el escáner), este problema inverso está <strong>mal planteado (<em>ill-posed</em>)</strong>: existen múltiples anatomías distintas <span class="math inline">\(\mathbf{x}_1, \mathbf{x}_2\)</span> que producirían exactamente las mismas mediciones registradas <span class="math inline">\(\mathbf{y}\)</span>. Todas esas diferencias invisibles para el sensor forman lo que se denomina el <strong>espacio nulo</strong> del operador <span class="math inline">\(\mathcal{A}\)</span>: componentes de la imagen que el aparato no midió o anuló por completo.</p>
+<p>Para elegir una solución anatómica coherente entre infinitas candidatas matemáticas, los algoritmos introducen una <strong>regularización</strong> o conocimiento previo aprendido (<em>prior</em>):</p>
+<p><span class="math display">\[
+\hat{\mathbf{x}} = \arg\min_{\mathbf{x}} \; \underbrace{\|\mathcal{A}(\mathbf{x}) - \mathbf{y}\|_2^2}_{\text{Fidelidad a los datos medidos}} + \lambda \, \underbrace{\mathcal{R}(\mathbf{x})}_{\text{Conocimiento previo (prior)}}
+\]</span></p>
+<p>El primer bloque obliga a que la imagen reconstruida <span class="math inline">\(\hat{\mathbf{x}}\)</span> explique fielmente lo que sí midió el escáner <span class="math inline">\(\mathbf{y}\)</span>; el segundo bloque (<span class="math inline">\(\mathcal{R}(\mathbf{x})\)</span>), ponderado por un factor <span class="math inline">\(\lambda\)</span>, penaliza soluciones ruidosas o biológicamente absurdas aprovechando patrones anatómicos aprendidos de miles de estudios previos<span class="citation" data-cites="Webber2024 Barbano2025"><sup><a href="references.html#ref-Webber2024" role="doc-biblioref">1</a>,<a href="references.html#ref-Barbano2025" role="doc-biblioref">3</a></sup></span>.</p>
+</section>
+<section id="sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma" class="level2 page-columns page-full" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-c04-03-restauracion-super-resolucion-e-isomorfismo-farma"><span class="header-section-number">3.2</span> Super-Resolución e isomorfismo con la farmacocinética poblacional</h2>
+<p>Véase <a href="#fig-super-resolucion" class="quarto-xref">Figura&nbsp;<span>3.2</span></a>.</p>
+<div id="fig-super-resolucion" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-super-resolucion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-super-resolucion.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-super-resolucion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.2: Ejemplo de super-resolución en imágenes médicas, mostrando una sección de baja resolución mejorada a una versión de alta resolución con estructuras anatómicas detalladas. (Fuente: Andy Nestl, CC BY-SA 3.0)
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Precaución: Riesgo de sobreajuste en Super-Resolución
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La reconstrucción de alta resolución a partir de datos limitados puede inducir <strong>sobreajuste</strong> (<em>overfitting</em>), generando estructuras que no existen en la realidad. Si el modelo previo (<em>prior</em>) está basado en una población no representativa o en patrones anatómicos estereotipados, puede distorsionar lesiones reales o inventar detalles que no están presentes en el paciente. Validar siempre la reconstrucción con imágenes de referencia o estudios complementarios.</p>
+</div>
+</div>
+<p>La <strong>Super-Resolución</strong> consiste en tomar una exploración adquirida con baja resolución espacial —por ejemplo, cortes gruesos con bordes escalonados— y estimar una versión más nítida con detalles de alta frecuencia espacial recuperados. Es equivalente a intentar restaurar el detalle de un texto ligeramente pixelado sabiendo cómo se escriben las letras del idioma.</p>
+<p>En ciencias biomédicas básicas, este mecanismo encuentra un claro <strong>isomorfismo en la farmacocinética poblacional bajo muestreo disperso</strong>. Cuando un laboratorio evalúa cómo sube y baja la concentración de un fármaco en la sangre de un paciente, lo ideal sería realizar veinte extracciones seguidas; si por comodidad clínica solo podemos tomar dos o tres muestras aisladas en el tiempo, la curva completa es un problema inverso indeterminado. Para reconstruir el perfil completo entre extracciones, el farmacólogo combina esas dos mediciones reales del individuo con la curva típica observada en la población general (el modelo <em>prior</em>). El <strong>límite de esta analogía</strong> es crucial: si un paciente concreto sufre una alteración metabólica excepcional que no coincide con el comportamiento poblacional estándar, el modelo previo podría suavizar o enmascarar ese pico anómalo si las muestras fueron demasiado escasas.</p>
+</section>
+<section id="sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-c04-03-restauracion-tc-baja-dosis-low-dose-ct-principio"><span class="header-section-number">3.3</span> TC de baja dosis (<em>Low-Dose CT</em>) y principio ALARA</h2>
+<p>La tomografía computarizada utiliza radiación ionizante, por lo que toda exploración clínica se rige por el principio de protección radiológica <strong>ALARA</strong> (<em>As Low As Reasonably Achievable</em>): emplear la dosis más baja posible que siga permitiendo un diagnóstico seguro. Al bajar la corriente del tubo de rayos X para proteger al paciente, llegan menos fotones al detector y la imagen resultante aparece salpicada por un granulado intenso (ruido cuántico) que dificulta distinguir lesiones sutiles.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Importante: Requisito de conformidad con ALARA
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La reconstrucción bayesiana en TC de baja dosis <strong>no sustituye</strong> el cumplimiento del principio ALARA. Aunque el algoritmo puede mejorar la calidad visual, la dosis física sigue siendo un factor crítico para la seguridad del paciente. Garantizar siempre que la dosis empleada sea la más baja razonablemente alcanzable, incluso cuando se utilicen técnicas avanzadas de reconstrucción.</p>
+</div>
+</div>
+<p>La reconstrucción probabilística bayesiana aborda la <strong>TC de baja dosis</strong> combinando la evidencia ruidosa de la exploración actual con la distribución previa (<em>prior</em>) de estructuras anatómicas limpias aprendida por redes neuronales o modelos de difusión<span class="citation" data-cites="Wang2025 Barbano2025"><sup><a href="references.html#ref-Barbano2025" role="doc-biblioref">3</a>,<a href="references.html#ref-Wang2025" role="doc-biblioref">4</a></sup></span>. En términos sencillos del teorema de Bayes (véase <a href="apendice-fundamentos-matematicos.html#sec-apendice-probabilidad-fourier" class="quarto-xref"><span>Sección A.4</span></a>), no nos preguntamos solo “qué imagen produce este ruido”, sino “dada esta medición ruidosa, cuál es la anatomía limpia más probable”. De este modo se suprime el granulado estadístico sin emborronar los contornos reales del órgano.</p>
+</section>
+<section id="sec-c04-03-restauracion-alucinaciones-anatomicas-informacion" class="level2 page-columns page-full" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-c04-03-restauracion-alucinaciones-anatomicas-informacion"><span class="header-section-number">3.4</span> Alucinaciones anatómicas, Información de Fisher e incertidumbre epistémica</h2>
+<p>Véase <a href="#fig-alucinaciones-anatomicas" class="quarto-xref">Figura&nbsp;<span>3.4</span></a> (véase <a href="#fig-vid-uncertainty-quantification-in-medica" class="quarto-xref">Figura&nbsp;<span>3.3</span></a>).</p>
+<div id="fig-vid-uncertainty-quantification-in-medica" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-uncertainty-quantification-in-medica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/6mZsNRcwK-s" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-uncertainty-quantification-in-medica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.3: Explicación técnica sobre la cuantificación de la incertidumbre en la segmentación de imágenes médicas usando Flujos Normalizantes, relevante para entender la incertidumbre epistémica en modelos de reconstrucción médica.
+</figcaption>
+</figure>
+</div>
+<div id="fig-alucinaciones-anatomicas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-alucinaciones-anatomicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-alucinaciones-anatomicas.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alucinaciones-anatomicas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.4: Ejemplo de alucinación anatómica en TC de dosis ultrabaja: el algoritmo genera un falso positivo de alta confianza a partir del ruido cuántico. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Advertencia: Alucinación anatómica y riesgo de diagnóstico falso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La alucinación anatómica puede generar <strong>estructuras falsas</strong> con apariencia clínica realista, como nódulos, vías o texturas óseas inexistentes. Este fenómeno no se limita a la visualización, sino que puede afectar directamente al diagnóstico. Revisar siempre las reconstrucciones con imágenes de baja dosis o estudios alternativos, y evitar tomar decisiones clínicas basadas únicamente en imágenes “demasiado limpias” obtenidas con pocos datos reales.</p>
+</div>
+</div>
+<p>Existe un peligro silencioso cuando un modelo reconstructivo es demasiado potente y dispone de muy pocos datos reales de entrada: la <strong>alucinación anatómica</strong><span class="citation" data-cites="Granstedt2025"><sup><a href="references.html#ref-Granstedt2025" role="doc-biblioref">5</a></sup></span>. Lejos de ser un fenómeno místico, en estadística médica puede definirse con precisión como un <strong>falso positivo de alta confianza</strong> o una estructura falsa generada para rellenar el espacio nulo: el algoritmo “inventa” un pequeño vaso sanguíneo, elimina un micro-nódulo real o dibuja una textura trabecular nítida en una zona donde el escáner no recogió suficiente información física para confirmar si dicha estructura existía o no<span class="citation" data-cites="Granstedt2025"><sup><a href="references.html#ref-Granstedt2025" role="doc-biblioref">5</a></sup></span>.</p>
+<p>Dos conceptos estadísticos sencillos ayudan a vigilar este riesgo:</p>
+<ul>
+<li><strong>Límites de Información de Fisher:</strong> miden cuánta información utilizable contiene realmente la señal física registrada sobre un detalle pequeño. Si la dosis de fotones fue tan extrema que borró por completo la huella física de una lesión de <span class="math inline">\(2\text{ mm}\)</span>, ninguna fórmula ni red neuronal por sofisticada que sea puede <em>medir</em> lo que físicamente no quedó registrado; cualquier detalle que aparezca ahí procede de suposiciones estadísticas, no del paciente.</li>
+<li><strong>Incertidumbre epistémica:</strong> representa la duda del propio modelo por falta de experiencia previa con casos similares (por ejemplo, una anatomía posquirúrgica rara o una prótesis infrecuente). Si un sistema reconstructivo genera cinco versiones plausibles ligeramente distintas a partir de los mismos datos y muestra dónde divergen entre sí, el médico puede identificar inmediatamente en qué regiones la reconstrucción es fiable y en cuáles el algoritmo está adivinando<span class="citation" data-cites="Barbano2025"><sup><a href="references.html#ref-Barbano2025" role="doc-biblioref">3</a></sup></span>.</li>
+</ul>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota: Interpretación clínica de la incertidumbre epistémica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La incertidumbre epistémica no es un fallo del modelo, sino una <strong>medida de su ignorancia</strong> sobre casos atípicos. En medicina, esto se traduce en la necesidad de revisar con especial atención las reconstrucciones de pacientes con anatomías no comunes (posquirúrgicos, prótesis, etc.)<span class="citation" data-cites="Barbano2025"><sup><a href="references.html#ref-Barbano2025" role="doc-biblioref">3</a></sup></span>. Si el sistema muestra múltiples reconstrucciones plausibles, el médico debe interpretarlas como una señal de que el modelo no está seguro de la solución, no como una contradicción entre los datos.</p>
+</div>
+</div></div><div id="tbl-riesgos-reconstruccion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-riesgos-reconstruccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3.1: Conceptos fundamentales para auditar la fiabilidad de una imagen reconstruida por IA<span class="citation" data-cites="Granstedt2025 Barbano2025"><sup><a href="references.html#ref-Barbano2025" role="doc-biblioref">3</a>,<a href="references.html#ref-Granstedt2025" role="doc-biblioref">5</a></sup></span>
+</figcaption>
+<div aria-describedby="tbl-riesgos-reconstruccion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Concepto</th>
+<th style="text-align: left;">Significado intuitivo</th>
+<th style="text-align: left;">Implicación para el estudiante de Medicina</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Espacio nulo</strong></td>
+<td style="text-align: left;">Lo que el escáner no llegó a medir</td>
+<td style="text-align: left;">Zona donde el algoritmo puede rellenar sin control físico</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Información de Fisher</strong></td>
+<td style="text-align: left;">Cantidad real de señal física capturada</td>
+<td style="text-align: left;">Pone un techo físico a la precisión máxima alcanzable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Incertidumbre epistémica</strong></td>
+<td style="text-align: left;">Duda por falta de casos similares en entrenamiento</td>
+<td style="text-align: left;">Señala dónde el modelo no está seguro de lo reconstruido</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Alucinación anatómica</strong></td>
+<td style="text-align: left;">Detalle nítido pero falso que no está en el paciente</td>
+<td style="text-align: left;">Exige desconfiar de imágenes “demasiado bonitas” con pocos datos</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es" class="level2 page-columns page-full" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es"><span class="header-section-number">3.5</span> Reconstrucción acelerada de RM desde el espacio <em>k</em></h2>
+<p>A diferencia de una cámara o de una TC convencional, un equipo de resonancia magnética no captura directamente los píxeles del órgano; primero registra frecuencias espaciales de ondas de radio en una rejilla matemática llamada <strong>espacio <em>k</em></strong><span class="citation" data-cites="Lustig2007 Singh2023"><sup><a href="references.html#ref-Singh2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Lustig2007" role="doc-biblioref">6</a></sup></span> (véase <a href="apendice-fundamentos-matematicos.html#sec-apendice-probabilidad-fourier" class="quarto-xref"><span>Sección A.4</span></a> para su intuición básica con ondas y frecuencias). Para visualizarlo de forma cotidiana, pensad en una partitura musical o en un ecualizador de audio: el centro del espacio <em>k</em> contiene las “notas graves” (el contraste global y la forma general de los órganos), mientras que la periferia almacena las “notas agudas” (los bordes afilados y los detalles pequeños). Para reconstruir la imagen anatómica visible desde esa partitura de frecuencias se aplica una operación matemática estándar llamada transformada de Fourier inversa.</p>
+<p>Recoger todas las líneas del espacio <em>k</em> puede obligar al paciente a permanecer dentro del equipo entre veinte y cuarenta minutos. La técnica de <strong><em>Compressed Sensing</em> con Deep Learning</strong> salta deliberadamente muchas líneas periféricas del espacio <em>k</em> para acelerar la adquisición varias veces, y entrena redes neuronales que eliminan los artefactos de repetición (<em>aliasing</em>) provocados por ese muestreo incompleto, verificando en cada paso que las frecuencias que sí fueron medidas se respeten estrictamente<span class="citation" data-cites="Lustig2007 Singh2023"><sup><a href="references.html#ref-Singh2023" role="doc-biblioref">2</a>,<a href="references.html#ref-Lustig2007" role="doc-biblioref">6</a></sup></span> (véase <a href="#fig-vid-how-to-apply-compressed-sensing-to-2" class="quarto-xref">Figura&nbsp;<span>3.5</span></a>).</p>
+<div id="fig-vid-how-to-apply-compressed-sensing-to-2" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-how-to-apply-compressed-sensing-to-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/nLdqHW8G_cM" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-how-to-apply-compressed-sensing-to-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.5: Este video explica cómo aplicar el <em>Compressed Sensing</em> a la reconstrucción de imágenes 2D de RM utilizando MATLAB, mostrando técnicas iterativas para reconstruir imágenes médicas a partir de mediciones comprimidas.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa" class="level2 page-columns page-full" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-c04-03-restauracion-inpainting-profundo-reduccion-artefa"><span class="header-section-number">3.6</span> <em>Inpainting</em> profundo y Reducción de Artefactos Metálicos (MAR)</h2>
+<p>Cuando un paciente porta implantes dentales, tornillos ortopédicos o prótesis metálicas de cadera, el metal absorbe casi por completo los rayos X de la TC y provoca intensas estrías oscuras y luminosas en abanico que ocultan los tejidos circundantes. En términos matemáticos, las trayectorias de rayos que atravesaron el metal quedan corrompidas o perdidas.</p>
+<p>La <strong>Reducción de Artefactos Metálicos (MAR)</strong> combinada con <strong><em>inpainting</em> profundo</strong> (relleno inteligente de regiones ocultas) localiza primero la huella del metal en los datos brutos de proyección, descarta las mediciones contaminadas y utiliza modelos profundos entrenados con anatomía sana para reconstruir de forma continua los tejidos ocultos tras las estrías<span class="citation" data-cites="Wang2025"><sup><a href="references.html#ref-Wang2025" role="doc-biblioref">4</a></sup></span> (véase <a href="#fig-inpainting-metal-artifact-reduction" class="quarto-xref">Figura&nbsp;<span>3.6</span></a>).</p>
+<div id="fig-inpainting-metal-artifact-reduction" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-inpainting-metal-artifact-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-inpainting-metal-artifact-reduction.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inpainting-metal-artifact-reduction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.6: Reducción de artefactos metálicos (MAR) mediante <em>inpainting</em> profundo sobre una TC sintética con estrías metálicas. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Sugerencia: Validación cruzada con imágenes sin reconstrucción
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para evitar errores en la reconstrucción de tejidos tras artefactos metálicos, es recomendable comparar la imagen reconstruida con la versión sin procesamiento. Esto ayuda a identificar si el <em>inpainting</em> está rellenando correctamente o si hay riesgo de omitir patologías reales ocultas bajo el metal.</p>
+</div>
+</div></div><p>Este procedimiento comparte un <strong>isomorfismo con la cicatrización de heridas guiada por la matriz extracelular</strong>: cuando se produce una pérdida localizada de tejido epitelial o conectivo, las células vecinas sanas migran y proliferan siguiendo la arquitectura y orientación de la matriz extracelular intacta en los bordes de la herida hasta cerrar la discontinuidad. El <strong>límite de la analogía</strong> resulta evidente: en el organismo vivo la regeneración está regida por señales bioquímicas reales presentes en la lesión y puede dejar fibrosis si la pérdida es extensa, mientras que el <em>inpainting</em> digital estima el aspecto más probable estadísticamente a partir del entorno sano, por lo que nunca puede revelar una patología oculta exactamente bajo el metal si ninguna señal física logró atravesarlo.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Webber2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Webber G, Reader AJ. Diffusion models for medical image reconstruction. <em>BJR|Artificial Intelligence</em>. 2024;1(1). doi:<a href="https://doi.org/10.1093/bjrai/ubae013">10.1093/bjrai/ubae013</a></div>
+</div>
+<div id="ref-Singh2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Singh D, Monga A, Moura HL de, Zhang X, Zibetti MVW, Regatte RR. Emerging Trends in Fast MRI Using Deep-Learning Reconstruction on Undersampled k-Space Data: A Systematic Review. <em>Bioengineering</em>. 2023;10(9):1012. doi:<a href="https://doi.org/10.3390/bioengineering10091012">10.3390/bioengineering10091012</a></div>
+</div>
+<div id="ref-Barbano2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Barbano R, Denker A, Chung H, et&nbsp;al. Steerable Conditional Diffusion for Out-of-Distribution Adaptation in Medical Image Reconstruction. <em>IEEE Transactions on Medical Imaging</em>. 2025;44(5):2093-2104. doi:<a href="https://doi.org/10.1109/tmi.2024.3524797">10.1109/tmi.2024.3524797</a></div>
+</div>
+<div id="ref-Wang2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Wang W, Xia J, Luo G, et&nbsp;al. Diffusion model for medical image denoising, reconstruction and translation. <em>Computerized Medical Imaging and Graphics</em>. 2025;124:102593. doi:<a href="https://doi.org/10.1016/j.compmedimag.2025.102593">10.1016/j.compmedimag.2025.102593</a></div>
+</div>
+<div id="ref-Granstedt2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Granstedt J, Kc P, Deshpande R, Garcia V, Badano A. Hallucinations in medical devices. <em>Artificial Intelligence in the Life Sciences</em>. 2025;8:100145. doi:<a href="https://doi.org/10.1016/j.ailsci.2025.100145">10.1016/j.ailsci.2025.100145</a></div>
+</div>
+<div id="ref-Lustig2007" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Lustig M, Donoho D, Pauly JM. Sparse MRI: The application of compressed sensing for rapid MR imaging. <em>Magnetic Resonance in Medicine</em>. 2007;58(6):1182-1195. doi:<a href="https://doi.org/10.1002/mrm.21391">10.1002/mrm.21391</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./02-modelos-generativos-sintesis-intermodalidad.html" class="pagination-link" aria-label="Modelos Generativos Visuales y Síntesis Inter-Modalidad">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos Generativos Visuales y Síntesis Inter-Modalidad</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-segmentacion-volumetrica-registro-evaluacion.html" class="pagination-link" aria-label="Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

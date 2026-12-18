@@ -1,0 +1,177 @@
+/* Screen-edge navigation and right TOC without diagram or margin-note collisions */
+
+@media (min-width: 992px) {
+  body .page-columns,
+  body.floating .page-columns,
+  body.docked .page-columns,
+  body.slimcontent .page-columns,
+  body.fullcontent .page-columns,
+  body.floating.slimcontent .page-columns,
+  body.docked.slimcontent .page-columns {
+    display: grid;
+    gap: 0;
+    grid-template-columns:
+      [screen-start] 0px
+      [screen-start-inset] 220px
+      [sidebar-end page-start page-start-inset] minmax(12px, 1fr)
+      [body-start-outset] 14px
+      [body-start] 10px
+      [body-content-start] minmax(420px, 840px)
+      [body-content-end] 10px
+      [body-end body-end-outset] minmax(12px, 1fr)
+      [page-end-inset page-end toc-start] 215px
+      [screen-end-inset] 0px
+      [screen-end];
+  }
+
+  body.floating .sidebar.sidebar-navigation,
+  body.docked .sidebar.sidebar-navigation,
+  #quarto-sidebar.sidebar-navigation {
+    grid-column: screen-start / sidebar-end !important;
+    grid-row: content-top / page-bottom;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    z-index: 10;
+    padding-left: 1rem;
+    padding-right: 0.75rem;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    background-color: #f8fafc;
+  }
+
+  #quarto-margin-sidebar.sidebar.margin-sidebar {
+    grid-column: toc-start / screen-end !important;
+    grid-row: content-top / page-bottom;
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    z-index: 10 !important;
+    padding-left: 0.75rem;
+    padding-right: 1rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    border-left: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  /* Disjoint grid tracks eliminate horizontal collisions; keep both sidebars expanded */
+  #quarto-sidebar > *:not(.quarto-sidebar-toggle),
+  #quarto-margin-sidebar > *:not(.quarto-sidebar-toggle) {
+    opacity: 1 !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .quarto-sidebar-toggle {
+    display: none !important;
+  }
+
+  /* Keep outset figures/diagrams/tables strictly within the center reading zone */
+  .page-columns .column-body-outset,
+  .page-columns .column-page,
+  .page-columns .column-page-inset {
+    grid-column: body-start-outset / body-end !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  /* Between 992px and 1279px fold margin notes inline with natural flow height */
+  .margin-caption,
+  div.aside,
+  aside:not(.footnotes):not(.sidebar),
+  .column-margin {
+    grid-column: body-content-start / body-content-end !important;
+    width: 100%;
+    height: auto !important;
+    min-height: auto !important;
+    grid-row: auto !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .no-row-height.column-margin.column-container {
+    height: initial !important;
+    overflow: visible !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  body .page-columns,
+  body.floating .page-columns,
+  body.docked .page-columns,
+  body.slimcontent .page-columns,
+  body.fullcontent .page-columns,
+  body.floating.slimcontent .page-columns,
+  body.docked.slimcontent .page-columns {
+    grid-template-columns:
+      [screen-start] 0px
+      [screen-start-inset] 245px
+      [sidebar-end page-start page-start-inset] minmax(16px, 1fr)
+      [body-start-outset] 20px
+      [body-start] 12px
+      [body-content-start] minmax(480px, 820px)
+      [body-content-end] 12px
+      [body-end body-end-outset] 20px
+      [margin-start] minmax(195px, 235px)
+      [margin-end] minmax(16px, 1fr)
+      [toc-start page-end-inset] 230px
+      [page-end screen-end-inset] 0px
+      [screen-end];
+  }
+
+  /* Dedicated right-margin lane strictly separated from the far-right TOC rail */
+  .margin-caption,
+  div.aside,
+  aside:not(.footnotes):not(.sidebar),
+  .column-margin {
+    grid-column: margin-start / margin-end !important;
+    z-index: 5;
+    width: auto;
+    margin-top: 0 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .no-row-height.column-margin.column-container {
+    height: 1em !important;
+    overflow: visible !important;
+  }
+
+  .page-columns .column-page,
+  .page-columns .column-page-inset {
+    grid-column: body-start-outset / body-end !important;
+  }
+}
+
+/* Global diagram, image, video, and table overflow containment */
+.page-columns > * {
+  min-width: 0;
+}
+
+.page-columns .column-body-outset,
+.page-columns .column-page,
+.cell-output-display,
+.mermaid,
+figure.figure,
+.quarto-figure,
+.quarto-video {
+  max-width: 100% !important;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.cell-output-display,
+.quarto-figure > div {
+  overflow-x: auto;
+}
+
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin-inline: auto;
+}
+
+.page-columns table {
+  max-width: 100%;
+}

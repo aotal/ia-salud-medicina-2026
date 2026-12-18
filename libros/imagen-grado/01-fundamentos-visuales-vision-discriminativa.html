@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido – Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-modelos-generativos-sintesis-intermodalidad.html" rel="next">
+<link href="./index.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-fundamentos-visuales-vision-discriminativa.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Aprender-a-Mirar-con-Inteligencia-Artificial--Imagenología-Médica-y-Visión-por-Computador.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-visuales-vision-discriminativa.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-modelos-generativos-sintesis-intermodalidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos Generativos Visuales y Síntesis Inter-Modalidad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-restauracion-reconstruccion-problemas-inversos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Restauración, Reconstrucción Acelerada y Problemas Inversos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-segmentacion-volumetrica-registro-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-explicabilidad-robustez-privacidad-imagen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-modelos-vision-lenguaje-multimodales.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos Visión-Lenguaje y Multimodales en Radiología</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos-matematicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p" id="toc-sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p" class="nav-link active" data-scroll-target="#sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p"><span class="header-section-number">1.1</span> De la imagen médica al tensor matemático: píxeles, vóxeles y anisotropía</a></li>
+  <li><a href="#sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades" id="toc-sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades" class="nav-link" data-scroll-target="#sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades"><span class="header-section-number">1.2</span> Preprocesamiento físico de intensidades y aumento de datos coherente</a></li>
+  <li><a href="#sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn" id="toc-sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn" class="nav-link" data-scroll-target="#sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn"><span class="header-section-number">1.3</span> Redes Neuronales Convolucionales (CNNs) y jerarquía visual</a></li>
+  <li><a href="#sec-c02-01-fundamentos-vision-transformers-vit-patologia-di" id="toc-sec-c02-01-fundamentos-vision-transformers-vit-patologia-di" class="nav-link" data-scroll-target="#sec-c02-01-fundamentos-vision-transformers-vit-patologia-di"><span class="header-section-number">1.4</span> <em>Vision Transformers</em> (ViT) y Patología Digital (<em>Whole Slide Imaging</em>)</a></li>
+  <li><a href="#sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria" id="toc-sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria" class="nav-link" data-scroll-target="#sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria"><span class="header-section-number">1.5</span> Tareas discriminativas clínicas: triaje y detección de lesiones</a></li>
+  <li><a href="#sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza" id="toc-sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza" class="nav-link" data-scroll-target="#sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza"><span class="header-section-number">1.6</span> <em>Transfer Learning</em> frente a aprendizaje auto-supervisado (SSL)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c02-01-fundamentos-fundamentos-visuales-vision-discrimi" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cuando miráis una radiografía de tórax o una lámina histológica al microscopio, vuestra vista distingue al instante formas, contrastes y bordes. Sin embargo, un ordenador no posee ojos ni sentido anatómico: para una máquina, cualquier imagen médica es exclusivamente una <strong>tabla gigante de números</strong>. Comprender cómo se organizan esos números, cómo respetan las dimensiones físicas del cuerpo humano y cómo un algoritmo aprende a reconocer patrones en ellos constituye el punto de partida de toda la visión por computador aplicada a la medicina<span class="citation" data-cites="He2016 Dosovitskiy2020"><sup><a href="references.html#ref-He2016" role="doc-biblioref">1</a>,<a href="references.html#ref-Dosovitskiy2020" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p" class="level2 page-columns page-full" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-c02-01-fundamentos-imagen-medica-al-tensor-matematico-p"><span class="header-section-number">1.1</span> De la imagen médica al tensor matemático: píxeles, vóxeles y anisotropía</h2>
+<p>Véase <a href="#fig-tensores-imagen-medica" class="quarto-xref">Figura&nbsp;<span>1.1</span></a>.</p>
+<div id="fig-tensores-imagen-medica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-tensores-imagen-medica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-tensores-imagen-medica.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tensores-imagen-medica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.1: Representación visual de tensores 2D, 3D y anisotropía espacial frente al reescalado isotrópico en imágenes médicas. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+<p>Si nunca habéis trabajado con matrices o programación, imaginad una hoja de cálculo cuadriculada donde cada casilla guarda un único número que indica cuánta luz o radiación atravesó ese punto: un <code>0</code> representa negro absoluto (por ejemplo, aire) y un número alto representa blanco brillante (por ejemplo, hueso). Esa rejilla plana de filas y columnas es una <strong>matriz</strong>, y cada casilla individual se llama <strong>píxel</strong> (<em>picture element</em>). Cuando trabajamos en informática e inteligencia artificial, usamos la palabra <strong>tensor</strong> como nombre general para estas tablas numéricas de cualquier número de dimensiones: un número aislado es un escalar (0 dimensiones), una fila de números es un vector (1 dimensión), una foto en blanco y negro es una matriz o tensor 2D (alto por ancho), y un volumen tridimensional o un vídeo médico añaden nuevas dimensiones a esa misma idea.</p>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Apoyo paso a paso: escalares, matrices y tensores
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para repasar con ejemplos numéricos qué es un vector, una matriz o un tensor antes de avanzar, consultar <a href="apendice-fundamentos-matematicos.html#sec-apendice-tensores-algebra" class="quarto-xref"><span>Sección A.1</span></a> en el apéndice de este mismo libro.</p>
+</div>
+</div></div><p>Según la técnica exploratoria, las imágenes médicas adoptan distintas formas de tensor:</p>
+<ul>
+<li><strong>Radiografía y mamografía (2D):</strong> son matrices planas <span class="math inline">\(\mathcal{I} \in \mathbb{R}^{H \times W}\)</span>, donde <span class="math inline">\(H\)</span> (<em>height</em>, alto) y <span class="math inline">\(W\)</span> (<em>width</em>, ancho) cuentan cuántos píxeles hay en vertical y horizontal, con una escala muy fina de tonos de gris (<span class="math inline">\(12\)</span> a <span class="math inline">\(16\)</span> bits, es decir, miles de niveles entre el negro y el blanco).</li>
+<li><strong>Tomografía computarizada (TC) y resonancia magnética (RM) volumétricas (3D):</strong> funcionan como una barra de pan cortada en rebanadas o una pila ordenada de preparaciones histológicas seriadas. Cada pequeño cubo unitario de volumen se llama <strong>vóxel</strong> (<em>volume element</em>), y el estudio forma un tensor <span class="math inline">\(\mathcal{V} \in \mathbb{R}^{D \times H \times W \times M}\)</span>, donde <span class="math inline">\(D\)</span> (<em>depth</em>, profundidad) es el número de cortes axiales y <span class="math inline">\(M\)</span> es el número de variantes o secuencias adquiridas sobre el mismo paciente (por ejemplo, distintas ponderaciones en RM).</li>
+<li><strong>Imagen funcional o dinámica (4D):</strong> añade el eje del tiempo <span class="math inline">\(T\)</span>, formando un tensor <span class="math inline">\(\mathcal{V}_t \in \mathbb{R}^{T \times D \times H \times W}\)</span>, como ocurre al grabar el latido del corazón corte a corte o el paso de un contraste por la circulación cerebral.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de distorsión geométrica en imágenes médicas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La anisotropía espacial en imágenes médicas puede causar distorsiones geométricas que afectan la precisión de los algoritmos de visión por computador. Si no se realiza un reescalado isotrópico adecuado, los modelos pueden aprender patrones incorrectos basados en la deformación espacial.</p>
+</div>
+</div>
+<p>Un detalle físico fundamental separa las fotografías cotidianas de las exploraciones hospitalarias: la <strong>anisotropía espacial</strong>. En una cámara doméstica, cada píxel suele ser un cuadrado perfecto. En cambio, en una TC o RM clínica es habitual que cada píxel dentro del plano de corte mida <span class="math inline">\(0{,}7\text{ mm} \times 0{,}7\text{ mm}\)</span>, mientras que la separación entre un corte y el siguiente sea mucho mayor, por ejemplo <span class="math inline">\(3{,}0\text{ mm}\)</span> o <span class="math inline">\(5{,}0\text{ mm}\)</span> de grosor. Si imaginamos un cubo de <span class="math inline">\(3 \times 3 \times 3\)</span> celdas sobre un volumen así, en anchura abarcaría poco más de <span class="math inline">\(2\text{ mm}\)</span>, pero a lo largo del eje cabeza-pies abarcaría hasta <span class="math inline">\(15\text{ mm}\)</span>, deformando un nódulo esférico como si lo aplastáramos en una dirección.</p>
+<p>Para evitar esa distorsión geométrica antes de entrenar un algoritmo, se realiza un <strong>reescalado isotrópico (<em>resampling</em>)</strong>: se recalcula la rejilla numérica para que todos los vóxeles pasen a ser cubos idénticos de tamaño físico uniforme <span class="math inline">\(\mathbf{s}' = (s_0, s_0, s_0)\)</span>, habitualmente <span class="math inline">\(1{,}0\text{ mm}\)</span> de lado:</p>
+<p><span class="math display">\[
+N'_k = \left\lfloor N_k \cdot \frac{s_k}{s_0} \right\rfloor
+\]</span></p>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Consideraciones sobre métodos de interpolación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La elección del método de interpolación depende del tipo de datos. Para imágenes de tonos grises se recomienda interpolación trilineal o B-spline cúbica, mientras que para etiquetas categóricas se debe usar interpolación por vecino más cercano para preservar la semántica.</p>
+</div>
+</div></div><p>Aquí <span class="math inline">\(N_k\)</span> es el número original de celdas en un eje (alto, ancho o profundidad), <span class="math inline">\(s_k\)</span> es su tamaño físico real en milímetros, <span class="math inline">\(s_0\)</span> es el tamaño cúbico deseado y <span class="math inline">\(N'_k\)</span> es la nueva cantidad de celdas redondeada hacia abajo. Al rellenar las nuevas posiciones entre los puntos originales —proceso llamado <strong>interpolación</strong>—, conviene distinguir qué tipo de dato estamos transformando: en la imagen de tonos grises se emplea una interpolación suave (trilineal o B-spline cúbica) que promedia vecinos sin crear saltos bruscos, mientras que en una plantilla que delimita un órgano con etiquetas enteras (<code>0</code> para tejido sano, <code>1</code> para lesión) hay que usar interpolación por <strong>vecino más cercano (<em>nearest neighbor</em>)</strong> para no inventar valores intermedios sin sentido como <code>0,4</code>.</p>
+</section>
+<section id="sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades" class="level2 page-columns page-full" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-c02-01-fundamentos-preprocesamiento-fisico-intensidades"><span class="header-section-number">1.2</span> Preprocesamiento físico de intensidades y aumento de datos coherente</h2>
+<p>Véase <a href="#fig-ventaneo-tc" class="quarto-xref">Figura&nbsp;<span>1.2</span></a>.</p>
+<div id="fig-ventaneo-tc" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-ventaneo-tc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-ventaneo-tc.jpg" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ventaneo-tc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.2: Ejemplo de escaneo de TC cerebral mostrando la aplicación del ventaneo (windowing) para resaltar diferentes estructuras anatómicas según el nivel y anchura de ventana seleccionados. (Fuente: Goleisureintl, CC BY 4.0)
+</figcaption>
+</figure>
+</div>
+<p>No todas las pruebas de imagen miden la misma magnitud física. En una <strong>tomografía computarizada (TC)</strong>, cada número representa cuánto frena el tejido el paso de los rayos X respecto al agua destilada, medido en una escala universal denominada <strong>Unidades Hounsfield (HU)</strong>:</p>
+<p><span class="math display">\[
+\text{HU}(x) = 1000 \cdot \frac{\mu(x) - \mu_{\text{agua}}}{\mu_{\text{agua}} - \mu_{\text{aire}}}
+\]</span></p>
+<p>En esta fórmula, <span class="math inline">\(\mu(x)\)</span> es la atenuación medida en el punto <span class="math inline">\(x\)</span>. La escala fija por definición el aire en <span class="math inline">\(-1000\text{ HU}\)</span>, el agua en <span class="math inline">\(0\text{ HU}\)</span>, los tejidos blandos alrededor de <span class="math inline">\(+20\)</span> a <span class="math inline">\(+80\text{ HU}\)</span> y el hueso denso por encima de <span class="math inline">\(+1000\text{ HU}\)</span>. El ojo humano y las redes neuronales tienen dificultades para distinguir simultáneamente matices sutiles dentro de un rango tan amplio de más de <span class="math inline">\(3000\)</span> niveles. Por ello se aplica el <strong>ventaneo (<em>windowing</em>)</strong>, una operación equivalente a sintonizar una lupa de contraste sobre una franja concreta, definida por su centro o nivel de ventana (<span class="math inline">\(WL\)</span>, <em>window level</em>) y su anchura (<span class="math inline">\(WW\)</span>, <em>window width</em>):</p>
+<p><span class="math display">\[
+\mathcal{I}_{\text{norm}}(x) = \frac{\operatorname{clip}\left(\text{HU}(x),\, WL - \frac{WW}{2},\, WL + \frac{WW}{2}\right) - \left(WL - \frac{WW}{2}\right)}{WW}
+\]</span></p>
+<p>La función <span class="math inline">\(\operatorname{clip}\)</span> recorta cualquier valor que quede por debajo del límite inferior o por encima del límite superior, y la división final sitúa todos los resultados entre <code>0</code> y <code>1</code>. Así, una ventana pulmonar (<span class="math inline">\(WL = -600\text{ HU}\)</span>, <span class="math inline">\(WW = 1500\text{ HU}\)</span>) permite distinguir el aire alveolar y pequeñas lesiones en el parénquima, mientras que una ventana de tejidos blandos (<span class="math inline">\(WL = 40\text{ HU}\)</span>, <span class="math inline">\(WW = 80\text{ HU}\)</span> o <span class="math inline">\(400\text{ HU}\)</span>) resalta órganos parenquimatosos o hemorragias.</p>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Apoyo paso a paso: escalas, <em>z-score</em> e interpolación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En <a href="apendice-fundamentos-matematicos.html#sec-apendice-escalas-normalizacion" class="quarto-xref"><span>Sección A.2</span></a> se presentan ejemplos numéricos guiados sobre escalas absolutas frente a relativas, cálculo de <em>z-score</em> e interpolación.</p>
+</div>
+</div></div><p>Por el contrario, la <strong>resonancia magnética (RM)</strong> convencional no posee una escala numérica universal absoluta: la intensidad depende de la calibración de cada máquina y de la secuencia elegida. Para poder comparar pacientes distintos, se recurre a una <strong>normalización relativa</strong> dentro de cada estudio, como la puntuación <span class="math inline">\(z\)</span> (<em>z-score</em>): a cada vóxel <span class="math inline">\(x\)</span> se le resta la media <span class="math inline">\(\mu_{\text{ROI}}\)</span> de los valores del órgano estudiado y se divide por su desviación estándar <span class="math inline">\(\sigma_{\text{ROI}}\)</span>, recortando los extremos ruidosos (por ejemplo, por debajo del percentil <span class="math inline">\(0{,}5\)</span> y por encima del <span class="math inline">\(99{,}5\)</span>).</p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de invalidación de etiquetas con aumento de datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El aumento de datos debe ser espacialmente coherente con la anatomía. Transformaciones como volteos horizontales pueden invalidar etiquetas que dependen de la lateralidad anatómica, como en radiografías de tórax donde la silueta cardíaca izquierda normal no debe convertirse en una falsa dextrocardia.</p>
+</div>
+</div>
+<p>Cuando disponemos de pocos estudios médicos etiquetados, es frecuente multiplicar artificialmente los ejemplos de entrenamiento aplicando pequeñas transformaciones geométricas, técnica conocida como <strong>aumento de datos (<em>data augmentation</em>)</strong>. Sin embargo, en medicina este aumento debe ser <strong>espacialmente coherente</strong> con la anatomía: girar suavemente unos grados simula una ligera inclinación del paciente en la camilla, pero voltear horizontalmente como en un espejo una radiografía de tórax convertiría la silueta cardíaca izquierda normal en una falsa <em>dextrocardia</em> e invalidaría las etiquetas que distinguen hemitórax derecho e izquierdo.</p>
+<div id="tbl-preprocesamiento-modalidades" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-preprocesamiento-modalidades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.1: Estrategias de preprocesamiento físico y límites del aumento de datos según la modalidad de imagen
+</figcaption>
+<div aria-describedby="tbl-preprocesamiento-modalidades-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modalidad</th>
+<th style="text-align: left;">Significado del número</th>
+<th style="text-align: left;">Normalización habitual</th>
+<th style="text-align: left;">Regla de aumento de datos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>TC</strong></td>
+<td style="text-align: left;">Atenuación absoluta (HU)</td>
+<td style="text-align: left;"><em>Windowing</em> clínico + escala <span class="math inline">\([0,1]\)</span></td>
+<td style="text-align: left;">Prohibido invertir valores HU</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>RM convencional</strong></td>
+<td style="text-align: left;">Señal relativa arbitraria</td>
+<td style="text-align: left;"><em>Z-score</em> intra-volumen + recorte percentiles</td>
+<td style="text-align: left;">Respetar orientación anatómica</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Radiografía (RX)</strong></td>
+<td style="text-align: left;">Atenuación proyectada 2D</td>
+<td style="text-align: left;">Estandarización de contraste moderada</td>
+<td style="text-align: left;">No voltear en espejo si importa la lateralidad</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Patología Digital</strong></td>
+<td style="text-align: left;">Color RGB de tinción</td>
+<td style="text-align: left;">Uniformar tonos de hematoxilina-eosina</td>
+<td style="text-align: left;">Puede rotarse en cualquier ángulo (<span class="math inline">\(0^\circ\)</span>–<span class="math inline">\(360^\circ\)</span>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn" class="level2 page-columns page-full" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-c02-01-fundamentos-redes-neuronales-convolucionales-cnn"><span class="header-section-number">1.3</span> Redes Neuronales Convolucionales (CNNs) y jerarquía visual</h2>
+<p>Véase <a href="#fig-redes-neuronales-convolucionales" class="quarto-xref">Figura&nbsp;<span>1.4</span></a> (véase <a href="#fig-vid-what-are-convolutional-neural-networ" class="quarto-xref">Figura&nbsp;<span>1.3</span></a>).</p>
+<div id="fig-vid-what-are-convolutional-neural-networ" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-what-are-convolutional-neural-networ-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/QzY57FaENXg" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-what-are-convolutional-neural-networ-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.3: Explicación clara de las Redes Neuronales Convolucionales (CNNs), incluyendo su funcionamiento y aplicaciones en visión por computador.
+</figcaption>
+</figure>
+</div>
+<div id="fig-redes-neuronales-convolucionales" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-redes-neuronales-convolucionales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-redes-neuronales-convolucionales.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-redes-neuronales-convolucionales-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.4: Arquitectura de una red neuronal convolucional (CNN), mostrando capas de entrada, convolución, agrupación y activación. (Fuente: Irisbox, CC BY 4.0)
+</figcaption>
+</figure>
+</div>
+<p>Para que un ordenador aprenda a reconocer patrones sin comparar cada píxel por separado, se diseñaron las <strong>Redes Neuronales Convolucionales (CNNs)</strong><span class="citation" data-cites="He2016"><sup><a href="references.html#ref-He2016" role="doc-biblioref">1</a></sup></span>. La operación central es la <strong>convolución</strong>, que podéis imaginar como deslizar una pequeña lupa o plantilla transparente de <span class="math inline">\(3 \times 3\)</span> casillas —llamada <strong>filtro</strong> o <strong><em>kernel</em></strong>— por toda la imagen. En cada posición, el filtro multiplica sus propios pesos por los números de la imagen que quedan debajo y suma el resultado, generando un nuevo mapa numérico llamado <strong>mapa de características</strong>. Si un filtro tiene pesos positivos en un lado y negativos en el opuesto, se iluminará allí donde haya un borde vertical; otro filtro distinto responderá ante un contorno circular.</p>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ejemplo aritmético de convolución y gradiente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para consultar la multiplicación casilla a casilla de un filtro <span class="math inline">\(3 \times 3\)</span> y cómo aprende una red mediante gradientes, revisar <a href="apendice-fundamentos-matematicos.html#sec-apendice-convolucion-gradientes" class="quarto-xref"><span>Sección A.3</span></a>.</p>
+</div>
+</div></div><p><span class="math display">\[
+\mathcal{Y}(y, x) = \sigma \left( b + \sum_{\delta_y, \delta_x} \mathcal{K}(\delta_y, \delta_x) \cdot \mathcal{X}(y + \delta_y, x + \delta_x) \right)
+\]</span></p>
+<p>Esta ecuación simplemente resume ese deslizamiento: en la posición <span class="math inline">\((y, x)\)</span> sumamos los productos entre el filtro <span class="math inline">\(\mathcal{K}\)</span> y el parche vecino de la imagen <span class="math inline">\(\mathcal{X}\)</span>, añadimos un ajuste base <span class="math inline">\(b\)</span> y aplicamos una función de activación <span class="math inline">\(\sigma\)</span> que deja pasar solo las respuestas relevantes. Apilando varias capas seguidas —y añadiendo atajos directos entre capas conocidos como <strong>conexiones residuales</strong> para que la señal de aprendizaje no se pierda en redes profundas<span class="citation" data-cites="He2016"><sup><a href="references.html#ref-He2016" role="doc-biblioref">1</a></sup></span>—, emerge una <strong>jerarquía visual</strong>: las primeras capas detectan bordes simples y cambios de tono; las capas intermedias combinan esos bordes en texturas vasculares, trabéculas o contornos nodulares; y las capas finales integran formas completas para diferenciar tejido sano de una lesión sospechosa.</p>
+<p>En <strong>fisiología general del sistema nervioso</strong>, esta organización recuerda a la vía visual desde la retina hasta la corteza visual primaria (V1) y áreas asociativas: las células ganglionares y neuronas iniciales responden a puntos de luz y orientaciones locales en campos receptivos pequeños, mientras que niveles corticales posteriores integran regiones amplias del campo visual. El límite de esta analogía reside en cómo aprende el sistema: el cerebro combina retroalimentación continua entre niveles corticales y plasticidad local, mientras que una CNN básica solo procesa de entrada a salida y ajusta sus filtros hacia atrás mediante cálculo de gradientes tras cada error, perdiendo contexto cuando dos estructuras relevantes están muy separadas en la imagen.</p>
+</section>
+<section id="sec-c02-01-fundamentos-vision-transformers-vit-patologia-di" class="level2 page-columns page-full" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-c02-01-fundamentos-vision-transformers-vit-patologia-di"><span class="header-section-number">1.4</span> <em>Vision Transformers</em> (ViT) y Patología Digital (<em>Whole Slide Imaging</em>)</h2>
+<p>Véase <a href="#fig-vision-transformers" class="quarto-xref">Figura&nbsp;<span>1.5</span></a>.</p>
+<div id="fig-vision-transformers" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-vision-transformers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-vision-transformers.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vision-transformers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.5: Arquitectura del Vision Transformer (ViT), mostrando el proceso de división de la imagen en parches, codificación posicional y mecanismo de autoatención. (Fuente: Yuening Jia, CC BY-SA 3.0)
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ventajas de los Vision Transformers en imágenes médicas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los Vision Transformers permiten relacionar elementos de una imagen desde la primera etapa de procesamiento, lo que resulta especialmente valioso en imágenes médicas de alta resolución como las láminas histológicas digitales.</p>
+</div>
+</div></div><p>Para superar la visión “en túnel” de las ventanas pequeñas de las CNNs, surgieron los <strong><em>Vision Transformers</em> (ViT)</strong><span class="citation" data-cites="Dosovitskiy2020"><sup><a href="references.html#ref-Dosovitskiy2020" role="doc-biblioref">2</a></sup></span>. Su idea parte de un símil sencillo: divide una imagen completa en decenas de piezas cuadradas o <strong>parches</strong> (como recortar una fotografía en losetas de un mosaico), convierte cada loseta en una lista ordenada de números con su etiqueta de posición, y permite que cada loseta consulte directamente a todas las demás mediante un mecanismo llamado <strong>autoatención</strong>. Así, el modelo puede relacionar desde la primera etapa un hallazgo en la base del pulmón derecho con otro en el vértice izquierdo sin esperar a atravesar decenas de capas intermedias.</p>
+<p>Esta capacidad resulta especialmente valiosa en <strong>Patología Digital</strong>. Cuando se digitaliza una biopsia entera en un escáner de alta resolución —lo que se conoce como <strong><em>Whole Slide Imaging</em> (WSI)</strong>—, una sola lámina histológica puede superar los <span class="math inline">\(100\,000 \times 100\,000\)</span> píxeles: intentar cargarla de una vez en la memoria de un ordenador sería imposible, como querer proyectar un mapa entero de una ciudad a escala real en una sola pantalla.</p>
+<p>Para resolverlo se emplea el <strong>Aprendizaje de Múltiples Instancias (<em>Multiple Instance Learning</em>, MIL)</strong><span class="citation" data-cites="Lu2021 GhaffariLaleh2022"><sup><a href="references.html#ref-Lu2021" role="doc-biblioref">3</a>,<a href="references.html#ref-GhaffariLaleh2022" role="doc-biblioref">4</a></sup></span>. Siguiendo un ejemplo cotidiano de laboratorio, imaginad que tenéis una caja con mil pequeños fragmentos de papel y solo os dicen si en la caja hay al menos una nota importante (“biopsia positiva”) o ninguna (“biopsia negativa”), sin marcar qué fragmento concreto contiene la nota. En MIL, la lámina gigante (la “bolsa”) se divide en miles de parches pequeños (las “instancias”); un extractor visual resume cada parche en un vector numérico compacto y un módulo de atención aprende a ponderar qué parches concretos explican la etiqueta global del paciente<span class="citation" data-cites="Lu2021"><sup><a href="references.html#ref-Lu2021" role="doc-biblioref">3</a></sup></span>.</p>
+</section>
+<section id="sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria" class="level2 page-columns page-full" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-c02-01-fundamentos-tareas-discriminativas-clinicas-tria"><span class="header-section-number">1.5</span> Tareas discriminativas clínicas: triaje y detección de lesiones</h2>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Aplicaciones clínicas de la visión discriminativa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La visión discriminativa tiene aplicaciones prácticas en la clínica diaria, como la clasificación de estudios radiológicos urgentes y la detección de lesiones mediante bounding boxes. Estas herramientas apoyan al radiólogo sin sustituir el diagnóstico médico.</p>
+</div>
+</div></div><p>Dentro de la visión discriminativa —modelos entrenados para distinguir categorías o localizar objetos— destacan dos aplicaciones clínicas cotidianas:</p>
+<ol type="1">
+<li><strong>Clasificación y triaje radiológico urgente:</strong> el modelo recibe un estudio completo y estima la probabilidad (un número entre <code>0</code> y <code>1</code>) de que contenga un hallazgo crítico, como una hemorragia o un colapso pulmonar, con el fin de colocar ese estudio al principio de la lista de lectura del radiólogo sin sustituir el diagnóstico médico.</li>
+<li><strong>Detección de lesiones:</strong> además de indicar qué ocurre, el modelo dibuja una caja rectangular ajustada alrededor de cada anomalía —denominada <strong><em>bounding box</em></strong>— con sus coordenadas <span class="math inline">\((x, y, \text{ancho}, \text{alto})\)</span> y un grado de confianza, como ocurre al señalar pequeños nódulos pulmonares en TC o agrupaciones de microcalcificaciones en mamografía.</li>
+</ol>
+</section>
+<section id="sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza" class="level2 page-columns page-full" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-c02-01-fundamentos-transfer-learning-frente-a-aprendiza"><span class="header-section-number">1.6</span> <em>Transfer Learning</em> frente a aprendizaje auto-supervisado (SSL)</h2>
+<p>Véase <a href="04-segmentacion-volumetrica-registro-evaluacion.html#fig-vid-machine-learning-for-medical-image-a" class="quarto-xref">Figura&nbsp;<span>4.4</span></a>.</p>
+<div id="fig-vid-machine-learning-for-medical-image-a" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-machine-learning-for-medical-image-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/VKnoyiNxflk" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-machine-learning-for-medical-image-a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.6: Explicación clara de cómo el aprendizaje automático mejora el análisis de imágenes médicas, incluyendo conceptos de aprendizaje auto-supervisado y transfer learning.
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Estrategias de entrenamiento en visión médica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El entrenamiento de modelos de visión médica puede realizarse mediante Transfer Learning o aprendizaje auto-supervisado. El aprendizaje auto-supervisado permite aprovechar grandes archivos hospitalarios sin etiquetas previas, reduciendo la dependencia de anotaciones manuales.</p>
+</div>
+</div></div><p>Entrenar una red neuronal desde cero exige cientos de miles de imágenes cuidadosamente anotadas por especialistas, algo lento y costoso en medicina. Tradicionalmente se ha usado el <strong><em>Transfer Learning</em></strong> (aprendizaje por transferencia): se toma un modelo ya entrenado con millones de fotografías cotidianas (coches, animales, paisajes) —donde ya aprendió a detectar bordes, curvas y texturas generales— y se reajustan sus últimas capas sobre unas pocas miles de imágenes médicas. El problema es que una radiografía en escala de grises o una tinción celular difieren mucho de las fotografías de calle.</p>
+<p>Por ello ha cobrado fuerza el <strong>aprendizaje auto-supervisado (<em>Self-Supervised Learning</em>, SSL)</strong>, que permite aprovechar grandes archivos hospitalarios sin etiquetas previas<span class="citation" data-cites="Caron2021 He2022"><sup><a href="references.html#ref-Caron2021" role="doc-biblioref">5</a>,<a href="references.html#ref-He2022" role="doc-biblioref">6</a></sup></span>. Existen dos familias intuitivas de SSL:</p>
+<ul>
+<li><strong>Enmascaramiento y reconstrucción (como <em>Masked Autoencoders</em>, MAE):</strong> se oculta al azar la mayor parte de los parches de una imagen médica (por ejemplo, el <span class="math inline">\(75\%\)</span>) y el modelo se entrena intentando reconstruir las piezas que faltan a partir del contexto visible, obligándose a comprender la estructura anatómica continua<span class="citation" data-cites="He2022"><sup><a href="references.html#ref-He2022" role="doc-biblioref">6</a></sup></span>.</li>
+<li><strong>Consistencia entre vistas (como DINO):</strong> se muestran al modelo dos recortes o cambios de contraste distintos de la misma imagen y se le entrena para que reconozca que ambos describen exactamente la misma estructura subyacente<span class="citation" data-cites="Caron2021"><sup><a href="references.html#ref-Caron2021" role="doc-biblioref">5</a></sup></span>.</li>
+</ul>
+<p>Posteriormente, ese modelo preentrenado en anatomía real sin etiquetas requiere muchos menos casos anotados por médicos para aprender una tarea diagnóstica concreta.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-He2016" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">He K, Zhang X, Ren S, Sun J. Deep Residual Learning for Image Recognition. En: <em>2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em>. IEEE; 2016:770-778. doi:<a href="https://doi.org/10.1109/cvpr.2016.90">10.1109/cvpr.2016.90</a></div>
+</div>
+<div id="ref-Dosovitskiy2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Dosovitskiy A, Beyer L, Kolesnikov A, et&nbsp;al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. <em>arXiv</em>. Advance online publication 2020. doi:<a href="https://doi.org/10.48550/arxiv.2010.11929">10.48550/arxiv.2010.11929</a></div>
+</div>
+<div id="ref-Lu2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Lu MY, Williamson DFK, Chen TY, Chen RJ, Barbieri M, Mahmood F. Data-efficient and weakly supervised computational pathology on whole-slide images. <em>Nature Biomedical Engineering</em>. 2021;5(6):555-570. doi:<a href="https://doi.org/10.1038/s41551-020-00682-w">10.1038/s41551-020-00682-w</a></div>
+</div>
+<div id="ref-GhaffariLaleh2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Ghaffari Laleh N, Muti HS, Loeffler CML, et&nbsp;al. Benchmarking weakly-supervised deep learning pipelines for whole slide classification in computational pathology. <em>Medical Image Analysis</em>. 2022;79:102474. doi:<a href="https://doi.org/10.1016/j.media.2022.102474">10.1016/j.media.2022.102474</a></div>
+</div>
+<div id="ref-Caron2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Caron M, Touvron H, Misra I, et&nbsp;al. Emerging Properties in Self-Supervised Vision Transformers. En: <em>2021 IEEE/CVF International Conference on Computer Vision (ICCV)</em>. IEEE; 2021:9630-9640. doi:<a href="https://doi.org/10.1109/iccv48922.2021.00951">10.1109/iccv48922.2021.00951</a></div>
+</div>
+<div id="ref-He2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">He K, Chen X, Xie S, Li Y, Dollar P, Girshick R. Masked Autoencoders Are Scalable Vision Learners. En: <em>2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>. IEEE; 2022:15979-15988. doi:<a href="https://doi.org/10.1109/cvpr52688.2022.01553">10.1109/cvpr52688.2022.01553</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Prefacio">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Prefacio</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-modelos-generativos-sintesis-intermodalidad.html" class="pagination-link" aria-label="Modelos Generativos Visuales y Síntesis Inter-Modalidad">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos Generativos Visuales y Síntesis Inter-Modalidad</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

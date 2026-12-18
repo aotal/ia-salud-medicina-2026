@@ -1,0 +1,17 @@
+{
+  "fs_hz": 500.0,
+  "delta_t_ms": 2.0,
+  "n_muestras": 5000,
+  "n_estudios_dicom": 2,
+  "n_series_dicom": 3,
+  "n_instancias_dicom": 4,
+  "fhir_observation": {
+    "resourceType": "Observation",
+    "status": "final",
+    "code_loinc": "8867-4",
+    "display": "Heart rate",
+    "subject": "Patient/SINT-01",
+    "value": 72,
+    "unit": "/min"
+  }
+}

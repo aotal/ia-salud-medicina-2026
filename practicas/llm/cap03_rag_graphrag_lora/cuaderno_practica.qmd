@@ -1,0 +1,56 @@
+---
+title: "Práctica 3: RAG Clínico, GraphRAG y Ajuste Fino LoRA"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Por qué la memoria paramétrica estática obliga a separar la capacidad lingüística del conocimiento médico actualizado mediante RAG (`@sec-c04-03-conocimiento-limites-memoria-parametrica-fundamen` y `@fig-rag-clinico`).
+2. Cómo resuelve *GraphRAG* cadenas multi-salto entre fármacos y enzimas donde falla el RAG plano (`@sec-c04-03-conocimiento-graphrag-grafos-conocimiento-biomedi` y `@fig-graphrag-clinico`).
+3. Cuándo elegir *Prompt Engineering*, RAG, *GraphRAG* o *Fine-Tuning* con LoRA/QLoRA según `@sec-c04-03-conocimiento-ajuste-fino-fine-tuning-alineacion-p`, `@fig-ajuste-fino-lora` y `@tbl-matriz-especializacion`.
+
+# Preguntas Conceptuales y Detección de Errores (Nivel Grado Inicial)
+
+1. **Error de diseño hospitalario (Bloom 2–3):** Un centro sanitario quiere que su asistente responda siempre con las nuevas dosis pediátricas que se actualizan cada trimestre. Alguien propone reentrenar el modelo entero cada mes mediante *Fine-Tuning* en lugar de montar RAG. Usando `@sec-c04-03-conocimiento-ajuste-fino-fine-tuning-alineacion-p` y `@tbl-matriz-especializacion`, explicad por qué esa decisión es inadecuada.
+2. **Riesgo de fragmentación ciega (Bloom 3):** En un protocolo médico, la página 1 indica la dosis estándar de un antibiótico y la página 2 muestra su contraindicación en insuficiencia renal. ¿Qué falla si el sistema divide el PDF ciegamente cada 500 caracteres sin respetar subtítulos ni tablas?
+3. **Guía de observación visual (Bloom 1–2):** Observad `@fig-graphrag-clinico`, `@fig-ajuste-fino-lora` y el vídeo `@fig-vid-what-is-graph-rag-knowledge-graphs-m`. En LoRA, ¿qué parte de los pesos se mantiene congelada ($\mathbf{W}_0$) y qué se entrena ($\mathbf{A}, \mathbf{B}$)?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. El *Fine-Tuning* sirve principalmente para adaptar estilo documental, formato o registro, pero resulta lento, caro y poco trazable para memorizar hechos clínicos cambiantes. Con RAG basta actualizar el documento PDF validado en segundos y el modelo cita exactamente la página vigente.
+2. Un corte ciego por número fijo de caracteres puede entregar al modelo únicamente el bloque con la dosis estándar omitiendo el bloque vecino con la contraindicación renal.
+3. En LoRA los pesos preentrenados $\mathbf{W}_0$ permanecen completamente congelados, mientras que únicamente se ajustan dos matrices pequeñas $\mathbf{A}$ y $\mathbf{B}$ de rango bajo $r$, reduciendo drásticamente el consumo de memoria y cómputo.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre un protocolo farmacológico sintético y un pequeño grafo de conocimiento ficticio (`Farmaco_A`, `Farmaco_B`, `Enzima_CYP3A4`) en `lab_actividad.py`. Completad los tres `# TODO` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`evaluar_chunking`):** comprobad cuántos fragmentos ciegos de 75 caracteres mantienen unidas la dosis (`150 mg`) y la alerta (`CONTRAINDICADO`) frente al corte por secciones `##`.
+- **`# TODO 2` (`detectar_interaccion_dos_saltos`):** recorred dos enlaces en el diccionario del grafo para comprobar si `Farmaco_B` inhibe la enzima que elimina `Farmaco_A`.
+- **`# TODO 3` (`calcular_ahorro_lora`):** calculad cuántos parámetros tiene $\mathbf{W}_0$ ($4096 \times 4096$) frente a LoRA con rango $r = 16$ ($16 \cdot (4096 + 4096)$).
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` (`SEED = 42`) se obtiene determinísticamente:
+
+- `chunks_ciegos_con_dosis_y_contraindicacion_juntas`: `0` (el corte ciego rompe por completo la asociación entre dosis y contraindicación), mientras que `secciones_clinicas_preservadas = 2`.
+- `interaccion_2_saltos_detectada`: `true` (`Farmaco_A` $\rightarrow$ `Enzima_CYP3A4` $\leftarrow$ `Farmaco_B`).
+- `parametros_w0`: `16777216` ($16{,}78$ millones) frente a `parametros_lora_r16`: `131072`, lo que supone una `reduccion_parametros_pct = 99.22 %`.
+:::

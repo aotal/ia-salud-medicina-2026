@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Arquitectura y Ontología de los Datos Clínicos – Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03-etica-ley-privacidad-registros.html" rel="next">
+<link href="./01-ecosistema-gobernanza-dato-salud.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-arquitectura-ontologia-datos-clinicos.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Auscultar el Dato Clínico: Arquitectura, Gobernanza e Ingeniería del Dato en Salud</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Auscultar-el-Dato-Clínico--Arquitectura,-Gobernanza-e-Ingeniería-del-Dato-en-Salud.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-ecosistema-gobernanza-dato-salud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-arquitectura-ontologia-datos-clinicos.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-etica-ley-privacidad-registros.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley, Privacidad y Registros Sanitarios</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-arquitectura-informacion-sql-nosql-vectorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitectura de Información: SQL, NoSQL, Grafos y Vectorial</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-preprocesamiento-ingenieria-caracteristicas-sinteticos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preprocesamiento, Ingeniería de Características Tabular y Datos Sintéticos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-anotacion-datos-factor-humano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">La Anotación de Datos y el Factor Humano</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati" id="toc-sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati" class="nav-link active" data-scroll-target="#sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati"><span class="header-section-number">2.1</span> Datos estructurados frente a narrativa no estructurada: la regla del 80/20</a></li>
+  <li><a href="#sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m" id="toc-sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m"><span class="header-section-number">2.2</span> El estándar DICOM: anatomía de un archivo médico semiestructurado</a></li>
+  <li><a href="#sec-c03-02-arquitectura-senales-series-temporales-bioelectri" id="toc-sec-c03-02-arquitectura-senales-series-temporales-bioelectri" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-senales-series-temporales-bioelectri"><span class="header-section-number">2.3</span> Señales y series temporales bioeléctricas (ECG, EEG; EDF/BDF y WFDB)</a></li>
+  <li><a href="#sec-c03-02-arquitectura-interoperabilidad-semantica-modelos" id="toc-sec-c03-02-arquitectura-interoperabilidad-semantica-modelos" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-interoperabilidad-semantica-modelos"><span class="header-section-number">2.4</span> Interoperabilidad semántica y modelos comunes: HL7 FHIR y OMOP CDM</a>
+  <ul class="collapse">
+  <li><a href="#sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res" id="toc-sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res"><span class="header-section-number">2.4.1</span> HL7 FHIR: recursos modulares y APIs REST</a></li>
+  <li><a href="#sec-c03-02-arquitectura-omop-cdm-investigacion-observacional" id="toc-sec-c03-02-arquitectura-omop-cdm-investigacion-observacional" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-omop-cdm-investigacion-observacional"><span class="header-section-number">2.4.2</span> OMOP CDM: investigación observacional federada</a></li>
+  </ul></li>
+  <li><a href="#sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g" id="toc-sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g" class="nav-link" data-scroll-target="#sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g"><span class="header-section-number">2.5</span> Niveles de granularidad e integración genómica básica</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c03-02-arquitectura-arquitectura-ontologia-datos-clinico" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Arquitectura y Ontología de los Datos Clínicos</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En anatomía e histología de primer curso aprendéis pronto que no es lo mismo observar un tejido epitelial ordenado en capas regulares que examinar un tejido conjuntivo laxo lleno de fibras en múltiples direcciones. En informática médica ocurre algo idéntico: la información de un mismo paciente convive en formatos radicalmente distintos. Antes de analizar o combinar esos datos, debemos conocer su «histología digital», es decir, cómo están estructurados por dentro y qué estándares permiten que un ordenador entienda su significado clínico sin confusiones<span class="citation" data-cites="Mollaie2026"><sup><a href="references.html#ref-Mollaie2026" role="doc-biblioref">1</a></sup></span>.</p>
+<section id="sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-c03-02-arquitectura-datos-estructurados-frente-a-narrati"><span class="header-section-number">2.1</span> Datos estructurados frente a narrativa no estructurada: la regla del 80/20</h2>
+<p>Al abrir la historia clínica de un paciente encontramos dos grandes familias de información:</p>
+<ul>
+<li><strong>Datos estructurados (tabulares):</strong> se organizan en casillas fijas con un tipo de dato definido (números enteros, decimales, fechas o categorías cerradas). Ejemplos cotidianos son una tabla de constantes vitales como <code>frecuencia_cardiaca = 78 lpm</code>, los resultados numéricos de una bioquímica sanguínea como <code>glucosa = 94 mg/dL</code> o la edad y sexo biológico del paciente. Un ordenador puede ordenarlos, promediarlos y filtrarlos al instante.</li>
+<li><strong>Datos no estructurados (narrativa clínica y multimedia):</strong> incluyen los informes de alta redactados en texto libre, las notas evolutivas de urgencias, los comentarios dictados por voz o las grabaciones de exploraciones. En medicina se cumple de forma aproximada la <strong>regla del 80/20</strong>: alrededor del <span class="math inline">\(80\%\)</span> del valor clínico más rico y matizado —como la cronología exacta de los síntomas, la duda diagnóstica del médico o el contexto social del paciente— reside en texto narrativo y registros no estructurados, mientras que solo cerca del <span class="math inline">\(20\%\)</span> nace en tablas numéricas limpias<span class="citation" data-cites="Mollaie2026"><sup><a href="references.html#ref-Mollaie2026" role="doc-biblioref">1</a></sup></span>.</li>
+</ul>
+<p>Imaginad la diferencia entre rellenar una casilla que dice <code>Dolor torácico: Sí/No</code> y leer una nota que explica: <em>«Dolor opresivo retroesternal que aparece al subir dos pisos de escaleras desde hace tres semanas y cede tras cinco minutos de reposo; niega disnea»</em>. La primera forma es fácil de contar en una hoja de cálculo, pero pierde los matices fisiopatológicos que el clínico necesita para orientar el estudio.</p>
+</section>
+<section id="sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-c03-02-arquitectura-estandar-dicom-anatomia-un-archivo-m"><span class="header-section-number">2.2</span> El estándar DICOM: anatomía de un archivo médico semiestructurado</h2>
+<p>Existe una tercera categoría intermedia muy importante en medicina: los <strong>datos semiestructurados</strong>, que combinan un bloque de contenido complejo (por ejemplo, una imagen o una señal) con una cabecera ordenada de etiquetas descriptivas. El ejemplo universal en hospitales es el estándar <strong>DICOM (<em>Digital Imaging and Communications in Medicine</em>)</strong><span class="citation" data-cites="Kondylakis2023"><sup><a href="references.html#ref-Kondylakis2023" role="doc-biblioref">2</a></sup></span> (véase <a href="#fig-vid-dicom-explained-for-beginners-how-me" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>).</p>
+<div id="fig-vid-dicom-explained-for-beginners-how-me" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-dicom-explained-for-beginners-how-me-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/B5F0zTbN_fk" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-dicom-explained-for-beginners-how-me-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.1: Explicación clara del estándar DICOM, enfocada en la estructura de archivos médicos semiestructurados y su importancia en la imagenología clínica.
+</figcaption>
+</figure>
+</div>
+<p>Un archivo DICOM <strong>no es una simple fotografía</strong> como un <code>.jpg</code> del teléfono móvil. Es como un sobre clínico sellado que lleva en su interior dos componentes inseparables:</p>
+<ol type="1">
+<li><strong>La cabecera de metadatos:</strong> un diccionario ordenado de etiquetas identificadas por pares de números hexadecimales <code>(Grupo, Elemento)</code>. Por ejemplo, <code>(0010,0010)</code> guarda el nombre del paciente, <code>(0010,0020)</code> su identificador, <code>(0008,0060)</code> la modalidad (<code>CT</code>, <code>MR</code>, <code>CR</code>), <code>(0028,0010)</code> el número de filas y <code>(0028,0030)</code> el tamaño físico real de cada píxel en milímetros.</li>
+<li><strong>La matriz de píxeles:</strong> los valores numéricos de intensidad que representan la exploración adquirida (véase <a href="#fig-estructura-dicom" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>).</li>
+</ol>
+<div id="fig-estructura-dicom" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-estructura-dicom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-dicom-file-structure.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-estructura-dicom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.2: Estructura interna de un archivo DICOM: cabecera de metadatos y matriz de píxeles.
+</figcaption>
+</figure>
+</div>
+<p>Además, DICOM organiza toda la actividad del servicio de radiología siguiendo una <strong>jerarquía estricta en cuatro niveles</strong>, muy parecida a la de un archivador clínico bien ordenado:</p>
+<ol type="1">
+<li><strong>Paciente (<em>Patient</em>):</strong> la carpeta raíz de la persona identificada mediante <code>PatientID</code>.</li>
+<li><strong>Estudio (<em>Study</em>):</strong> cada acto o petición clínica completa en una fecha concreta (por ejemplo, una TC toracoabdominal solicitada desde urgencias).</li>
+<li><strong>Serie (<em>Series</em>):</strong> cada conjunto homogéneo de adquisiciones dentro de ese estudio (por ejemplo, la serie sin contraste, la serie en fase arterial o una reconstrucción coronal).</li>
+<li><strong>Instancia (<em>Instance</em>):</strong> cada corte individual o archivo <code>.dcm</code> concreto dentro de una serie.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito previo: Validación de jerarquía DICOM antes de procesamiento
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Verificar que el <em>pipeline</em> de procesamiento de imágenes DICOM respete estrictamente la jerarquía Paciente–Estudio–Serie–Instancia. Confundir niveles jerárquicos distintos (por ejemplo, mezclar cortes de distintas series de un mismo estudio) genera cohortes de entrenamiento inválidas y predicciones clínicamente irreproducibles.</p>
+</div>
+</div>
+<p>Comprender esta jerarquía es esencial en ingeniería del dato, porque confundir una instancia con un estudio completo o mezclar series distintas del mismo paciente provoca errores graves al construir cohortes de entrenamiento<span class="citation" data-cites="Kondylakis2023"><sup><a href="references.html#ref-Kondylakis2023" role="doc-biblioref">2</a></sup></span>.</p>
+</section>
+<section id="sec-c03-02-arquitectura-senales-series-temporales-bioelectri" class="level2 page-columns page-full" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-c03-02-arquitectura-senales-series-temporales-bioelectri"><span class="header-section-number">2.3</span> Señales y series temporales bioeléctricas (ECG, EEG; EDF/BDF y WFDB)</h2>
+<p>Mientras una radiografía captura un instante fijo en el espacio, otras pruebas médicas registran cómo evoluciona una variable fisiológica a lo largo del tiempo: son las <strong>series temporales</strong> y <strong>señales bioeléctricas</strong>, como el electrocardiograma (ECG), el electroencefalograma (EEG), la electromiografía o la onda de presión arterial en una unidad de cuidados intensivos (véase <a href="#fig-senales-bioelectricas" class="quarto-xref">Figura&nbsp;<span>2.3</span></a>).</p>
+<div id="fig-senales-bioelectricas" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-senales-bioelectricas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-senales-bioelectricas.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-senales-bioelectricas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.3: Ejemplo de onda ECG con anotaciones de las fases del ciclo cardíaco (ondas P, complejo QRS y onda T). (Fuente: A7N8X, CC BY-SA 4.0)
+</figcaption>
+</figure>
+</div>
+<p>Una señal continua del organismo (por ejemplo, el voltaje del miocardio medido en milivoltios) debe convertirse en una lista discreta de números para guardarse en un ordenador. El parámetro básico que define esa conversión es la <strong>frecuencia de muestreo (<span class="math inline">\(f_s\)</span>)</strong>, medida en hercios (<span class="math inline">\(\text{Hz}\)</span>), es decir, cuántas fotografías numéricas por segundo toma el aparato:</p>
+<p><span class="math display">\[
+\Delta t = \frac{1}{f_s}, \qquad N_{\text{muestras}} = f_s \cdot T_{\text{duración}}
+\]</span></p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de aliasing en señales bioeléctricas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una frecuencia de muestreo insuficiente (<span class="math inline">\(f_s &lt; 2 \times f_{\text{max}}\)</span>) provoca aliasing, distorsionando la señal original y generando artefactos falsos. Para ECG clínico, se recomienda <span class="math inline">\(f_{s,\text{mínima}} = 250\text{ Hz}\)</span>, preferentemente <span class="math inline">\(500\text{ Hz}\)</span> para preservar detalles arrítmicos críticos.</p>
+</div>
+</div>
+<p>Aquí <span class="math inline">\(\Delta t\)</span> es el intervalo de tiempo entre dos medidas consecutivas y <span class="math inline">\(T_{\text{duración}}\)</span> es la duración total del registro en segundos. Por ejemplo, un ECG estándar muestreado a <span class="math inline">\(f_s = 500\text{ Hz}\)</span> captura un dato cada <span class="math inline">\(\Delta t = 0{,}002\text{ s}\)</span> (<span class="math inline">\(2\text{ ms}\)</span>), generando <span class="math inline">\(500 \times 60 = 30\,000\)</span> puntos por minuto y derivación. Si la frecuencia de muestreo es demasiado baja, se pierden detalles rápidos como espículas finas o complejos QRS estrechos.</p>
+<p>Para almacenar y compartir estas señales sin perder sus unidades físicas, canales ni anotaciones temporales, se utilizan formatos estándar específicos:</p>
+<ul>
+<li><strong>EDF y BDF (<em>European Data Format</em> / <em>BioSemi Data Format</em>):</strong> formatos binarios abiertos muy extendidos en sueño (polisomnografía) y neurología (EEG). Guardan una cabecera de texto con la identificación del registro, fecha de inicio, lista de canales (<code>Fp1-F7</code>, <code>ECG II</code>), calibración física (<span class="math inline">\(\mu\text{V}\)</span> o <span class="math inline">\(\text{mV}\)</span>) y frecuencia de muestreo de cada canal, seguida de bloques consecutivos de muestras de 16 bits (EDF) o 24 bits (BDF) para mayor resolución dinámica.</li>
+<li><strong>WFDB (<em>WaveForm DataBase</em>):</strong> formato clásico del ecosistema <strong>PhysioNet</strong><span class="citation" data-cites="Goldberger2000"><sup><a href="references.html#ref-Goldberger2000" role="doc-biblioref">3</a></sup></span>, estándar de facto en cardiología computacional y cuidados intensivos (por ejemplo, en bases públicas de investigación como MIT-BIH o MIMIC). Separa limpiamente la información en tres archivos complementarios: una cabecera legible <code>.hea</code> (frecuencia de muestreo, ganancias, nombres de derivaciones), un archivo binario compacto <code>.dat</code> con las muestras y un archivo <code>.atr</code> o de anotaciones con la posición exacta de cada latido o evento arrítmico marcado por especialistas<span class="citation" data-cites="Goldberger2000"><sup><a href="references.html#ref-Goldberger2000" role="doc-biblioref">3</a></sup></span>.</li>
+</ul>
+</section>
+<section id="sec-c03-02-arquitectura-interoperabilidad-semantica-modelos" class="level2 page-columns page-full" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-c03-02-arquitectura-interoperabilidad-semantica-modelos"><span class="header-section-number">2.4</span> Interoperabilidad semántica y modelos comunes: HL7 FHIR y OMOP CDM</h2>
+<p>Aunque cada hospital guarde sus datos en programas distintos, la medicina moderna exige que la información viaje entre centros de atención primaria, urgencias y redes de investigación conservando exactamente el mismo significado. Esa capacidad se denomina <strong>interoperabilidad semántica</strong>, y se apoya hoy en dos estándares complementarios: <strong>HL7 FHIR</strong> para el intercambio operativo ágil y <strong>OMOP CDM</strong> para la investigación observacional a gran escala<span class="citation" data-cites="Bossenko2024 Jayathissa2025"><sup><a href="references.html#ref-Bossenko2024" role="doc-biblioref">4</a>,<a href="references.html#ref-Jayathissa2025" role="doc-biblioref">5</a></sup></span> (véase <a href="#fig-vid-healthcare-data-standards-explained" class="quarto-xref">Figura&nbsp;<span>2.4</span></a>).</p>
+<div id="fig-vid-healthcare-data-standards-explained" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-healthcare-data-standards-explained-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/0Mz5Xa1cUvI" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-healthcare-data-standards-explained-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.4: Explicación general sobre estándares de datos en salud, incluyendo HL7 y FHIR, relevantes para la interoperabilidad semántica.
+</figcaption>
+</figure>
+</div>
+<section id="sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res" class="level3 page-columns page-full" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="sec-c03-02-arquitectura-hl7-fhir-recursos-modulares-apis-res"><span class="header-section-number">2.4.1</span> HL7 FHIR: recursos modulares y APIs REST</h3>
+<p><strong>HL7 FHIR (<em>Fast Healthcare Interoperability Resources</em>)</strong> modernizó la mensajería sanitaria inspirándose en la arquitectura web actual<span class="citation" data-cites="Bossenko2024"><sup><a href="references.html#ref-Bossenko2024" role="doc-biblioref">4</a></sup></span>. En lugar de enviar documentos gigantes y monolíticos donde cuesta encontrar un dato concreto, FHIR divide la realidad clínica en piezas modulares llamadas <strong>recursos (<em>Resources</em>)</strong>, equivalentes a fichas estandarizadas (véase <a href="#fig-hl7-fhir-architecture" class="quarto-xref">Figura&nbsp;<span>2.5</span></a>):</p>
+<div id="fig-hl7-fhir-architecture" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hl7-fhir-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["Cliente (Aplicación)"] --&gt;|GET /Observation?patient=1234| B[Servidor FHIR]
+    B --&gt; C[Resource: Observation]
+    C --&gt; D[JSON/XML]
+    D --&gt; A
+
+    B --&gt; E[Resource: Patient]
+    B --&gt; F[Resource: Encounter]
+    B --&gt; G[Resource: Condition]
+    B --&gt; H[Resource: MedicationRequest]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hl7-fhir-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.5: Arquitectura modular de HL7 FHIR con recursos y APIs REST para intercambio clínico ágil.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><code>Patient</code>: datos demográficos básicos e identificadores.</li>
+<li><code>Encounter</code>: un episodio asistencial (una visita ambulatoria o un ingreso).</li>
+<li><code>Observation</code>: una medida clínica puntual, como una tensión arterial, un valor de creatinina sérica o una saturación de oxígeno.</li>
+<li><code>Condition</code>: un diagnóstico o problema de salud activo.</li>
+<li><code>MedicationRequest</code>: una prescripción farmacológica con dosis y pauta.</li>
+</ul>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Optimización: Uso de filtros en llamadas FHIR
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Para reducir el ancho de banda y mejorar la velocidad de respuesta, utilizar filtros específicos en las llamadas FHIR, como <code>GET /Observation?patient=1234&amp;category=lab&amp;date=gt2023-01-01</code>. Esto evita transferir datos innecesarios y mejora la eficiencia del sistema.</p>
+</div>
+</div></div><p>Estos recursos se intercambian en formato legible JSON o XML mediante <strong>APIs REST</strong> sobre HTTP (el mismo protocolo con el que vuestro navegador consulta páginas web). De forma intuitiva, funciona como pedir una pieza exacta en una ventanilla estándar: una aplicación autorizada solicita <code>GET /Observation?patient=1234&amp;code=loinc|2345-7</code> y recibe exclusivamente las determinaciones de glucosa de ese paciente, listas para mostrarse o procesarse sin ambigüedad<span class="citation" data-cites="Bossenko2024"><sup><a href="references.html#ref-Bossenko2024" role="doc-biblioref">4</a></sup></span>.</p>
+</section>
+<section id="sec-c03-02-arquitectura-omop-cdm-investigacion-observacional" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="sec-c03-02-arquitectura-omop-cdm-investigacion-observacional"><span class="header-section-number">2.4.2</span> OMOP CDM: investigación observacional federada</h3>
+<p>Cuando el objetivo no es atender a un único paciente en tiempo real, sino analizar millones de historias clínicas de decenas de hospitales de distintos países para estudiar efectos adversos de fármacos o evolución de enfermedades, surge el modelo <strong>OMOP CDM (<em>Observational Medical Outcomes Partnership Common Data Model</em>)</strong>, impulsado por la red internacional <strong>OHDSI</strong><span class="citation" data-cites="Jayathissa2025 Cremonesi2023"><sup><a href="references.html#ref-Jayathissa2025" role="doc-biblioref">5</a>,<a href="references.html#ref-Cremonesi2023" role="doc-biblioref">6</a></sup></span>.</p>
+<p>La idea de OMOP CDM es sencilla y poderosa: <strong>no se mueven los datos brutos de los pacientes fuera de cada hospital</strong><span class="citation" data-cites="Rinaldi2021"><sup><a href="references.html#ref-Rinaldi2021" role="doc-biblioref">7</a></sup></span>. En su lugar, cada centro traduce internamente sus tablas locales heterogéneas a un mismo esquema relacional común (<code>PERSON</code>, <code>VISIT_OCCURRENCE</code>, <code>CONDITION_OCCURRENCE</code>, <code>MEASUREMENT</code>, <code>DRUG_EXPOSURE</code>) y mapea sus códigos locales a vocabularios estándar unificados. Así, un investigador puede escribir una única consulta estadística y ejecutarla de forma <strong>federada</strong> en veinte hospitales europeos y americanos: cada hospital calcula sus resultados sobre su propio OMOP CDM y solo se comparten los resúmenes estadísticos agregados, protegiendo la privacidad<span class="citation" data-cites="Cremonesi2023"><sup><a href="references.html#ref-Cremonesi2023" role="doc-biblioref">6</a></sup></span>.</p>
+<div id="tbl-estandares-clinicos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estandares-clinicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2.1: Síntesis comparativa de los principales estándares de datos en el ecosistema clínico
+</figcaption>
+<div aria-describedby="tbl-estandares-clinicos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estándar / Formato</th>
+<th style="text-align: left;">Tipo de dato principal</th>
+<th style="text-align: left;">Propósito central</th>
+<th style="text-align: left;">Unidad estructural básica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>DICOM</strong></td>
+<td style="text-align: left;">Imagen médica + metadatos</td>
+<td style="text-align: left;">Adquisición, archivo PACS y transmisión</td>
+<td style="text-align: left;">Jerarquía Paciente–Estudio–Serie–Instancia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>EDF / BDF / WFDB</strong></td>
+<td style="text-align: left;">Señales bioeléctricas (EEG, ECG)</td>
+<td style="text-align: left;">Registro temporal continuo y análisis</td>
+<td style="text-align: left;">Canales calibrados + frecuencia de muestreo (<span class="math inline">\(f_s\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>HL7 FHIR</strong></td>
+<td style="text-align: left;">Datos clínicos operativos</td>
+<td style="text-align: left;">Intercambio ágil en tiempo real entre aplicaciones</td>
+<td style="text-align: left;">Recursos modulares JSON/XML vía API REST</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>OMOP CDM</strong></td>
+<td style="text-align: left;">Cohortes clínicas tabulares</td>
+<td style="text-align: left;">Investigación observacional federada multicéntrica</td>
+<td style="text-align: left;">Tablas normalizadas + vocabularios estandarizados</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g" class="level2 page-columns page-full" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-c03-02-arquitectura-niveles-granularidad-e-integracion-g"><span class="header-section-number">2.5</span> Niveles de granularidad e integración genómica básica</h2>
+<p>Un error muy común al diseñar tablas clínicas para investigación es mezclar niveles distintos de detalle temporal y jerárquico, lo que en informática se llama <strong>granularidad del dato</strong>:</p>
+<ol type="1">
+<li><strong>Nivel de instancia o medición:</strong> una fila por cada toma individual (por ejemplo, una medición de glucemia capilar a las 08:15 h o un corte concreto de TC).</li>
+<li><strong>Nivel de encuentro o episodio (<em>encounter</em>):</strong> una fila por cada consulta o ingreso hospitalario, resumiendo motivo de consulta, duración, diagnósticos al alta y procedimientos realizados.</li>
+<li><strong>Nivel de paciente (<em>patient-level</em>):</strong> una fila por individuo resumiendo toda su trayectoria longitudinal (antecedentes, edad basal, desenlace global) (véase <a href="#fig-niveles-granularidad" class="quarto-xref">Figura&nbsp;<span>2.6</span></a>).</li>
+</ol>
+<div id="fig-niveles-granularidad" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-niveles-granularidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    A[Medición individual] --&gt; B[Encuentro/Episodio clínico]
+    B --&gt; C[Paciente longitudinal]
+    C --&gt; D["Integración genómica (variantes)"]
+
+    A --&gt;|Ejemplo| E[Glucemia a las 08:15 h]
+    B --&gt;|Ejemplo| F[Ingreso hospitalario con diagnóstico al alta]
+    C --&gt;|Ejemplo| G[Historia clínica completa de un individuo]
+    D --&gt;|Ejemplo| H[VCF: variantes genéticas estructuradas]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-niveles-granularidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.6: Niveles de granularidad en datos clínicos: de la medición individual al paciente longitudinal.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito previo: Definición explícita de la unidad de análisis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de cualquier análisis estadístico o algorítmico, definir formalmente la unidad de análisis (instancia, encuentro o paciente) y asegurar que la base de datos esté normalizada a ese nivel. No hacerlo genera sesgos de recuento y conclusiones clínicamente inválidas.</p>
+</div>
+</div>
+<p>Antes de construir cualquier análisis hay que fijar explícitamente cuál es la unidad de análisis (la fila) para no contar diez veces a un paciente que tuvo diez analíticas frente a otro que solo tuvo una.</p>
+<p>Finalmente, la medicina de precisión conecta estas capas clínicas con la <strong>integración genómica básica</strong>. En un estudio genético no suele guardarse toda la secuencia bruta de tres mil millones de bases en la historia clínica diaria; en su lugar, se almacenan tablas resumidas de <strong>variantes genéticas</strong> (habitualmente en formato tabular estructurado como <strong>VCF, <em>Variant Call Format</em></strong>), que indican en qué cromosoma y posición difiere el ADN del paciente respecto al genoma de referencia y qué impacto clínico conocido tiene esa variante. Uniendo mediante estándares comunes la variante genética (<code>Observation</code> genómica) con el fenotipo clínico estructurado y los registros longitudinales, el médico pasa de observar solo el síntoma presente a integrar múltiples escalas biológicas del paciente<span class="citation" data-cites="Cremonesi2023"><sup><a href="references.html#ref-Cremonesi2023" role="doc-biblioref">6</a></sup></span>.</p>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Mollaie2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Mollaie F, Shakoor MH, Sepahvand M, Boostani R. Medical data types in machine learning and their challenges: A comprehensive review. <em>Intelligence-Based Medicine</em>. 2026;15:100427. doi:<a href="https://doi.org/10.1016/j.ibmed.2026.100427">10.1016/j.ibmed.2026.100427</a></div>
+</div>
+<div id="ref-Kondylakis2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Kondylakis H, Kalokyri V, Sfakianakis S, et&nbsp;al. Data infrastructures for AI in medical imaging: a report on the experiences of five EU projects. <em>European Radiology Experimental</em>. 2023;7(1). doi:<a href="https://doi.org/10.1186/s41747-023-00336-x">10.1186/s41747-023-00336-x</a></div>
+</div>
+<div id="ref-Goldberger2000" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Goldberger AL, Amaral LAN, Glass L, et&nbsp;al. PhysioBank, PhysioToolkit, and PhysioNet. <em>Circulation</em>. 2000;101(23). doi:<a href="https://doi.org/10.1161/01.cir.101.23.e215">10.1161/01.cir.101.23.e215</a></div>
+</div>
+<div id="ref-Bossenko2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Bossenko I, Randmaa R, Piho G, Ross P. Interoperability of health data using FHIR Mapping Language: transforming HL7 CDA to FHIR with reusable visual components. <em>Frontiers in Digital Health</em>. 2024;6. doi:<a href="https://doi.org/10.3389/fdgth.2024.1480600">10.3389/fdgth.2024.1480600</a></div>
+</div>
+<div id="ref-Jayathissa2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Jayathissa P, Rohatsch L, Sauermann S, Hussein R. OMOP-on-FHIR: Integrating the Clinical Data Through FHIR Bundle to OMOP CDM. En: <em>Studies in Health Technology and Informatics</em>. IOS Press; 2025. doi:<a href="https://doi.org/10.3233/shti250432">10.3233/shti250432</a></div>
+</div>
+<div id="ref-Cremonesi2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Cremonesi F, Planat V, Kalokyri V, et&nbsp;al. The need for multimodal health data modeling: A practical approach for a federated-learning healthcare platform. <em>Journal of Biomedical Informatics</em>. 2023;141:104338. doi:<a href="https://doi.org/10.1016/j.jbi.2023.104338">10.1016/j.jbi.2023.104338</a></div>
+</div>
+<div id="ref-Rinaldi2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Rinaldi E, Thun S. Mapping from openEHR to FHIR and OMOP CDM to support interoperability for infection control. <em>GMS Medizinische Informatik, Biometrie und Epidemiologie</em>. Advance online publication 2021. doi:<a href="https://doi.org/10.3205/mibe000221">10.3205/mibe000221</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./01-ecosistema-gobernanza-dato-salud.html" class="pagination-link" aria-label="El Ecosistema y la Gobernanza del Dato en Salud">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">El Ecosistema y la Gobernanza del Dato en Salud</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03-etica-ley-privacidad-registros.html" class="pagination-link" aria-label="Ética, Ley, Privacidad y Registros Sanitarios">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ética, Ley, Privacidad y Registros Sanitarios</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

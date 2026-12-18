@@ -1,0 +1,60 @@
+---
+title: "Práctica 5: Delta-Radiómica Longitudinal y Supervivencia Kaplan-Meier"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Cómo se calcula el cambio longitudinal relativo **delta-radiómico ($\Delta F_{\text{rel}}$)** entre la exploración basal y el seguimiento bajo tratamiento (`@sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum`).
+2. Cómo distinguir **radionecrosis / pseudoprogresión** frente a **recidiva tumoral real** evaluando el tamaño del efecto y la significación estadística (`@sec-c04-05-radiogenomica-delta-radiomica-seguir-evolucion-tum`).
+3. Cómo interpretar una **curva de supervivencia de Kaplan-Meier** y el **test de *log-rank*** en oncología (`@sec-c04-05-radiogenomica-neuro-oncologia-glioblastoma-idh-met`).
+
+# Preguntas Conceptuales (Nivel 1.º de Grado en Medicina)
+
+1. **Dilema clínico tras radioterapia:** Un paciente con glioblastoma muestra un aumento aparente del realce en RM semanas después de finalizar la radioquimioterapia. ¿Qué peligro clínico tendría confundir una **pseudoprogresión** con una recidiva real?
+2. **Requisito previo en delta-radiómica:** El estudio basal $t_0$ se hizo en un escáner de $1{,}5\text{ T}$ y el seguimiento $t_1$ en un escáner nuevo de $3{,}0\text{ T}$ sin armonización. ¿Podéis atribuir directamente $\Delta F_{\text{rel}}$ al efecto del tratamiento?
+3. **Lectura de Kaplan-Meier:** Si la mediana de supervivencia libre de progresión es de $36{,}0$ meses en el grupo A y de $10{,}4$ meses en el grupo B con un test *log-rank* $p < 0{,}001$, ¿qué concluís sobre la evolución de ambos grupos?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Suspender erróneamente un tratamiento que en realidad está funcionando o someter al paciente a una reintervención quirúrgica o segunda línea tóxica innecesaria.
+2. No: parte de la variación puede deberse al cambio de hardware y campo magnético; es obligatorio armonizar y usar protocolos compatibles antes de interpretar $\Delta$-radiómica.
+3. Que el grupo A mantiene una supervivencia libre de progresión significativamente más prolongada que el grupo B.
+:::
+
+# Mini-Laboratorio Guiado en Python
+
+Trabajamos sobre `datos_delta_radiogenomica_sinteticos.csv` (`60` casos longitudinales sintéticos: `30` radionecrosis y `30` recidiva real, `SEED = 42`, cero PHI). Completad `lab_actividad.py` y verificad las curvas de supervivencia con `biostats_suite.py`:
+
+```bash
+uv run --project /home/agente/mayordomo python /home/agente/mayordomo/.agents/skills/biostats-figure-lab/scripts/biostats_suite.py kaplan-meier \
+  --csv datos_delta_radiogenomica_sinteticos.csv --time meses_supervivencia --event evento_progresion --group grupo_clinico --fig fig_kaplan_meier_cap05.png
+```
+
+![Curvas de supervivencia de Kaplan-Meier estratificadas por grupo clínico (radionecrosis frente a recidiva real).](fig_kaplan_meier_cap05.png){#fig-cap05-ref}
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_referencia.json`)
+
+Resultados deterministas calculados con `biostats_suite.py`:
+
+- **Cambio delta-radiómico ($\Delta F_{\text{rel}}$):**
+  - `Recidiva_Real` ($n = 30$): media = `+0.15835` (`DE = 0.06788`, mediana = `+0.1569`)
+  - `Radionecrosis` ($n = 30$): media = `-0.09711` (`DE = 0.04809`, mediana = `-0.09625`)
+  - Test automático (`welch_t_test`, Shapiro $p = [0.85466, 0.09277]$): $t = 16.81888$, $p < 10^{-6}$, tamaño del efecto $d = 4.34262$.
+- **Supervivencia libre de progresión (Kaplan-Meier + *log-rank*):**
+  - `Radionecrosis`: $30$ casos, $11$ eventos, mediana `36.0` meses.
+  - `Recidiva_Real`: $30$ casos, $25$ eventos, mediana `10.4` meses.
+  - Test *log-rank*: $p < 10^{-6}$ (`0.0`).
+:::

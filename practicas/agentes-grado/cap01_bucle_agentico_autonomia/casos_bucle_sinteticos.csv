@@ -1,0 +1,9 @@
+case_id,tarea,dato_requerido,valor_observado,unidad,accion_reversible
+SIM-001,resumir_notas,texto_base,disponible,texto,si
+SIM-002,preparar_calculo,parametro_renal,1.9,mg/dL,no
+SIM-003,preparar_calculo,parametro_renal,,mg/dL,no
+SIM-004,organizar_agenda,hueco_libre,martes_10h,agenda,si
+SIM-005,preparar_calculo,parametro_renal,0.8,mg/dL,no
+SIM-006,resumir_notas,texto_base,,texto,si
+SIM-007,redactar_borrador,alergias,confirmadas,lista,no
+SIM-008,organizar_agenda,hueco_libre,jueves_16h,agenda,si

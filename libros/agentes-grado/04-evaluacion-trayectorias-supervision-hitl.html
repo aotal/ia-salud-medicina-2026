@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL) – Agentes Clínicos: De las Herramientas al Razonamiento Supervisado</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-riesgos-ciberseguridad-gobernanza-clinica.html" rel="next">
+<link href="./03-orquestacion-multiherramienta-mcp-multiagente.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-evaluacion-trayectorias-supervision-hitl.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL)</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Agentes Clínicos: De las Herramientas al Razonamiento Supervisado</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Agentes-Clínicos--De-las-Herramientas-al-Razonamiento-Supervisado.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-bucle-agentico-percepcion-verificacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Del Modelo Pasivo al Bucle Agéntico: Percepción, Planificación, Acción y Verificación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-memoria-control-grafos-acotados.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Memoria Operativa, Patrones de Razonamiento y Grafos Acotados</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-orquestacion-multiherramienta-mcp-multiagente.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-evaluacion-trayectorias-supervision-hitl.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL)</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-riesgos-ciberseguridad-gobernanza-clinica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Riesgos Agénticos, Ciberseguridad y Gobernanza Responsable</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora: De las Herramientas al Razonamiento Supervisado</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias Bibliográficas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice A: Fundamentos Lógicos y Matemáticos de los Sistemas Agénticos</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c04-evaluacion-trayectorias" id="toc-sec-c04-evaluacion-trayectorias" class="nav-link active" data-scroll-target="#sec-c04-evaluacion-trayectorias"><span class="header-section-number">4.1</span> Más allá de la respuesta final: evaluación de trayectorias</a></li>
+  <li><a href="#sec-c04-supervision-hitl-hotl-hic" id="toc-sec-c04-supervision-hitl-hotl-hic" class="nav-link" data-scroll-target="#sec-c04-supervision-hitl-hotl-hic"><span class="header-section-number">4.2</span> Supervisión humana obligatoria: HITL, HOTL y <em>Human-in-Command</em></a></li>
+  <li><a href="#sec-c04-riesgos-humanos-supervision" id="toc-sec-c04-riesgos-humanos-supervision" class="nav-link" data-scroll-target="#sec-c04-riesgos-humanos-supervision"><span class="header-section-number">4.3</span> Riesgos humanos en la supervisión: fatiga de alertas, sesgo de automatización y <em>deskilling</em></a></li>
+  <li><a href="#sec-c04-conexion-ciencias-basicas" id="toc-sec-c04-conexion-ciencias-basicas" class="nav-link" data-scroll-target="#sec-c04-conexion-ciencias-basicas"><span class="header-section-number">4.4</span> Conexión con ciencias básicas de primer curso</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c04-evaluacion-trayectorias-supervision-hitl" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Evaluación de Trayectorias y Supervisión Humana Obligatoria (HITL)</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Imaginar que un agente clínico es fiable solo porque acertó la respuesta final en una prueba de laboratorio equivale a aprobar un examen de física mirando únicamente el último número sin comprobar el procedimiento: el sistema pudo llegar al resultado correcto por pura casualidad, saltándose comprobaciones esenciales o usando argumentos falsos que fallarán mañana con otro caso<span class="citation" data-cites="Schmidgall2026 Liu2025"><sup><a href="references.html#ref-Schmidgall2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Liu2025" role="doc-biblioref">2</a></sup></span>. En este capítulo estudiaréis cómo se evalúa la <strong>trayectoria completa</strong> de un agente paso a paso y cómo se diseña la <strong>supervisión humana obligatoria</strong> para que el profesional conserve siempre el control real de las decisiones.</p>
+<section id="sec-c04-evaluacion-trayectorias" class="level2 page-columns page-full" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-c04-evaluacion-trayectorias"><span class="header-section-number">4.1</span> Más allá de la respuesta final: evaluación de trayectorias</h2>
+<p>Una <strong>trayectoria</strong> (<em>trajectory</em>) es el registro ordenado de todo lo que hizo el agente desde que recibió el encargo hasta que emitió su propuesta final: qué datos percibió, qué herramientas eligió, qué parámetros envió, cuántos pasos consumió y qué verificación realizó tras cada respuesta<span class="citation" data-cites="Liu2025 Wang2025"><sup><a href="references.html#ref-Liu2025" role="doc-biblioref">2</a>,<a href="references.html#ref-Wang2025" role="doc-biblioref">3</a></sup></span>. Podéis compararla con la <strong>caja negra de un avión</strong> o con la revisión paso a paso de un ejercicio resuelto en clase: aunque el destino final sea correcto, si el piloto ignoró una alarma intermedia o tomó un atajo prohibido, la trayectoria suspende la auditoría de seguridad (véase <a href="#fig-evaluacion-trayectorias-hitl" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>).</p>
+<div id="fig-evaluacion-trayectorias-hitl" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-evaluacion-trayectorias-hitl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-evaluacion-trayectorias-hitl.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-evaluacion-trayectorias-hitl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Evaluación paso a paso de una trayectoria agéntica (selección de herramienta, argumentos exactos y verificación intermedia inspeccionados por lupa) culminando en una barrera obligatoria de aprobación humana (<em>Human-in-the-Loop</em>) antes de la acción final.
+</figcaption>
+</figure>
+</div>
+<p>La literatura científica evalúa hoy las trayectorias mediante cuatro métricas complementarias y marcos estandarizados como <strong>AgentClinic</strong>, <strong>FHIR-AgentBench</strong>, <strong>3MDBench</strong> y <strong>MCPEval</strong><span class="citation" data-cites="Schmidgall2026 Lee2025 Sviridov2025 Liu2025"><sup><a href="references.html#ref-Schmidgall2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Liu2025" role="doc-biblioref">2</a>,<a href="references.html#ref-Lee2025" role="doc-biblioref">4</a>,<a href="references.html#ref-Sviridov2025" role="doc-biblioref">5</a></sup></span>:</p>
+<ol type="1">
+<li><strong>Precisión en la selección de herramienta (<em>Tool Selection Accuracy</em>):</strong> mide si el agente eligió la herramienta adecuada en cada paso (por ejemplo, consultar el registro estructurado antes de invocar la calculadora, en lugar de responder de memoria)<span class="citation" data-cites="Liu2025 Wang2025"><sup><a href="references.html#ref-Liu2025" role="doc-biblioref">2</a>,<a href="references.html#ref-Wang2025" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Validez de argumentos y esquema (<em>Argument Grounding</em>):</strong> comprueba si los números, unidades e identificadores enviados a cada herramienta coinciden exactamente con los datos reales percibidos en pasos previos, sin inventar valores ausentes<span class="citation" data-cites="Lee2025 Liu2026"><sup><a href="references.html#ref-Lee2025" role="doc-biblioref">4</a>,<a href="references.html#ref-Liu2026" role="doc-biblioref">6</a></sup></span>.</li>
+<li><strong>Eficiencia y longitud de trayectoria (<em>Step Efficiency</em>):</strong> mide cuántos pasos y cuánto tiempo o coste consumió el agente frente a la ruta mínima necesaria, penalizando rodeos repetitivos y llamadas redundantes<span class="citation" data-cites="Wang2025 Spieser2026"><sup><a href="references.html#ref-Wang2025" role="doc-biblioref">3</a>,<a href="references.html#ref-Spieser2026" role="doc-biblioref">7</a></sup></span>.</li>
+<li><strong>Fidelidad de verificación y parada segura:</strong> audita si el agente se detuvo y pidió ayuda humana cuando faltaba un dato crítico en lugar de fabricar una respuesta plausible<span class="citation" data-cites="Schmidgall2026 Ghayoumizadeh2026"><sup><a href="references.html#ref-Schmidgall2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Ghayoumizadeh2026" role="doc-biblioref">8</a></sup></span>.</li>
+</ol>
+<p>Podemos resumir la calidad global de una trayectoria observada <span class="math inline">\(\tau = \{(s_t, a_t, o_{t+1})\}_{t=0}^{T-1}\)</span> mediante un indicador sencillo de cumplimiento por paso:</p>
+<p><span id="eq-calidad-trayectoria"><span class="math display">\[
+Q(\tau) = \frac{1}{T} \sum_{t=0}^{T-1} c_t
+\tag{4.1}\]</span></span></p>
+<p>donde:</p>
+<ul>
+<li><span class="math inline">\(\tau\)</span> representa la trayectoria completa de longitud <span class="math inline">\(T\)</span> pasos ejecutados;</li>
+<li><span class="math inline">\(t\)</span> recorre cada paso desde <span class="math inline">\(0\)</span> hasta <span class="math inline">\(T-1\)</span>;</li>
+<li><span class="math inline">\(c_t \in \{0, 1\}\)</span> vale <span class="math inline">\(1\)</span> únicamente si en el paso <span class="math inline">\(t\)</span> la elección de herramienta, los argumentos reales y la verificación posterior respetaron el protocolo, y <span class="math inline">\(0\)</span> en caso contrario;</li>
+<li><span class="math inline">\(Q(\tau) \in [0, 1]\)</span> indica la proporción de pasos válidos de la trayectoria: incluso si la respuesta final parece correcta, un único paso crítico con <span class="math inline">\(c_t = 0\)</span> (por ejemplo, omitir una comprobación obligatoria) obliga a rechazar la trayectoria en entornos de alto riesgo<span class="citation" data-cites="Ghayoumizadeh2026 Liu2025"><sup><a href="references.html#ref-Liu2025" role="doc-biblioref">2</a>,<a href="references.html#ref-Ghayoumizadeh2026" role="doc-biblioref">8</a></sup></span>.</li>
+</ul>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Qué miden los bancos de prueba agénticos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Marcos como <em>AgentClinic</em> simulan interacciones secuenciales donde el agente debe pedir pruebas antes de concluir, mientras que <em>MCPEval</em> y <em>FHIR-AgentBench</em> verifican automáticamente cada llamada MCP y cada argumento frente a la trayectoria esperada<span class="citation" data-cites="Schmidgall2026 Liu2025 Lee2025"><sup><a href="references.html#ref-Schmidgall2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Liu2025" role="doc-biblioref">2</a>,<a href="references.html#ref-Lee2025" role="doc-biblioref">4</a></sup></span>.</p>
+</div>
+</div></div></section>
+<section id="sec-c04-supervision-hitl-hotl-hic" class="level2 page-columns page-full" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-c04-supervision-hitl-hotl-hic"><span class="header-section-number">4.2</span> Supervisión humana obligatoria: HITL, HOTL y <em>Human-in-Command</em></h2>
+<p>No todas las acciones exigen el mismo nivel de bloqueo humano. Según la reversibilidad y el impacto potencial de cada operación, se definen tres regímenes de supervisión<span class="citation" data-cites="DeNicolo2026 Ghayoumizadeh2026"><sup><a href="references.html#ref-Ghayoumizadeh2026" role="doc-biblioref">8</a>,<a href="references.html#ref-DeNicolo2026" role="doc-biblioref">9</a></sup></span> (véase <a href="#fig-regimenes-supervision-hitl" class="quarto-xref">Figura&nbsp;<span>4.2</span></a>):</p>
+<ol type="1">
+<li><strong><em>Human-in-the-Loop</em> (HITL, humano dentro del bucle):</strong> el sistema se detiene obligatoriamente ante un <strong>punto de confirmación (<em>Human Checkpoint</em>)</strong> y no ejecuta la acción hasta recibir la aprobación explícita de la persona responsable. Funciona como una <strong>doble llave en una caja de seguridad</strong> o un <strong>semáforo en rojo obligatorio</strong>: el agente prepara el borrador con sus fuentes y cálculos trazables, pero la puerta de ejecución permanece bloqueada sin firma humana<span class="citation" data-cites="Ghayoumizadeh2026"><sup><a href="references.html#ref-Ghayoumizadeh2026" role="doc-biblioref">8</a></sup></span>.</li>
+<li><strong><em>Human-on-the-Loop</em> (HOTL, humano sobre el bucle):</strong> el agente ejecuta automáticamente tareas rutinarias de bajo riesgo y totalmente reversibles dentro de márgenes prefijados, mientras el supervisor observa un panel de control y puede detener el sistema al instante ante cualquier anomalía<span class="citation" data-cites="DeNicolo2026"><sup><a href="references.html#ref-DeNicolo2026" role="doc-biblioref">9</a></sup></span>.</li>
+<li><strong><em>Human-in-Command</em> (humano al mando estratégico):</strong> los responsables del servicio establecen las reglas globales de gobierno: qué tareas quedan vetadas a la automatización, qué umbrales activan la escalada y cuándo se apaga el sistema completo para auditoría<span class="citation" data-cites="DeNicolo2026"><sup><a href="references.html#ref-DeNicolo2026" role="doc-biblioref">9</a></sup></span>.</li>
+</ol>
+<div id="fig-regimenes-supervision-hitl" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-regimenes-supervision-hitl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    subgraph HITL["Human-in-the-Loop (HITL)"]
+        direction TB
+        A1["Agente prepara borrador trazable"] --&gt; B1{"Confirmación humana explícita"}
+        B1 --&gt;|"Rechazada"| C1["Acción bloqueada y registrada"]
+        B1 --&gt;|"Aprobada con firma"| D1["Ejecución autorizada"]
+    end
+
+    subgraph HOTL["Human-on-the-Loop (HOTL)"]
+        direction TB
+        A2["Agente ejecuta tarea reversible"] --&gt; B2["Panel de vigilancia activa"]
+        B2 --&gt;|"Excepción detectada"| C2["Parada e intervención humana"]
+        B2 --&gt;|"Dentro de límites"| D2["Cierre con registro de auditoría"]
+    end
+
+    subgraph HIC["Human-in-Command (Gobernanza)"]
+        direction TB
+        A3["Definición de límites y permisos"] --&gt; B3["Auditoría periódica de trayectorias"]
+        B3 --&gt;|"Ajuste de políticas"| A3
+    end
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regimenes-supervision-hitl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Comparativa estructural de los tres regímenes de supervisión humana —HITL, HOTL y <em>Human-in-Command</em>— y el momento exacto de control humano.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Puntos de confirmación HITL antes de cualquier escritura o cambio irreversible
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Bloquear toda acción de escritura en registros, exportación externa o cambio de estado clínico tras un punto de confirmación HITL con trazabilidad del usuario responsable. Permitir la ejecución sin confirmación previa convierte un error intermedio de la trayectoria en una alteración real difícil de revertir.</p>
+</div>
+</div>
+</section>
+<section id="sec-c04-riesgos-humanos-supervision" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-c04-riesgos-humanos-supervision"><span class="header-section-number">4.3</span> Riesgos humanos en la supervisión: fatiga de alertas, sesgo de automatización y <em>deskilling</em></h2>
+<p>Poner un botón de «Aceptar» delante de una persona no garantiza supervisión efectiva. Estudios en medicina y en sistemas críticos como la aviación documentan tres riesgos psicológicos que debéis vigilar desde vuestra formación inicial<span class="citation" data-cites="AlAnezi2026 Nelson2026 Utsho2026"><sup><a href="references.html#ref-AlAnezi2026" role="doc-biblioref">10</a>–<a href="references.html#ref-Utsho2026" role="doc-biblioref">12</a></sup></span>:</p>
+<div id="tbl-riesgos-humanos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-riesgos-humanos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.1: Riesgos humanos documentados al supervisar agentes y medidas prácticas de mitigación<span class="citation" data-cites="AlAnezi2026 Nelson2026 Karunanayake2026"><sup><a href="references.html#ref-AlAnezi2026" role="doc-biblioref">10</a>,<a href="references.html#ref-Nelson2026" role="doc-biblioref">11</a>,<a href="references.html#ref-Karunanayake2026" role="doc-biblioref">13</a></sup></span>
+</figcaption>
+<div aria-describedby="tbl-riesgos-humanos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fenómeno cognitivo</th>
+<th style="text-align: left;">Mecanismo cotidiano comprensible</th>
+<th style="text-align: left;">Consecuencia en la supervisión agéntica</th>
+<th style="text-align: left;">Contramedida de diseño</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Fatiga de alertas</strong></td>
+<td style="text-align: left;">Alarma de coche que suena cien veces sin peligro real</td>
+<td style="text-align: left;">El supervisor ignora avisos verdaderamente críticos</td>
+<td style="text-align: left;">Mostrar solo alertas de alto valor con jerarquía clara</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sesgo de automatización</strong></td>
+<td style="text-align: left;">Seguir el GPS hacia un callejón sin salida ignorando señales</td>
+<td style="text-align: left;">Se aprueba una trayectoria defectuosa por exceso de confianza</td>
+<td style="text-align: left;">Exigir evidencia enlazada paso a paso y fricción reflexiva</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Pérdida de destreza (<em>deskilling</em>)</strong></td>
+<td style="text-align: left;">Perder agilidad de cálculo mental al depender siempre de calculadora</td>
+<td style="text-align: left;">Cuesta detectar fallos sutiles cuando el agente falla</td>
+<td style="text-align: left;">Mantener verificación manual en casos formativos clave</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Cuando una interfaz presenta solo un botón rápido de confirmación sin mostrar los pasos de la trayectoria, la firma humana corre el riesgo de convertirse en un mero trámite formal (<em>endorsed automation bias</em>)<span class="citation" data-cites="Utsho2026"><sup><a href="references.html#ref-Utsho2026" role="doc-biblioref">12</a></sup></span>. Exponer las fuentes consultadas, las cifras exactas devueltas por las herramientas y las dudas pendientes obliga a una lectura activa y protege tanto al paciente como al supervisor.</p>
+</section>
+<section id="sec-c04-conexion-ciencias-basicas" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-c04-conexion-ciencias-basicas"><span class="header-section-number">4.4</span> Conexión con ciencias básicas de primer curso</h2>
+<p>La evaluación paso a paso de trayectorias y los puntos de bloqueo HITL recuerdan directamente a los <strong>puntos de control (<em>checkpoints</em>) del ciclo celular</strong> estudiados en biología celular de primer curso:</p>
+<ol type="1">
+<li><strong>Verificación previa antes de avanzar de fase:</strong> una célula no espera al final de la mitosis para comprobar si replicó bien el ADN; detiene el ciclo en los puntos de control <span class="math inline">\(G_1/S\)</span>, <span class="math inline">\(G_2/M\)</span> y el huso mitótico hasta verificar la integridad molecular paso a paso. De forma análoga, evaluar la trayectoria <span class="math inline">\(\tau\)</span> revisa cada paso intermedio <span class="math inline">\(t\)</span> antes de autorizar la siguiente transición.</li>
+<li><strong>Parada programada ante fallo irreparable:</strong> si el daño del ADN supera la capacidad de reparación, el punto de control bloquea la división celular; igualmente, un agente seguro interrumpe la trayectoria y escala el caso al supervisor humano en lugar de continuar con datos defectuosos<span class="citation" data-cites="Ghayoumizadeh2026"><sup><a href="references.html#ref-Ghayoumizadeh2026" role="doc-biblioref">8</a></sup></span>.</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Schmidgall2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Schmidgall S, Ziaei R, Harris C, et&nbsp;al. AgentClinic: a multimodal benchmark for tool-using clinical AI agents. <em>npj Digital Medicine</em>. 2026;9(1). doi:<a href="https://doi.org/10.1038/s41746-026-02674-7">10.1038/s41746-026-02674-7</a></div>
+</div>
+<div id="ref-Liu2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Liu Z, Qiu J, Wang S, et&nbsp;al. MCPEval: Automatic MCP-based Deep Evaluation for AI Agent Models. En: <em>Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: System Demonstrations</em>. Association for Computational Linguistics; 2025:373-402. doi:<a href="https://doi.org/10.18653/v1/2025.emnlp-demos.27">10.18653/v1/2025.emnlp-demos.27</a></div>
+</div>
+<div id="ref-Wang2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Wang Z, Chang Q, Patel H, et&nbsp;al. MCP-Bench: Benchmarking Tool-Using LLM Agents with Complex Real-World Tasks via MCP Servers. <em>arXiv preprint</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.48550/arxiv.2508.20453">10.48550/arxiv.2508.20453</a></div>
+</div>
+<div id="ref-Lee2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline"><span class="nocase">Lee G, Bach E, Yang E, et&nbsp;al.</span> FHIR-AgentBench: Benchmarking LLM Agents for Realistic Interoperable EHR Question Answering. <em>arXiv preprint</em>. Advance online publication 2025. doi:<a href="https://doi.org/10.48550/arxiv.2509.19319">10.48550/arxiv.2509.19319</a></div>
+</div>
+<div id="ref-Sviridov2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Sviridov I, Miftakhova A, Tereshchenko A, Zubkova G, Blinov P, Savchenko A. 3MDBench: Medical Multimodal Multi-agent Dialogue Benchmark. En: <em>Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing</em>. Association for Computational Linguistics; 2025:26625-26665. doi:<a href="https://doi.org/10.18653/v1/2025.emnlp-main.1353">10.18653/v1/2025.emnlp-main.1353</a></div>
+</div>
+<div id="ref-Liu2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Liu Y, Carrero ZI, Jiang X, et&nbsp;al. Benchmarking large language model-based agent systems for clinical decision tasks. <em>npj Digital Medicine</em>. 2026;9(1). doi:<a href="https://doi.org/10.1038/s41746-026-02443-6">10.1038/s41746-026-02443-6</a></div>
+</div>
+<div id="ref-Spieser2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Spieser J, Balapour A, Meller J, Patra KC, Shamsaei B. A Review of Multi-Agent AI Systems for Biological and Clinical Data Analysis. <em>Methods and Protocols</em>. 2026;9(2):33. doi:<a href="https://doi.org/10.3390/mps9020033">10.3390/mps9020033</a></div>
+</div>
+<div id="ref-Ghayoumizadeh2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Ghayoumizadeh H, Rezaee Kh, Fayazi A, Seryasat OR. Evidence-Gated Autonomy in Healthcare AI Agents: A Systematic Review of Action Scope, Human-Oversight Effectiveness, and Multi-Step Safety Failures. <em>Transactions on Machine Intelligence</em>. Advance online publication 2026. doi:<a href="https://doi.org/10.22034/tmi.2026.248202">10.22034/tmi.2026.248202</a></div>
+</div>
+<div id="ref-DeNicolo2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">De Nicolò V, Torre DL, Iacone I. AI Agents and Agentic AI in Medicine: An Autonomy-Centred Scoping Review and Research Agenda. Advance online publication 2026. doi:<a href="https://doi.org/10.21203/rs.3.rs-10652827/v1">10.21203/rs.3.rs-10652827/v1</a></div>
+</div>
+<div id="ref-AlAnezi2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Al-Anezi FM. Generative Artificial Intelligence in Healthcare: Automation Bias, Deskilling, and Cognitive Implications – A Systematic Review. <em>Journal of Healthcare Leadership</em>. 2026;Volume 18:1-13. doi:<a href="https://doi.org/10.2147/jhl.s590498">10.2147/jhl.s590498</a></div>
+</div>
+<div id="ref-Nelson2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Nelson SD, Wright A. Beyond alert fatigue: Automation bias, deskilling, and clinical decision-making in the age of AI. <em>American Journal of Health-System Pharmacy</em>. Advance online publication 2026. doi:<a href="https://doi.org/10.1093/ajhp/zxag227">10.1093/ajhp/zxag227</a></div>
+</div>
+<div id="ref-Utsho2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Utsho S kamal. Endorsed Automation Bias: When the Human Signature Becomes a Legitimacy Artifact in Hybrid Human-AI Decision Systems. Advance online publication 2026. doi:<a href="https://doi.org/10.2139/ssrn.6593178">10.2139/ssrn.6593178</a></div>
+</div>
+<div id="ref-Karunanayake2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Karunanayake N, Schefflein J, Zhao B, Schwartz LH. Automation Bias and Deskilling in Radiology AI: A Confidence-stratified Triage Model for Workflow Integration. <em>Radiology: Artificial Intelligence</em>. 2026;8(6). doi:<a href="https://doi.org/10.1148/ryai.260591">10.1148/ryai.260591</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-orquestacion-multiherramienta-mcp-multiagente.html" class="pagination-link" aria-label="Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Orquestación Multi-Herramienta, Protocolo MCP y Sistemas Multi-Agente</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-riesgos-ciberseguridad-gobernanza-clinica.html" class="pagination-link" aria-label="Riesgos Agénticos, Ciberseguridad y Gobernanza Responsable">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Riesgos Agénticos, Ciberseguridad y Gobernanza Responsable</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

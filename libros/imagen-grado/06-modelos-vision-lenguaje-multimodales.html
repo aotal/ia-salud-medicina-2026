@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Modelos Visión-Lenguaje y Multimodales en Radiología – Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./05-explicabilidad-robustez-privacidad-imagen.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-modelos-vision-lenguaje-multimodales.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos Visión-Lenguaje y Multimodales en Radiología</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Aprender a Mirar con Inteligencia Artificial: Imagenología Médica y Visión por Computador</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Aprender-a-Mirar-con-Inteligencia-Artificial--Imagenología-Médica-y-Visión-por-Computador.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-visuales-vision-discriminativa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Visuales y Visión Discriminativa: De los Píxeles al Diagnóstico Asistido</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-modelos-generativos-sintesis-intermodalidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Modelos Generativos Visuales y Síntesis Inter-Modalidad</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-restauracion-reconstruccion-problemas-inversos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Restauración, Reconstrucción Acelerada y Problemas Inversos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-segmentacion-volumetrica-registro-evaluacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Segmentación Volumétrica, Registro Deformable y Evaluación Geométrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-explicabilidad-robustez-privacidad-imagen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-modelos-vision-lenguaje-multimodales.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos Visión-Lenguaje y Multimodales en Radiología</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos-matematicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c07-06-modelos-convergencia-semiologica-signo-visua" id="toc-sec-c07-06-modelos-convergencia-semiologica-signo-visua" class="nav-link active" data-scroll-target="#sec-c07-06-modelos-convergencia-semiologica-signo-visua"><span class="header-section-number">6.1</span> Convergencia semiológica: del signo visual al concepto clínico</a></li>
+  <li><a href="#sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e" id="toc-sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e" class="nav-link" data-scroll-target="#sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e"><span class="header-section-number">6.2</span> Alineación contrastiva (lógica CLIP) e isomorfismo ligando-receptor</a></li>
+  <li><a href="#sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b" id="toc-sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b" class="nav-link" data-scroll-target="#sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b"><span class="header-section-number">6.3</span> Diagnóstico <em>Zero-Shot</em> y recuperación basada en contenido (CBIR)</a></li>
+  <li><a href="#sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms" id="toc-sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms" class="nav-link" data-scroll-target="#sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms"><span class="header-section-number">6.4</span> Grandes Modelos Visión-Lenguaje (LMMs) generativos</a></li>
+  <li><a href="#sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al" id="toc-sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al" class="nav-link" data-scroll-target="#sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al"><span class="header-section-number">6.5</span> Aplicaciones avanzadas y mitigación de alucinaciones visuales</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c07-06-modelos-modelos-vision-lenguaje-multimodales" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modelos Visión-Lenguaje y Multimodales en Radiología</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Hasta ahora hemos tratado la imagen y el texto clínico como mundos separados: modelos que solo ven píxeles y modelos que solo procesan palabras. Sin embargo, la medicina real es <strong>multimodal</strong> por naturaleza. Cuando un radiólogo observa una placa de tórax, conecta de inmediato un signo visual en la pantalla (por ejemplo, una opacidad redondeada en la base pulmonar) con su significado clínico y lo redacta en un informe estructurado usando terminología médica precisa. En este capítulo veremos cómo la inteligencia artificial moderna aprende a unir imágenes y lenguaje en un mismo marco de razonamiento<span class="citation" data-cites="Radford2021 Rajendran2027"><sup><a href="references.html#ref-Radford2021" role="doc-biblioref">1</a>,<a href="references.html#ref-Rajendran2027" role="doc-biblioref">2</a></sup></span>.</p>
+<section id="sec-c07-06-modelos-convergencia-semiologica-signo-visua" class="level2 page-columns page-full" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-c07-06-modelos-convergencia-semiologica-signo-visua"><span class="header-section-number">6.1</span> Convergencia semiológica: del signo visual al concepto clínico</h2>
+<p>En semiología médica distinguimos entre el <strong>signo observable</strong> (lo que percibimos directamente en el paciente o en una prueba) y su <strong>interpretación clínica</strong> dentro de un contexto. De manera similar, en visión por computador multimodal necesitamos pasar de patrones de píxeles sin nombre a conceptos comunicables: en lugar de entrenar una red rígida que solo responde <code>clase 0</code> o <code>clase 1</code>, enseñamos al sistema a relacionar regiones visuales con descripciones clínicas ricas en lenguaje natural<span class="citation" data-cites="Rajendran2027"><sup><a href="references.html#ref-Rajendran2027" role="doc-biblioref">2</a></sup></span> (véase <a href="#fig-convergencia-semiologica" class="quarto-xref">Figura&nbsp;<span>6.1</span></a>).</p>
+<div id="fig-convergencia-semiologica" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-convergencia-semiologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-convergencia-semiologica.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convergencia-semiologica-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.1: Representación geométrica de la convergencia entre signo visual y concepto clínico mediante similitud del coseno en el espacio latente compartido. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e" class="level2 page-columns page-full" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-c07-06-modelos-alineacion-contrastiva-logica-clip-e"><span class="header-section-number">6.2</span> Alineación contrastiva (lógica CLIP) e isomorfismo ligando-receptor</h2>
+<p>El avance que permitió unir visión y lenguaje a gran escala se basa en la <strong>alineación contrastiva</strong> (<em>Joint Embedding</em>), popularizada por la arquitectura <strong>CLIP</strong> (<em>Contrastive Language-Image Pretraining</em>)<span class="citation" data-cites="Radford2021"><sup><a href="references.html#ref-Radford2021" role="doc-biblioref">1</a></sup></span>. Su funcionamiento parte de millones de parejas reales formadas por una imagen médica y su informe o pie de figura correspondiente (véase <a href="#fig-alineacion-contrastiva" class="quarto-xref">Figura&nbsp;<span>6.2</span></a>).</p>
+<div id="fig-alineacion-contrastiva" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alineacion-contrastiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    subgraph Codificador Visual
+        Imagen --&gt;|Procesar imagen| VectorVisual
+    end
+
+    subgraph Codificador Textual
+        Texto --&gt;|Procesar texto| VectorTexto
+    end
+
+    VectorVisual --&gt;|Proyección| EspacioLatente
+    VectorTexto --&gt;|Proyección| EspacioLatente
+
+    subgraph EspacioLatente
+        VectorVisual --&gt;|Similitud del coseno| VectorTexto
+    end
+
+    style Imagen fill:#eee
+    style Texto fill:#eee
+    style VectorVisual fill:#4CAF50
+    style VectorTexto fill:#2196F3
+    style EspacioLatente fill:#f9f9f9,stroke:#ccc
+    classDef Codificador fill:#f0f0f0,stroke:#aaa;
+    classDef Espacio fill:#f9f9f9,stroke:#ccc;
+    class CodificadorVisual,CodificadorTextual Codificador
+    class EspacioLatente Espacio
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alineacion-contrastiva-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.2: Alineación contrastiva en CLIP: dos codificadores (visual y textual) proyectan imágenes y textos en un espacio latente común, optimizando la similitud del coseno para que las representaciones de pares semánticamente relacionados apunten en direcciones similares.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Requisito: Entrenamiento conjunto de codificadores visual y textual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La alineación contrastiva requiere que ambos codificadores (visual y textual) se entrenen simultáneamente en el mismo espacio latente. No es suficiente con tener un buen modelo de imágenes o un buen modelo de lenguaje por separado: la convergencia semántica depende de la optimización conjunta de ambos componentes. Cualquier intento de usar codificadores preentrenados por separado sin ajuste conjunto puede llevar a desalineaciones críticas en el espacio de representación.</p>
+</div>
+</div>
+<p>El sistema utiliza <strong>dos codificadores paralelos</strong>:</p>
+<ol type="1">
+<li>Un <strong>codificador visual</strong> (una CNN o un <em>Vision Transformer</em>) que resume la imagen en una lista compacta de números (un vector <span class="math inline">\(\mathbf{v}\)</span>).</li>
+<li>Un <strong>codificador textual</strong> que resume la frase clínica en otra lista de números del mismo tamaño (un vector <span class="math inline">\(\mathbf{t}\)</span>).</li>
+</ol>
+<p>Podéis imaginar ambos vectores como dos flechas dibujadas en un mismo mapa geométrico compartido (un <strong>espacio latente común</strong>). Durante el entrenamiento contrastivo, el algoritmo ajusta ambos codificadores para que las flechas de una imagen y su propio informe apunten prácticamente en la misma dirección, mientras empuja en direcciones distintas las flechas de informes que pertenecen a otros pacientes.</p>
+<p>Para medir cuánto se parecen dos flechas sin importar su longitud, usamos la <strong>similitud del coseno</strong>:</p>
+<p><span class="math display">\[
+\text{sim}(\mathbf{v}, \mathbf{t}) = \frac{\mathbf{v} \cdot \mathbf{t}}{\|\mathbf{v}\| \, \|\mathbf{t}\|}
+\]</span></p>
+<p>En palabras cotidianas, esta fórmula mide simplemente el ángulo entre las dos flechas (disponéis de un ejemplo numérico paso a paso en <a href="apendice-fundamentos-matematicos.html#sec-apendice-tensores-algebra" class="quarto-xref"><span>Sección A.1</span></a>): vale <code>+1</code> cuando apuntan exactamente en la misma dirección (coincidencia semántica máxima), <code>0</code> cuando son perpendiculares (sin relación) y <code>-1</code> cuando apuntan en sentidos opuestos.</p>
+<p>Desde la <strong>bioquímica y la biología celular</strong> de primer curso, esta búsqueda de afinidad en el espacio compartido presenta un <strong>isomorfismo muy ilustrativo con la interacción ligando-receptor</strong>: una hormona o neurotransmisor (el vector textual) y su receptor de membrana (el vector visual) poseen geometrías complementarias y afinidad química selectiva; cuando encajan con alta afinidad se produce un acoplamiento específico frente a miles de moléculas circulantes irrelevantes. El <strong>límite de esta analogía</strong> es que la unión ligando-receptor obedece a fuerzas termodinámicas físicas (puentes de hidrógeno, interacciones hidrofóbicas y cambio conformacional real), mientras que la alineación contrastiva optimiza ángulos geométricos aprendidos estadísticamente sobre textos redactados por humanos, por lo que puede heredar ambigüedades si los informes originales eran vagos<span class="citation" data-cites="Radford2021"><sup><a href="references.html#ref-Radford2021" role="doc-biblioref">1</a></sup></span>.</p>
+</section>
+<section id="sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b" class="level2 page-columns page-full" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-c07-06-modelos-diagnostico-zero-shot-recuperacion-b"><span class="header-section-number">6.3</span> Diagnóstico <em>Zero-Shot</em> y recuperación basada en contenido (CBIR)</h2>
+<p>Una vez que el espacio visual y el espacio textual hablan el mismo idioma geométrico, aparecen dos capacidades clínicas muy prácticas sin necesidad de reentrenar la red (véase <a href="#fig-cbir-medical" class="quarto-xref">Figura&nbsp;<span>6.3</span></a>):</p>
+<div id="fig-cbir-medical" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-cbir-medical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig-cbir-medical.png" class="img-fluid figure-img column-body-outset">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cbir-medical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.3: Esquema de recuperación basada en contenido (CBIR) multimodal que compara significados visuales y textuales en un espacio latente común. (Elaboración propia)
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Diagnóstico <em>Zero-Shot</em>:</strong> si queremos evaluar una categoría clínica nueva para la que no teníamos un clasificador específico entrenado, basta con escribir dos o tres frases candidatas (por ejemplo, <em>“radiografía de tórax sin hallazgos agudos”</em> frente a <em>“derrame pleural bilateral”</em>) y calcular qué vector textual tiene mayor similitud del coseno con el vector de la nueva imagen<span class="citation" data-cites="Radford2021"><sup><a href="references.html#ref-Radford2021" role="doc-biblioref">1</a></sup></span>.</li>
+<li><strong>Recuperación de casos basada en contenido (CBIR):</strong> ante una lesión atípica, el médico puede consultar casos históricos similares usando como búsqueda tanto la propia imagen como una descripción textual combinada (por ejemplo, <em>“lesión pulmonar periférica con patrón en vidrio deslustrado”</em>), recuperando estudios previos con anatomía visual comparable para estudiar su evolución documentada<span class="citation" data-cites="Rajendran2027"><sup><a href="references.html#ref-Rajendran2027" role="doc-biblioref">2</a></sup></span>.</li>
+</ul>
+</section>
+<section id="sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms" class="level2 page-columns page-full" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-c07-06-modelos-grandes-modelos-vision-lenguaje-lmms"><span class="header-section-number">6.4</span> Grandes Modelos Visión-Lenguaje (LMMs) generativos</h2>
+<p>Los sistemas tipo CLIP saben comparar y emparejar, pero no redactan respuestas abiertas ni dialogan sobre una imagen. Para lograrlo nacieron los <strong>Grandes Modelos Visión-Lenguaje Generativos (<em>Large Multimodal Models</em>, LMMs)</strong> aplicados a medicina, como <strong>LLaVA-Med</strong><span class="citation" data-cites="Li2023"><sup><a href="references.html#ref-Li2023" role="doc-biblioref">3</a></sup></span>, <strong>Med-Gemini</strong><span class="citation" data-cites="Yang2024"><sup><a href="references.html#ref-Yang2024" role="doc-biblioref">4</a></sup></span> y variantes clínicas de <strong>Qwen-VL</strong><span class="citation" data-cites="Rajendran2027"><sup><a href="references.html#ref-Rajendran2027" role="doc-biblioref">2</a></sup></span> (véase <a href="#fig-vid-what-is-multimodal-ai-how-llms-proce" class="quarto-xref">Figura&nbsp;<span>6.4</span></a>).</p>
+<div id="fig-vid-what-is-multimodal-ai-how-llms-proce" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-what-is-multimodal-ai-how-llms-proce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/J51oZYcNvP8" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-what-is-multimodal-ai-how-llms-proce-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.4: Explicación sobre cómo los LLMs procesan texto, imágenes y otros modos de entrada en sistemas de inteligencia artificial multimodal.
+</figcaption>
+</figure>
+</div>
+<p>Su arquitectura es sorprendentemente modular: toman un codificador visual preentrenado (que extrae parches informativos de la imagen), añaden un pequeño módulo puente llamado <strong>proyector visual</strong> —que traduce esos vectores de imagen al formato numérico de palabras (<em>tokens</em>) que comprende un Gran Modelo de Lenguaje— y entregan conjuntamente la imagen traducida y la pregunta del médico al decodificador textual para que genere una respuesta paso a paso<span class="citation" data-cites="Li2023 Yang2024"><sup><a href="references.html#ref-Li2023" role="doc-biblioref">3</a>,<a href="references.html#ref-Yang2024" role="doc-biblioref">4</a></sup></span> (véase <a href="#fig-lmms-arquitectura" class="quarto-xref">Figura&nbsp;<span>6.5</span></a>).</p>
+<div id="fig-lmms-arquitectura" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lmms-arquitectura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    Imagen --&gt; CodificadorVisual
+    CodificadorVisual --&gt; ProyectorVisual
+    Pregunta --&gt; DecodificadorTextual
+    ProyectorVisual --&gt;|Imagen traducida| DecodificadorTextual
+    DecodificadorTextual --&gt; RespuestaGenerada
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lmms-arquitectura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6.5: Arquitectura modular de un LMM: codificador visual, proyector visual y decodificador textual trabajan en conjunto para generar respuestas a partir de imágenes médicas.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al" class="level2 page-columns page-full" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-c07-06-modelos-aplicaciones-avanzadas-mitigacion-al"><span class="header-section-number">6.5</span> Aplicaciones avanzadas y mitigación de alucinaciones visuales</h2>
+<p>En el entorno radiológico y docente actual, estos modelos multimodales abren tres líneas principales de apoyo asistencial:</p>
+<ol type="1">
+<li><strong><em>Visual Question Answering</em> (VQA) clínico:</strong> permite formular preguntas abiertas sobre una exploración (<em>“¿se aprecia asimetría en los campos pulmonares o desplazamiento traqueal?”</em>) y obtener una respuesta razonada útil para repaso y contraste<span class="citation" data-cites="Li2023"><sup><a href="references.html#ref-Li2023" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong><em>Visual Grounding</em>:</strong> en lugar de escribir texto suelto sin respaldo, el modelo vincula cada hallazgo mencionado en su frase con las coordenadas exactas de una caja delimitadora (<em>bounding box</em>) sobre la imagen, permitiendo al estudiante o al médico comprobar al instante a qué píxeles se refiere cada afirmación<span class="citation" data-cites="Rajendran2027"><sup><a href="references.html#ref-Rajendran2027" role="doc-biblioref">2</a></sup></span>.</li>
+<li><strong>Generación estructurada de informes radiológicos:</strong> sistemas recientes ayudan a redactar borradores de informe combinando la imagen actual, estudios previos comparativos y el motivo de consulta del paciente<span class="citation" data-cites="Mall2026"><sup><a href="references.html#ref-Mall2026" role="doc-biblioref">5</a></sup></span>.</li>
+</ol>
+<div id="tbl-modelos-vlm" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelos-vlm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;6.1: Comparativa entre modelos contrastivos y modelos generativos visión-lenguaje en radiología<span class="citation" data-cites="Radford2021 Li2023 Yang2024 Mall2026"><sup><a href="references.html#ref-Radford2021" role="doc-biblioref">1</a>,<a href="references.html#ref-Li2023" role="doc-biblioref">3</a>–<a href="references.html#ref-Mall2026" role="doc-biblioref">5</a></sup></span>
+</figcaption>
+<div aria-describedby="tbl-modelos-vlm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Paradigma multimodal</th>
+<th style="text-align: left;">Entrada y salida</th>
+<th style="text-align: left;">Fortaleza principal</th>
+<th style="text-align: left;">Riesgo específico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Alineación contrastiva (CLIP)</strong></td>
+<td style="text-align: left;">Imagen + lista de frases <span class="math inline">\(\rightarrow\)</span> puntuación de similitud</td>
+<td style="text-align: left;">Clasificación <em>zero-shot</em> y búsqueda CBIR</td>
+<td style="text-align: left;">No redacta explicaciones ni localiza cajas finas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>LMM Generativo (LLaVA-Med / Med-Gemini)</strong></td>
+<td style="text-align: left;">Imagen + pregunta abierta <span class="math inline">\(\rightarrow\)</span> texto estructurado</td>
+<td style="text-align: left;">Diálogo clínico, VQA y borrador de informes</td>
+<td style="text-align: left;">Alucinaciones textuales y sesgos previos del lenguaje</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Advertencia: Alucinación visual peligrosa en modelos generativos visión-lenguaje
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los LMMs pueden emitir informes clínicamente plausibles sin haber procesado correctamente la imagen, guiándose únicamente por patrones de lenguaje previos. Este fenómeno no es un error técnico, sino un comportamiento esperado por diseño: el modelo prioriza coherencia textual sobre fidelidad visual. Verificar siempre que cada hallazgo textual tenga su correspondiente anclaje visual en la imagen original antes de aceptar el informe como válido.</p>
+</div>
+</div>
+<p>A pesar de su fluidez verbal, los LMMs presentan un riesgo crítico conocido como <strong>alucinación visual guiada por el lenguaje (<em>language prior bias</em>)</strong>: estudios recientes han demostrado que, en ocasiones, un modelo visión-lenguaje en radiografía de tórax puede emitir respuestas casi idénticas <em>sin siquiera necesitar mirar la imagen</em>, guiándose únicamente por estadísticas habituales de palabras en informes médicos<span class="citation" data-cites="Lotfinia2026"><sup><a href="references.html#ref-Lotfinia2026" role="doc-biblioref">6</a></sup></span>. Por ejemplo, si lee en la petición clínica <em>“paciente con tos crónica y fiebre”</em>, puede redactar un informe plausible por pura inercia estadística del texto aunque la radiografía adjunta muestre otra cosa. Exigir <strong>anclaje visual (<em>grounding</em>)</strong>, verificar cada hallazgo directamente sobre los cortes originales y mantener al médico como autor responsable del informe final constituyen las garantías irrenunciables de esta nueva etapa de la imagenología médica<span class="citation" data-cites="Mall2026 Lotfinia2026"><sup><a href="references.html#ref-Mall2026" role="doc-biblioref">5</a>,<a href="references.html#ref-Lotfinia2026" role="doc-biblioref">6</a></sup></span>.</p>
+
+
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota: Limitaciones inherentes de los sistemas de IA generativa en medicina
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A diferencia de los modelos tradicionales de visión por computador, los sistemas generativos visión-lenguaje no pueden garantizar la ausencia de errores ni la coherencia causal entre texto e imagen. Su naturaleza probabilística y su dependencia de datos de entrenamiento históricos significan que siempre habrá un riesgo residual de sesgos, falsas correlaciones y alucinaciones. Estos sistemas son herramientas de apoyo, no sustitutos de la competencia clínica.</p>
+</div>
+</div></div><div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Radford2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Radford A, Kim JW, Hallacy C, et&nbsp;al. Learning Transferable Visual Models From Natural Language Supervision. <em>arXiv preprint</em>. Advance online publication 2021. doi:<a href="https://doi.org/10.48550/arxiv.2103.00020">10.48550/arxiv.2103.00020</a></div>
+</div>
+<div id="ref-Rajendran2027" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Rajendran P, Safari M, He W, et&nbsp;al. Foundation models in medical image analysis: A systematic review and quantitative analysis. <em>Medical Image Analysis</em>. 2027;115:104293. doi:<a href="https://doi.org/10.1016/j.media.2026.104293">10.1016/j.media.2026.104293</a></div>
+</div>
+<div id="ref-Li2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Li C, Wong C, Zhang S, et&nbsp;al. LLaVA-Med: Training a Large Language-and-Vision Assistant for Biomedicine in One Day. En: <em>Advances in Neural Information Processing Systems 36</em>. Neural Information Processing Systems Foundation, Inc. (NeurIPS); 2023:28541-28564. doi:<a href="https://doi.org/10.52202/075280-1240">10.52202/075280-1240</a></div>
+</div>
+<div id="ref-Yang2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Yang LQ, Xu S, Sellergren A, et&nbsp;al. Advancing Multimodal Medical Capabilities of Gemini. <em>arXiv</em>. Advance online publication 2024. doi:<a href="https://doi.org/10.48550/arxiv.2405.03162">10.48550/arxiv.2405.03162</a></div>
+</div>
+<div id="ref-Mall2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Mall S, Nekrasov V, Kumar A, et&nbsp;al. Harrison.Rad 1.5 Technical Report: A radiology foundation model that can draft reports from images, priors and clinical context. <em>arXiv</em>. Advance online publication 2026. doi:<a href="https://doi.org/10.48550/arxiv.2607.05880">10.48550/arxiv.2607.05880</a></div>
+</div>
+<div id="ref-Lotfinia2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Lotfinia M, Ziegelmayer S, Adams LC, et&nbsp;al. Vision-language models for chest radiography do not always need the image. <em>arXiv</em>. Advance online publication 2026. doi:<a href="https://doi.org/10.48550/arxiv.2606.17710">10.48550/arxiv.2606.17710</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./05-explicabilidad-robustez-privacidad-imagen.html" class="pagination-link" aria-label="Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Explicabilidad Visual, Robustez Clínica y Privacidad en Imagen</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Síntesis Integradora para Futuros Médicos">
+        <span class="nav-page-text">Síntesis Integradora para Futuros Médicos</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

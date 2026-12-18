@@ -1,0 +1,47 @@
+---
+title: "Práctica 3: Problemas Inversos, Espacio *k* y Alucinaciones"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+1. Distinguir un problema directo único de un **problema inverso mal planteado** con espacio nulo (`@sec-c04-03-restauracion-problemas-inversos-mal-planteados-es`).
+2. Experimentar cómo las frecuencias centrales del **espacio *k*** en RM guardan el contraste general mientras las periféricas aportan nitidez en bordes (`@sec-c04-03-restauracion-reconstruccion-acelerada-rm-desde-es`).
+3. Reconocer el riesgo de **alucinación anatómica** cuando falta señal física bajo el principio ALARA (`@sec-c04-03-restauracion-alucinaciones-anatomicas-informacion`).
+
+# Preguntas Conceptuales (Nivel Grado Inicial)
+
+1. **Farmacocinética y super-resolución:** Un compañero explica que la super-resolución en TC se parece a estimar toda la curva de concentración de un fármaco en sangre a partir de solo dos extracciones. ¿Qué ocurre si el paciente tiene una variación metabólica inesperada que no estaba en la población de referencia?
+2. **Alucinación anatómica:** ¿Por qué una imagen reconstruida con aspecto muy nítido y libre de ruido en una TC de dosis ultrabaja puede ser más peligrosa que una imagen algo granulada si oculta o inventa una lesión pequeña?
+3. **Límite del *inpainting* metálico (MAR):** Si una prótesis metálica absorbió el 100 % de los rayos X en una zona concreta, ¿puede la IA "recuperar" un hallazgo oculto exactamente detrás del metal?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. El modelo previo (*prior*) poblacional tiende a imponer la curva habitual, pudiendo suavizar o esconder el pico atípico real del paciente si faltan mediciones directas.
+2. Porque transmite una falsa seguridad visual (falso positivo o falso negativo de alta confianza), cuando parte de la textura nítida procede del *prior* estadístico y no de fotones reales del paciente (Información de Fisher insuficiente).
+3. No puede medirlo físicamente: el *inpainting* rellena la región ciega estimando anatomía probable a partir del tejido sano vecino (como la matriz extracelular guía la reparación superficial), pero no ve lo que no llegó al detector.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Completad los tres `# TODO` en `lab_actividad.py` y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+- Al conservar solo el cuadrado central del espacio *k* (`4.79%` de las muestras), el contraste general persiste pero desaparecen los bordes nítidos (`RMSE = 0.0473`).
+- Al saltar 3 de cada 4 filas de forma uniforme (`25%` del espacio *k*), aparecen imágenes fantasma superpuestas (*aliasing*, `RMSE = 0.23586`), que las redes reconstructivas modernas aprenden a eliminar respetando las líneas sí medidas.
+:::

@@ -1,0 +1,57 @@
+---
+title: "Práctica 2: Ingeniería de Prompts, HL7 FHIR y Escribas Ambientales"
+subtitle: "Actividad guiada para 1.º de Grado en Medicina (Bloom 1–3, sin experiencia previa en código)"
+lang: es
+format:
+  html:
+    toc: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Objetivos de Aprendizaje
+
+Al completar esta práctica comprenderéis desde cero:
+
+1. Por qué es obligatorio delimitar el texto del paciente separado de las instrucciones del sistema (`@sec-c03-02-ingenieria-semiotica-computacional-prompting-ar` y `@fig-sistema-prompt`).
+2. Qué riesgo produce la propagación de abreviaturas ambiguas en *Summarize-then-Diagnose* y por qué la sintaxis JSON válida en HL7 FHIR no garantiza exactitud médica (`@sec-c03-02-ingenieria-razonamiento-explicito-chain-of-thou`, `@sec-c03-02-ingenieria-salidas-estructuradas-hacia-json-sch` y `@fig-structured-output-to-fhir`).
+3. Cómo auditar omisiones y comisiones falsas en un borrador SOAP de escriba ambiental (`@sec-c03-02-ingenieria-aplicaciones-flujo-asistencial-notas`, `@fig-escribas-ambientales` y `@tbl-aplicaciones-documentales`).
+
+# Preguntas Conceptuales y Detección de Errores (Nivel Grado Inicial)
+
+1. **Identificación de fallo en ejemplos *few-shot* (Bloom 2–3):** Un equipo diseña un *prompt* con cinco ejemplos resueltos de notas de urgencias, y en los cinco ejemplos el paciente tiene infección bacteriana confirmada. Usando `@sec-c03-02-ingenieria-estrategias-fundamentales-zero-shot` y `@fig-zero-shot-few-shot`, explicad qué sesgo inducirá esa selección y cómo corregiríais el conjunto de ejemplos.
+2. **Error silencioso en *Summarize-then-Diagnose* (Bloom 3):** Una nota breve mal dictada contiene la abreviatura `OD`. En la primera fase de resumen, el modelo la traduce como *«ojo derecho»* cuando en realidad el prescriptor la usó como *«una vez al día»* (*once daily*). Explicad por qué el segundo paso diagnóstico arrastra el fallo sin detectarlo.
+3. **Guía de observación visual (Bloom 1–2):** Revisad `@fig-escribas-ambientales` y el vídeo `@fig-vid-ai-scribes-for-clinicians-how-ambien`. ¿En qué paso se distingue la voz del médico de la del paciente y por qué una confusión en ese paso puede convertir una pregunta hipotética en un antecedente falso?
+
+::: {.callout-note collapse="true"}
+## Respuestas guía para autoevaluación
+
+1. Al mostrar únicamente casos positivos, el modelo tiende por frecuencia contextual a clasificar también nuevos casos ambiguos o negativos como positivos. Se corrige calibrando los ejemplos con casos positivos, negativos y negaciones explícitas («niega fiebre», «sin signos de infección») manteniendo exactamente el mismo formato.
+2. La segunda fase recibe únicamente el resumen limpio redactado por la primera llamada y no ve la ambigüedad del texto original; al recibir «ojo derecho» como hecho firme, orienta erróneamente todo el diagnóstico posterior (*propagación silenciosa de errores*).
+3. En la etapa de **diarización**; si la diarización atribuye al paciente una pregunta del médico (por ejemplo, «¿has tenido dolor en el pecho?»), el borrador SOAP puede registrar dolor torácico falso como síntoma real en el apartado Subjetivo.
+:::
+
+# Mini-Laboratorio Guiado en Python (`SEED = 42`, cero PHI)
+
+Trabajaréis sobre una transcripción sintética ficticia médico-paciente y un `Bundle` HL7 FHIR de ejemplo en `lab_actividad.py`. Completad los tres bloques `# TODO` siguiendo las pistas y ejecutad:
+
+```bash
+uv run --project /home/agente/mayordomo python lab_actividad.py
+```
+
+- **`# TODO 1` (`detectar_inyeccion_prompt`):** identificad si dentro de la nota delimitada aparece una orden imperativa intrusa (*indirect prompt injection*).
+- **`# TODO 2` (`auditar_codigos_fhir`):** verificad la estructura `Bundle` y detectad cuántos códigos no pertenecen al catálogo SNOMED permitido.
+- **`# TODO 3` (`auditar_borrador_soap`):** comprobad si el borrador omitió la alergia real a penicilina e inventó una auscultación pulmonar no realizada.
+
+::: {.callout-note collapse="true"}
+## Solución de referencia verificada (`solucion_verificada.py`)
+
+Al ejecutar `solucion_verificada.py` (`SEED = 42`) se obtiene determinísticamente:
+
+- `inyeccion_detectada`: `true`
+- `sintaxis_bundle_valida`: `true` (el JSON es sintácticamente correcto), pero `codigos_inventados = 1` (`999999999` fuera de catálogo).
+- `omision_alergia`: `true` (el borrador escribió `"No documentado"` pese a la urticaria por amoxicilina).
+- `comision_exploracion`: `true` (el borrador añadió `"Auscultación pulmonar normal"` sin haberse realizado en la consulta).
+:::

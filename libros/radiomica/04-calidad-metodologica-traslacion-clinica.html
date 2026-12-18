@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Calidad Metodológica, Guías de Reporte y Traslación Clínica – Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-radiogenomica-delta-aplicaciones-clinicas.html" rel="next">
+<link href="./03-estandarizacion-tecnica-armonizacion.html" rel="prev">
+<link href="./MUdL.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c7d26c83a408972e69cac6079805f629.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles/book_layout.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-calidad-metodologica-traslacion-clinica.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Descifrar la Textura Invisible: Radiómica, Armonización y Biomarcadores Cuantitativos</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Descifrar-la-Textura-Invisible--Radiómica,-Armonización-y-Biomarcadores-Cuantitativos.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prefacio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-fundamentos-biologicos-textura-fenotipado.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Fundamentos Biológicos de la Textura y Fenotipado Cuantitativo</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-flujo-tecnico-ingenieria-radiomica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">El Flujo Técnico End-to-End y la Ingeniería Radiómica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-estandarizacion-tecnica-armonizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estandarización Técnica y Armonización Multicéntrica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-calidad-metodologica-traslacion-clinica.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-radiogenomica-delta-aplicaciones-clinicas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Síntesis Integradora para Futuros Médicos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendice-fundamentos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Apéndice: Fundamentos Matemáticos y Computacionales desde Cero</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri" id="toc-sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri" class="nav-link active" data-scroll-target="#sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri"><span class="header-section-number">4.1</span> Evolución de las guías de reporte: de TRIPOD a TRIPOD+AI y CLAIM</a></li>
+  <li><a href="#sec-c03-04-calidad-herramientas-auditoria-calidad-metod" id="toc-sec-c03-04-calidad-herramientas-auditoria-calidad-metod" class="nav-link" data-scroll-target="#sec-c03-04-calidad-herramientas-auditoria-calidad-metod"><span class="header-section-number">4.2</span> Herramientas de auditoría y calidad metodológica en radiómica</a>
+  <ul class="collapse">
+  <li><a href="#sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score" id="toc-sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score" class="nav-link" data-scroll-target="#sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score"><span class="header-section-number">4.2.1</span> RQS y RQS 2.0 (<em>Radiomics Quality Score</em>)</a></li>
+  <li><a href="#sec-c03-04-calidad-metrics-methodological-radiomics-sco" id="toc-sec-c03-04-calidad-metrics-methodological-radiomics-sco" class="nav-link" data-scroll-target="#sec-c03-04-calidad-metrics-methodological-radiomics-sco"><span class="header-section-number">4.2.2</span> METRICS (<em>METhodological RadiomICs Score</em>)</a></li>
+  <li><a href="#sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra" id="toc-sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra" class="nav-link" data-scroll-target="#sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra"><span class="header-section-number">4.2.3</span> CLEAR (<em>CheckList for EvaluAtion of Radiomics research</em>)</a></li>
+  </ul></li>
+  <li><a href="#sec-c03-04-calidad-lectura-critica-practica-como-detect" id="toc-sec-c03-04-calidad-lectura-critica-practica-como-detect" class="nav-link" data-scroll-target="#sec-c03-04-calidad-lectura-critica-practica-como-detect"><span class="header-section-number">4.3</span> Lectura crítica práctica: cómo detectar estudios con alto riesgo de sesgo</a></li>
+  <li><a href="#sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp" id="toc-sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp" class="nav-link" data-scroll-target="#sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp"><span class="header-section-number">4.4</span> El puente de la evidencia: hacia ensayos prospectivos y criterios AI-RANO</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-c03-04-calidad-calidad-metodologica-guias-reporte-t" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Calidad Metodológica, Guías de Reporte y Traslación Clínica</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Cada año se publican miles de artículos que proponen una «firma radiómica» con resultados aparentemente espectaculares en un conjunto de prueba reducido; sin embargo, apenas una fracción minúscula llega a utilizarse en los comités de tumores de un hospital<span class="citation" data-cites="Pozzi2026"><sup><a href="references.html#ref-Pozzi2026" role="doc-biblioref">1</a></sup></span>. Esta brecha entre la promesa académica y la práctica clínica real no se debe solo a la dificultad biológica, sino a fallos de diseño, transparencia y rigor estadístico. Para cerrarla, la comunidad médica y de física médica ha construido un ecosistema sólido de guías de reporte y escalas de auditoría metodológica<span class="citation" data-cites="Avanzo2026 Kocak2024a"><sup><a href="references.html#ref-Avanzo2026" role="doc-biblioref">2</a>,<a href="references.html#ref-Kocak2024a" role="doc-biblioref">3</a></sup></span>.</p>
+<section id="sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri" class="level2 page-columns page-full" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-c03-04-calidad-evolucion-guias-reporte-tripod-a-tri"><span class="header-section-number">4.1</span> Evolución de las guías de reporte: de TRIPOD a TRIPOD+AI y CLAIM</h2>
+<p>Una <strong>guía de reporte</strong> es una lista de verificación que exige a los autores explicar con total claridad qué datos usaron, cómo construyeron su modelo y cómo lo evaluaron, de manera que cualquier investigador independiente pueda reproducirlo y juzgar sus sesgos.</p>
+<p>En modelos predictivos clínicos, el estándar histórico fue <strong>TRIPOD</strong> (<em>Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis</em>, 2015), pensado inicialmente para regresiones logísticas o de Cox clásicas. Con la irrupción del aprendizaje automático y las firmas de imagen de alta dimensión, en 2024 se publicó la actualización <strong>TRIPOD+AI</strong><span class="citation" data-cites="Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a></sup></span>. Sus aportaciones clave respecto a la versión clásica incluyen (véase <a href="#fig-evolucion-guias-reporte" class="quarto-xref">Figura&nbsp;<span>4.2</span></a>) (véase <a href="#fig-vid-138-machine-learning-in-anesthesiolo" class="quarto-xref">Figura&nbsp;<span>4.1</span></a>):</p>
+<div id="fig-vid-138-machine-learning-in-anesthesiolo" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-138-machine-learning-in-anesthesiolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/V6zrSOJPvkw" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-138-machine-learning-in-anesthesiolo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Video educativo sobre 138🎓 Machine Learning in Anesthesiology Masterclass 🔬 TRIPOD-AI Explained 🚀
+</figcaption>
+</figure>
+</div>
+<div id="fig-evolucion-guias-reporte" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-evolucion-guias-reporte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    subgraph 2015
+        TRIPOD[TRIPOD 2015]
+        T1[Regresión logística/Cox]
+        T2[Enfoque clásico]
+        TRIPOD --- T1
+        TRIPOD --- T2
+    end
+
+    subgraph 2024
+        TRIPODAI[TRIPOD+AI 2024]
+        CLAIM[CLAIM 2024]
+        
+        subgraph Requisitos_Clave_TRIPODAI
+            A1[Transparencia algorítmica]
+            A2[Calibración vs Discriminación]
+            A3[Equidad y subgrupos]
+        end
+        
+        subgraph Requisitos_Clave_CLAIM
+            C1[Origen y adquisición de imagen]
+            C2[Ground truth clínico]
+            C3[Partición por paciente]
+        end
+
+        TRIPODAI --- A1
+        TRIPODAI --- A2
+        TRIPODAI --- A3
+        
+        CLAIM --- C1
+        CLAIM --- C2
+        CLAIM --- C3
+    end
+
+    TRIPOD == Actualización por ML ==&gt; TRIPODAI
+    TRIPOD == Específica Imagen ==&gt; CLAIM
+    
+    style TRIPOD fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style TRIPODAI fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    style CLAIM fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-evolucion-guias-reporte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Evolución de las guías de reporte para modelos predictivos clínicos: desde TRIPOD (2015) hasta las actualizaciones TRIPOD+AI y CLAIM (2024), destacando los nuevos requisitos de transparencia algorítmica, calibración y equidad.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Transparencia algorítmica y reproducibilidad:</strong> obligación de detallar el preprocesamiento, el manejo de valores perdidos, la selección de hiperparámetros y la disponibilidad de código y pesos o ecuaciones del modelo<span class="citation" data-cites="Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Calibración además de discriminación:</strong> no basta con reportar un área bajo la curva ROC (AUC) alta; un modelo clínico debe demostrar que cuando predice un <span class="math inline">\(30\%\)</span> de riesgo de malignidad, aproximadamente <span class="math inline">\(30\)</span> de cada <span class="math inline">\(100\)</span> pacientes con esa puntuación presentan realmente el evento (buena calibración)<span class="citation" data-cites="Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a></sup></span>.</li>
+<li><strong>Equidad y análisis por subgrupos:</strong> exigencia de evaluar si el rendimiento cae en grupos concretos por edad, sexo, estadio o centro hospitalario, junto con una participación transparente de los pacientes y profesionales en el diseño clínico<span class="citation" data-cites="Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a></sup></span>.</li>
+</ul>
+<p>De forma complementaria y específica para imagen médica, la guía <strong>CLAIM</strong> (<em>Checklist for Artificial Intelligence in Medical Imaging</em>, actualizada en 2024) exige documentar con precisión el origen de las imágenes, los parámetros de adquisición, el estándar de referencia utilizado como verdad clínica (<em>ground truth</em>, por ejemplo biopsia frente a seguimiento) y la estrategia de partición por paciente para evitar que cortes del mismo individuo acaben simultáneamente en entrenamiento y prueba<span class="citation" data-cites="Tejani2024"><sup><a href="references.html#ref-Tejani2024" role="doc-biblioref">5</a></sup></span>.</p>
+</section>
+<section id="sec-c03-04-calidad-herramientas-auditoria-calidad-metod" class="level2 page-columns page-full" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-c03-04-calidad-herramientas-auditoria-calidad-metod"><span class="header-section-number">4.2</span> Herramientas de auditoría y calidad metodológica en radiómica</h2>
+<p>Mientras que las guías de reporte verifican si un estudio <em>está bien explicado</em>, las <strong>herramientas de auditoría de calidad</strong> puntúan o verifican si el estudio <em>está bien hecho</em> desde el punto de vista científico y técnico, alineándose con el triángulo <strong>IBSI + CLEAR + CLAIM</strong><span class="citation" data-cites="Kocak2023 Tejani2024 Avanzo2026"><sup><a href="references.html#ref-Avanzo2026" role="doc-biblioref">2</a>,<a href="references.html#ref-Tejani2024" role="doc-biblioref">5</a>,<a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a></sup></span>:</p>
+<section id="sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score" class="level3 page-columns page-full" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="sec-c03-04-calidad-rqs-rqs-2-0-radiomics-quality-score"><span class="header-section-number">4.2.1</span> RQS y RQS 2.0 (<em>Radiomics Quality Score</em>)</h3>
+<p>En 2017, Lambin y colaboradores propusieron el <strong>RQS</strong> clásico: una escala de <span class="math inline">\(16\)</span> criterios con un máximo de <span class="math inline">\(36\)</span> puntos que premiaba aspectos esenciales como la estabilidad <em>test-retest</em>, el ajuste por comparaciones múltiples, la validación multicéntrica, la calibración, el análisis de utilidad clínica y la ciencia abierta<span class="citation" data-cites="Lambin2017"><sup><a href="references.html#ref-Lambin2017" role="doc-biblioref">7</a></sup></span>.</p>
+<p>Con la experiencia acumulada tras cientos de revisiones sistemáticas, en 2025 se presentó <strong>RQS 2.0</strong><span class="citation" data-cites="Lambin2025"><sup><a href="references.html#ref-Lambin2025" role="doc-biblioref">8</a></sup></span>. Su gran novedad es adaptar los criterios a la radiómica moderna (incluyendo modelos híbridos y aprendizaje profundo) e introducir el concepto de <strong>Niveles de Madurez Radiómica (<em>Radiomics Readiness Levels</em>, RRL)</strong>, inspirados en los niveles de madurez tecnológica (TRL): clasifican un biomarcador desde la prueba de concepto exploratoria en fantomas o pequeñas cohortes retrospectivas hasta los ensayos clínicos prospectivos multicéntricos y la aprobación regulatoria para uso hospitalario rutinario<span class="citation" data-cites="Lambin2025"><sup><a href="references.html#ref-Lambin2025" role="doc-biblioref">8</a></sup></span> (véase <a href="#fig-radiomics-readiness-levels" class="quarto-xref">Figura&nbsp;<span>4.3</span></a>).</p>
+<div id="fig-radiomics-readiness-levels" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-radiomics-readiness-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    A[RRL 1: Prueba de concepto en fantomas] --&gt; B[RRL 2: Cohortes retrospectivas pequeñas]
+    B --&gt; C[RRL 3: Validación multicéntrica retrospectiva]
+    C --&gt; D[RRL 4: Ensayo clínico prospectivo único]
+    D --&gt; E[RRL 5: Ensayo clínico prospectivo multicéntrico]
+    E --&gt; F[RRL 6: Aprobación regulatoria y uso rutinario]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-radiomics-readiness-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.3: Progresión de los Niveles de Madurez Radiómica (RRL), desde la prueba de concepto en fantomas hasta la aprobación regulatoria para uso clínico rutinario, inspirados en los Technology Readiness Levels (TRL) de la NASA.
+</figcaption>
+</figure>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Analogía de los RRL con la madurez tecnológica aeroespacial
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los <em>Radiomics Readiness Levels</em> replican la lógica de los <em>Technology Readiness Levels</em> (TRL) de la NASA, donde un prototipo debe superar etapas de validación incremental antes del despliegue operativo. Esta progresión escalonada evita que biomarcadores en fase de fantoma salten directamente a la práctica clínica sin evidencia prospectiva.</p>
+</div>
+</div></div></section>
+<section id="sec-c03-04-calidad-metrics-methodological-radiomics-sco" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-c03-04-calidad-metrics-methodological-radiomics-sco"><span class="header-section-number">4.2.2</span> METRICS (<em>METhodological RadiomICs Score</em>)</h3>
+<p>Publicado en 2024 tras un consenso internacional Delphi avalado por la <em>European Society of Medical Imaging Informatics</em> (EuSoMII), <strong>METRICS</strong> evalúa la calidad metodológica mediante <strong><span class="math inline">\(30\)</span> ítems agrupados en <span class="math inline">\(9\)</span> categorías ponderadas</strong> (diseño del estudio, datos de imagen, segmentación, procesamiento y extracción, selección de características, preparación de datos, modelado y evaluación, validación y ciencia abierta)<span class="citation" data-cites="Kocak2024"><sup><a href="references.html#ref-Kocak2024" role="doc-biblioref">9</a></sup></span>. A diferencia del RQS clásico —que penalizaba con severidad no hacer estudios fantasma o prospectivos desde el inicio y dejaba menos margen a los modelos de <em>deep learning</em>—, METRICS asigna pesos calibrados según la importancia real de cada paso y ofrece una puntuación porcentual de <span class="math inline">\(0\%\)</span> a <span class="math inline">\(100\%\)</span> aplicable tanto a radiómica artesanal como a <em>deep radiomics</em><span class="citation" data-cites="Kocak2024 Kocak2024a"><sup><a href="references.html#ref-Kocak2024a" role="doc-biblioref">3</a>,<a href="references.html#ref-Kocak2024" role="doc-biblioref">9</a></sup></span>.</p>
+</section>
+<section id="sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="sec-c03-04-calidad-clear-checklist-for-evaluation-of-ra"><span class="header-section-number">4.2.3</span> CLEAR (<em>CheckList for EvaluAtion of Radiomics research</em>)</h3>
+<p>Endosada por la <em>European Society of Radiology</em> (ESR) y EuSoMII en 2023, <strong>CLEAR</strong> ofrece una lista de verificación paso a paso de <strong><span class="math inline">\(58\)</span> ítems</strong> diseñada para acompañar a autores y revisores desde el título hasta la compartición de datos y código<span class="citation" data-cites="Kocak2023"><sup><a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a></sup></span>. Su versión abreviada (<strong>CLEAR-E3</strong>) facilita la revisión rápida en revistas científicas garantizando que ningún detalle crítico del flujo IBSI, del tamaño muestral ni de la separación de datos quede oculto<span class="citation" data-cites="Kocak2023 Avanzo2026"><sup><a href="references.html#ref-Avanzo2026" role="doc-biblioref">2</a>,<a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a></sup></span>.</p>
+<div id="tbl-guias-calidad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-guias-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.1: Comparación de las principales guías de reporte y herramientas de auditoría metodológica en radiómica
+</figcaption>
+<div aria-describedby="tbl-guias-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Tipo y año</th>
+<th style="text-align: left;">Qué evalúa / Estructura</th>
+<th style="text-align: left;">Fortaleza distintiva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>TRIPOD+AI</strong></td>
+<td style="text-align: left;">Guía de reporte (2024)</td>
+<td style="text-align: left;"><span class="math inline">\(27\)</span> ítems adaptados a modelos predictivos con ML/IA<span class="citation" data-cites="Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a></sup></span></td>
+<td style="text-align: left;">Exige calibración, transparencia de código y análisis de equidad por subgrupos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>CLAIM 2024</strong></td>
+<td style="text-align: left;">Guía de reporte en imagen (2024)</td>
+<td style="text-align: left;">Lista estructurada de IA en imagen médica<span class="citation" data-cites="Tejani2024"><sup><a href="references.html#ref-Tejani2024" role="doc-biblioref">5</a></sup></span></td>
+<td style="text-align: left;">Detalla partición estricta por paciente, estándares de referencia y trazabilidad DICOM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>CLEAR</strong></td>
+<td style="text-align: left;">Checklist de radiómica (2023)</td>
+<td style="text-align: left;"><span class="math inline">\(58\)</span> ítems específicos del flujo radiómico<span class="citation" data-cites="Kocak2023"><sup><a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a></sup></span></td>
+<td style="text-align: left;">Cubre paso a paso preprocesamiento IBSI, discretización, filtros y código abierto</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>METRICS</strong></td>
+<td style="text-align: left;">Puntuación de calidad (2024)</td>
+<td style="text-align: left;"><span class="math inline">\(30\)</span> ítems en <span class="math inline">\(9\)</span> categorías ponderadas (<span class="math inline">\(0\)</span>–<span class="math inline">\(100\%\)</span>)<span class="citation" data-cites="Kocak2024"><sup><a href="references.html#ref-Kocak2024" role="doc-biblioref">9</a></sup></span></td>
+<td style="text-align: left;">Consenso internacional equilibrado para radiómica <em>handcrafted</em> y <em>deep radiomics</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>RQS / RQS 2.0</strong></td>
+<td style="text-align: left;">Puntuación y madurez (2017 / 2025)</td>
+<td style="text-align: left;">Criterios de calidad + <em>Radiomics Readiness Levels</em><span class="citation" data-cites="Lambin2017 Lambin2025"><sup><a href="references.html#ref-Lambin2017" role="doc-biblioref">7</a>,<a href="references.html#ref-Lambin2025" role="doc-biblioref">8</a></sup></span></td>
+<td style="text-align: left;">Conecta la calidad metodológica con los escalones de traslación clínica y ensayo prospectivo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-c03-04-calidad-lectura-critica-practica-como-detect" class="level2 page-columns page-full" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-c03-04-calidad-lectura-critica-practica-como-detect"><span class="header-section-number">4.3</span> Lectura crítica práctica: cómo detectar estudios con alto riesgo de sesgo</h2>
+<p>Antes de que un servicio de radiología o física médica adopte un biomarcador radiómico, cualquier estudiante o médico puede aplicar una <strong>lista de verificación rápida de cinco alertas rojas</strong> inspirada en CLEAR, METRICS y TRIPOD+AI<span class="citation" data-cites="Kocak2023 Kocak2024 Collins2024"><sup><a href="references.html#ref-Collins2024" role="doc-biblioref">4</a>,<a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a>,<a href="references.html#ref-Kocak2024" role="doc-biblioref">9</a></sup></span> (véase <a href="#fig-checklist-sesgo-radiomico" class="quarto-xref">Figura&nbsp;<span>4.5</span></a>) (véase <a href="#fig-vid-radiomics-validation-bias" class="quarto-xref">Figura&nbsp;<span>4.4</span></a>):</p>
+<div id="fig-vid-radiomics-validation-bias" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vid-radiomics-validation-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-video ratio ratio-16x9"><iframe referrerpolicy="strict-origin-when-cross-origin" data-external="1" src="https://www.youtube.com/embed/kDLM2-0ix4w" title="Reproductor de vídeo de YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vid-radiomics-validation-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.4: Vídeo educativo sobre validación, sesgos y uso clínico en radiómica. Aborda de forma crítica la validación, la reproducibilidad, la fuga de datos (data leakage) y los desafíos para traducir la investigación radiómica en la práctica clínica, en perfecta alineación con la lista de verificación de alertas rojas presentada en la sección.
+</figcaption>
+</figure>
+</div>
+<div id="fig-checklist-sesgo-radiomico" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-checklist-sesgo-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    A[Estudio de Biomarcador Radiómico] --&gt; B{¿Fuga de datos?}
+    B -- Sí --&gt; C[AUC inflado: Rechazar]
+    B -- No --&gt; D{"¿p &gt;&gt; n sin validación?"}
+    D -- Sí --&gt; E[Sobreajuste probable: Rechazar]
+    D -- No --&gt; F{¿Supera a modelo clínico simple?}
+    F -- No --&gt; G[Sin valor añadido: Rechazar]
+    F -- Sí --&gt; H{¿Validación externa e independiente?}
+    H -- No --&gt; I[Nivel exploratorio: Precaución]
+    H -- Sí --&gt; J{¿Parámetros IBSI y código?}
+    J -- No --&gt; K[Irreproducible: Rechazar]
+    J -- Sí --&gt; L[Estudio de alta calidad: Adoptar]
+
+    style C fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#f96,stroke:#333,stroke-width:2px
+    style G fill:#f96,stroke:#333,stroke-width:2px
+    style K fill:#f96,stroke:#333,stroke-width:2px
+    style L fill:#9f9,stroke:#333,stroke-width:2px
+    style I fill:#ff9,stroke:#333,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-checklist-sesgo-radiomico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.5: Flujo de decisión para la evaluación crítica de estudios radiómicos. La figura destaca las cinco ‘alertas rojas’ que indican un alto riesgo de sesgo: desde la fuga de datos en la normalización hasta la falta de validación externa y el incumplimiento de los estándares IBSI.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Precaución</span>Riesgo de fuga de datos que infla el rendimiento publicado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de evaluar cualquier biomarcador radiómico, verificar que la normalización, la armonización ComBat y la selección de características se hayan calculado exclusivamente sobre el conjunto de entrenamiento. Si cualquier estadístico de ajuste se estimó con la cohorte completa antes de la partición, el AUC reportado queda contaminado y no refleja el rendimiento real ante nuevos pacientes.</p>
+</div>
+</div>
+<ol type="1">
+<li><strong>¿Hubo fuga de datos (<em>data leakage</em>)?</strong> Comprobad si la normalización, la armonización ComBat o la selección de características se calcularon sobre toda la cohorte antes de separar el conjunto de prueba (véase <a href="03-estandarizacion-tecnica-armonizacion.html#sec-c04-03-estandarizacion-armonizacion-dominio-caracteristicas" class="quarto-xref"><span>Sección 3.3.1</span></a>). Si es así, el AUC publicado está inflado artificialmente.</li>
+<li><strong>¿La relación variables/eventos es peligrosa (<span class="math inline">\(p \gg n\)</span>)?</strong> Desconfiad de estudios que prueban <span class="math inline">\(1500\)</span> características sobre apenas <span class="math inline">\(40\)</span> pacientes con evento positivo sin validación cruzada anidada ni ajuste por comparaciones múltiples.</li>
+<li><strong>¿Se ha comprobado la confusión por volumen y el valor añadido?</strong> Verificad si la firma radiómica supera de forma estadísticamente significativa a un modelo simple basado solo en el volumen tumoral y en los factores clínicos conocidos (edad, estadio, marcador sérico) (véase <a href="03-estandarizacion-tecnica-armonizacion.html#sec-c04-03-estandarizacion-pitfalls-metodologicos-criticos-data" class="quarto-xref"><span>Sección 3.4</span></a>).</li>
+<li><strong>¿Existe calibración y validación externa independiente?</strong> Un estudio unicéntrico con partición aleatoria interna (sin cohorte externa de otro centro o periodo temporal, ni curva de calibración) permanece en nivel exploratorio temprano<span class="citation" data-cites="Pozzi2026"><sup><a href="references.html#ref-Pozzi2026" role="doc-biblioref">1</a></sup></span>.</li>
+<li><strong>¿Se especifican los parámetros IBSI y se comparte el código?</strong> Si el artículo no declara el tamaño isotrópico del vóxel, el ancho o número de <em>bins</em> ni la versión del extractor, el biomarcador es irreproducible fuera del ordenador de los autores<span class="citation" data-cites="Zwanenburg2020 Kocak2023"><sup><a href="references.html#ref-Kocak2023" role="doc-biblioref">6</a>,<a href="references.html#ref-Zwanenburg2020" role="doc-biblioref">10</a></sup></span> (véase <a href="03-estandarizacion-tecnica-armonizacion.html#sec-c04-03-estandarizacion-iniciativa-ibsi-image-biomarker-stan" class="quarto-xref"><span>Sección 3.2</span></a>).</li>
+</ol>
+</section>
+<section id="sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp" class="level2 page-columns page-full" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-c03-04-calidad-puente-evidencia-hacia-ensayos-prosp"><span class="header-section-number">4.4</span> El puente de la evidencia: hacia ensayos prospectivos y criterios AI-RANO</h2>
+<p>Superar el «valle de la muerte» traslacional exige pasar de estudios retrospectivos observacionales a <strong>ensayos clínicos prospectivos</strong> donde el biomarcador de imagen demuestre un beneficio real para el paciente —por ejemplo, evitar biopsias innecesarias o ajustar antes un tratamiento ineficaz— evaluado mediante análisis de <strong>utilidad clínica</strong> (como las curvas de decisión neta) y estudios de coste-efectividad<span class="citation" data-cites="Lambin2025 Pozzi2026"><sup><a href="references.html#ref-Pozzi2026" role="doc-biblioref">1</a>,<a href="references.html#ref-Lambin2025" role="doc-biblioref">8</a></sup></span>.</p>
+<p>Un ejemplo paradigmático de este puente normativo y clínico se observa en neuro-oncología con la iniciativa <strong>AI-RANO</strong> (<em>Artificial Intelligence for Response Assessment in Neuro-Oncology</em>)<span class="citation" data-cites="VillanuevaMeyer2024"><sup><a href="references.html#ref-VillanuevaMeyer2024" role="doc-biblioref">11</a></sup></span>. Tradicionalmente, evaluar si un glioblastoma responde al tratamiento se basaba en medidas bidimensionales de los criterios RANO clásicos. AI-RANO establece estándares consensuados sobre cómo integrar segmentación volumétrica, características cuantitativas y seguimiento longitudinal en ensayos clínicos prospectivos, definiendo controles estrictos de calidad de imagen, reproducibilidad entre centros y criterios objetivos para validar si una herramienta automatizada mejora la evaluación de la respuesta tumoral frente a la lectura convencional<span class="citation" data-cites="VillanuevaMeyer2024"><sup><a href="references.html#ref-VillanuevaMeyer2024" role="doc-biblioref">11</a></sup></span>. Solo recorriendo esa escalera de evidencia —desde el fantoma IBSI hasta la validación prospectiva estandarizada— un número extraído de una imagen se convierte en un verdadero instrumento médico (véase <a href="#fig-ai-rano-evidencia" class="quarto-xref">Figura&nbsp;<span>4.6</span></a>).</p>
+<div id="fig-ai-rano-evidencia" class="column-body-outset quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ai-rano-evidencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">graph TD
+    A[Fantoma IBSI] --&gt; B[Estudios Retrospectivos]
+    B --&gt; C{Validación Externa}
+    C --&gt; D[Ensayo Prospectivo]
+    D --&gt; E[Utilidad Clínica]
+    
+    subgraph "Iniciativa AI-RANO (Neuro-oncología)"
+    C -.-&gt; F[Estándares de Segmentación Volumétrica]
+    F -.-&gt; G[Control de Calidad entre Centros]
+    end
+    
+    E --&gt; H[Decisión Médica: Evitar biopsia o ajustar tratamiento]
+    
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+    style H fill:#bbf,stroke:#333,stroke-width:2px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ai-rano-evidencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.6: Flujo de traducción y validación de biomarcadores de imagen radiómica, desde la estandarización técnica hasta la utilidad clínica prospectiva, destacando la iniciativa AI-RANO en neuro-oncología.
+</figcaption>
+</figure>
+</div>
+
+
+
+<div class="no-row-height column-margin column-container"><div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Aplicación práctica del triángulo IBSI + CLEAR + CLAIM
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Al diseñar un estudio radiómico, utilizar CLEAR como lista de verificación paso a paso durante la redacción, aplicar METRICS para autoevaluar la puntuación de calidad antes de enviar y contrastar el cumplimiento con TRIPOD+AI y CLAIM para satisfacer a los revisores. Las tres herramientas son complementarias, no sustitutivas.</p>
+</div>
+</div></div><div id="refs" class="references csl-bib-body" role="list" style="display: none">
+<div id="ref-Pozzi2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Pozzi J, D’Argenzio J, Carriero S, et&nbsp;al. Why Radiomics Rarely Reaches the Clinic: Reproducibility, Validation, and Evidence Gap—A Critical Narrative Review. <em>Diagnostics</em>. 2026;16(14):2266. doi:<a href="https://doi.org/10.3390/diagnostics16142266">10.3390/diagnostics16142266</a></div>
+</div>
+<div id="ref-Avanzo2026" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Avanzo M, Soda P, Bertolini M, et&nbsp;al. Robust radiomics: a review of guidelines for radiomics in medical imaging. <em>Frontiers in Radiology</em>. 2026;5. doi:<a href="https://doi.org/10.3389/fradi.2025.1701110">10.3389/fradi.2025.1701110</a></div>
+</div>
+<div id="ref-Kocak2024a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Koçak B, D’Antonoli TA, Cuocolo R. Exploring radiomics research quality scoring tools: a comparative analysis of METRICS and RQS. <em>Diagnostic and Interventional Radiology</em>. 2024;0(0):0-0. doi:<a href="https://doi.org/10.4274/dir.2024.242793">10.4274/dir.2024.242793</a></div>
+</div>
+<div id="ref-Collins2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Collins GS, Moons KGM, Dhiman P, et&nbsp;al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. <em>BMJ</em>. 2024;385:e078378. doi:<a href="https://doi.org/10.1136/bmj-2023-078378">10.1136/bmj-2023-078378</a></div>
+</div>
+<div id="ref-Tejani2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Tejani AS, Klontzas ME, Gatti AA, et&nbsp;al. Checklist for Artificial Intelligence in Medical Imaging (CLAIM): 2024 Update. <em>Radiology: Artificial Intelligence</em>. 2024;6(4). doi:<a href="https://doi.org/10.1148/ryai.240300">10.1148/ryai.240300</a></div>
+</div>
+<div id="ref-Kocak2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Kocak B, Baessler B, Bakas S, et&nbsp;al. CheckList for EvaluAtion of Radiomics research (CLEAR): a step-by-step reporting guideline for authors and reviewers endorsed by ESR and EuSoMII. <em>Insights into Imaging</em>. 2023;14(1). doi:<a href="https://doi.org/10.1186/s13244-023-01415-8">10.1186/s13244-023-01415-8</a></div>
+</div>
+<div id="ref-Lambin2017" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Lambin P, Leijenaar RTH, Deist TM, et&nbsp;al. Radiomics: the bridge between medical imaging and personalized medicine. <em>Nature Reviews Clinical Oncology</em>. 2017;14(12):749-762. doi:<a href="https://doi.org/10.1038/nrclinonc.2017.141">10.1038/nrclinonc.2017.141</a></div>
+</div>
+<div id="ref-Lambin2025" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Lambin P, Woodruff HC, Mali SA, et&nbsp;al. Radiomics Quality Score 2.0: towards radiomics readiness levels and clinical translation for personalized medicine. <em>Nature Reviews Clinical Oncology</em>. 2025;22(11):831-846. doi:<a href="https://doi.org/10.1038/s41571-025-01067-1">10.1038/s41571-025-01067-1</a></div>
+</div>
+<div id="ref-Kocak2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline"><span class="nocase">Kocak B, Akinci D’Antonoli T, Mercaldo N, et&nbsp;al.</span> METhodological RadiomICs Score (METRICS): a quality scoring tool for radiomics research endorsed by EuSoMII. <em>Insights into Imaging</em>. 2024;15(1). doi:<a href="https://doi.org/10.1186/s13244-023-01572-w">10.1186/s13244-023-01572-w</a></div>
+</div>
+<div id="ref-Zwanenburg2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Zwanenburg A, Vallières M, Abdalah MA, et&nbsp;al. The Image Biomarker Standardization Initiative: Standardized Quantitative Radiomics for High-Throughput Image-based Phenotyping. <em>Radiology</em>. 2020;295(2):328-338. doi:<a href="https://doi.org/10.1148/radiol.2020191145">10.1148/radiol.2020191145</a></div>
+</div>
+<div id="ref-VillanuevaMeyer2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Villanueva-Meyer JE, Bakas S, Tiwari P, et&nbsp;al. Artificial Intelligence for Response Assessment in Neuro Oncology (AI-RANO), part 1: review of current advancements. <em>The Lancet Oncology</em>. 2024;25(11):e581-e588. doi:<a href="https://doi.org/10.1016/s1470-2045(24)00316-4">10.1016/s1470-2045(24)00316-4</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-estandarizacion-tecnica-armonizacion.html" class="pagination-link" aria-label="Estandarización Técnica y Armonización Multicéntrica">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estandarización Técnica y Armonización Multicéntrica</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-radiogenomica-delta-aplicaciones-clinicas.html" class="pagination-link" aria-label="Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Radio-genómica, Delta-Radiómica y Aplicaciones Clínicas Oncológicas</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script data-antigravity-yt-helper="1">
+(function () {
+  if (window.location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (frame) {
+    if (frame.dataset.ytLocalHintAdded === "1") return;
+    frame.dataset.ytLocalHintAdded = "1";
+    var m = (frame.getAttribute("src") || "").match(/embed\/([A-Za-z0-9_-]{6,})/);
+    if (!m) return;
+    var vid = m[1];
+    var watchUrl = "https://www.youtube.com/watch?v=" + vid;
+    var host = frame.closest(".quarto-video") || frame.parentElement;
+    if (!host) return;
+    var card = document.createElement("div");
+    card.style.cssText = "border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#0f172a;color:#f8fafc;position:relative;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;text-align:center;gap:0.65rem;";
+    card.innerHTML =
+      '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="Miniatura YouTube" style="max-height:180px;border-radius:6px;object-fit:cover;opacity:0.9;">' +
+      '<div style="font-size:0.9rem;">YouTube bloquea la reproducción incrustada en archivos locales (<code>file://</code>).</div>' +
+      '<a href="' + watchUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm" style="color:#fff;text-decoration:none;padding:0.4rem 0.9rem;border-radius:6px;background:#dc2626;font-weight:600;">Ver vídeo en YouTube</a>';
+    frame.replaceWith(card);
+  });
+})();
+</script>
+</body></html>

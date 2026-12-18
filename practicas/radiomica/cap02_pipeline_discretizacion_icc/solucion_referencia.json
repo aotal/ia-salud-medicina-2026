@@ -1,0 +1,33 @@
+{
+  "fbw_25HU_levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "icc_glcm_entropia": {
+    "n_subjects": 40,
+    "k_raters": 3,
+    "icc_2_1_absolute_agreement": 0.95503,
+    "icc_3_1_consistency": 0.95419,
+    "icc_3_1_ci95": [
+      0.92418,
+      0.97389
+    ]
+  },
+  "icc_log_curtosis": {
+    "n_subjects": 40,
+    "k_raters": 3,
+    "icc_2_1_absolute_agreement": 0.20804,
+    "icc_3_1_consistency": 0.23439,
+    "icc_3_1_ci95": [
+      0.04314,
+      0.44558
+    ]
+  },
+  "pearson_r_entropia_vs_volumen": -0.2067,
+  "pearson_r_area_vs_volumen": 0.9925,
+  "figure": "/home/agente/antigravity_quarto/projects/radiomica/practicas/cap02_pipeline_discretizacion_icc/fig_icc_estabilidad_cap02.png"
+}
