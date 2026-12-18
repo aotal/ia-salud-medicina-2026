@@ -13,11 +13,13 @@ IMAGES_BASE_URL=""
 MATH_MODE="unicode"
 VIDEO_MODE="card"
 ONLY_FILES=()
-WITH_PRACTICAS=0
 
 usage() {
   cat <<'EOF'
 Uso: ./scripts/exportar_sakai_udl.sh [opciones]
+
+Convierte los libros compilados del curso a fragmentos HTML compatibles con
+Sakai UdL (Lliçons / OWASP AntiSamy), sin exportar las prácticas Python.
 
 Opciones:
   --book <slug>            Libro a exportar (repetible). Por defecto: los 5 libros.
@@ -29,7 +31,6 @@ Opciones:
                            (ej.: /access/content/group/ID_ASIGNATURA/libro)
   --math-mode <modo>       unicode (defecto) | mathjax | mathml
   --video-mode <modo>      card (defecto) | iframe | link
-  --with-practicas         Exportar también los cuadernos de prácticas (.sakai.html sin TOC + .zip).
   -h, --help               Mostrar esta ayuda.
 EOF
 }
@@ -50,8 +51,6 @@ while [[ $# -gt 0 ]]; do
       MATH_MODE="$2"; shift 2 ;;
     --video-mode)
       VIDEO_MODE="$2"; shift 2 ;;
-    --with-practicas)
-      WITH_PRACTICAS=1; shift ;;
     -h|--help)
       usage; exit 0 ;;
     *)
@@ -120,59 +119,6 @@ for slug in "${SELECTED_BOOKS[@]}"; do
 
   rm -rf "$TMP_WORK"
   trap - EXIT
-
-  if [[ $WITH_PRACTICAS -eq 1 && -d "$PORTAL_DIR/practicas/$slug" ]]; then
-    echo "==> [$slug] Exportando prácticas a Sakai (--no-toc) + paquetes .zip..."
-    OUT_PRAC_ROOT="$OUT_ROOT/${slug}_practicas"
-    rm -rf "$OUT_PRAC_ROOT"
-    mkdir -p "$OUT_PRAC_ROOT"
-
-    for cap_dir in "$PORTAL_DIR/practicas/$slug"/cap*; do
-      [[ -d "$cap_dir" ]] || continue
-      cap_name="$(basename "$cap_dir")"
-      qmd_file="$cap_dir/cuaderno_practica.qmd"
-      [[ -f "$qmd_file" ]] || continue
-
-      TMP_PRAC="$(mktemp -d "/tmp/sakai_prac_${slug}_${cap_name}.XXXXXX")"
-      rsync -a --exclude='__pycache__/' --exclude='*.html' --exclude='*.zip' --exclude='*_files/' "$cap_dir/" "$TMP_PRAC/"
-      (
-        cd "$TMP_PRAC"
-        quarto render cuaderno_practica.qmd --to html -M mermaid-format:png --quiet
-      )
-
-      OUT_CAP="$OUT_PRAC_ROOT/$cap_name"
-      mkdir -p "$OUT_CAP"
-      uv run --project "$MAYORDOMO_PROJ" python "$SAKAI_TOOL" \
-        convert "$TMP_PRAC" \
-        --only cuaderno_practica.html \
-        --out-dir "$OUT_CAP" \
-        --image-mode "$IMAGE_MODE" \
-        --math-mode "$MATH_MODE" \
-        --video-mode "$VIDEO_MODE" \
-        --lang auto \
-        --no-toc
-      uv run --project "$MAYORDOMO_PROJ" python "$SAKAI_TOOL" audit "$OUT_CAP"
-
-      python3 - "$cap_dir" "$OUT_CAP/${cap_name}.zip" "$cap_name" <<'PYEOF'
-import sys, zipfile
-from pathlib import Path
-src = Path(sys.argv[1])
-dst = Path(sys.argv[2])
-name = sys.argv[3]
-with zipfile.ZipFile(dst, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-    for item in sorted(src.rglob("*")):
-        if item.is_dir():
-            continue
-        rel = item.relative_to(src)
-        if "__pycache__" in rel.parts or any(p.endswith("_files") for p in rel.parts):
-            continue
-        if item.name.endswith((".html", ".pdf", ".zip")):
-            continue
-        zf.write(item, arcname=f"{name}/{rel.as_posix()}")
-PYEOF
-      rm -rf "$TMP_PRAC"
-    done
-  fi
 done
 
 echo ""

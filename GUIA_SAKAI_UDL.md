@@ -1,6 +1,8 @@
-# Guía Rápida: Exportación del Curso a Sakai (Campus Virtual UdL)
+# Guía Rápida: Exportación de los Libros a Sakai (Campus Virtual UdL)
 
-Esta guía explica cómo utilizar `scripts/exportar_sakai_udl.sh` para convertir cualquiera de los cinco libros del curso (`datos-grado`, `imagen-grado`, `radiomica`, `llm`, `agentes-grado`) y sus prácticas en fragmentos HTML compatibles con **OWASP AntiSamy** en **Lliçons (Lessons)** de Sakai (Universitat de Lleida).
+Esta guía explica cómo utilizar `scripts/exportar_sakai_udl.sh` para convertir cualquiera de los cinco libros del curso (`datos-grado`, `imagen-grado`, `radiomica`, `llm`, `agentes-grado`) en fragmentos HTML compatibles con **OWASP AntiSamy** en **Lliçons (Lessons)** de Sakai (Universitat de Lleida).
+
+> Las **prácticas Python** (`cuaderno_practica.qmd`, scripts `.py` y datasets `.csv`/`.npy`) no se convierten a HTML de Sakai: se recomienda enlazarlas directamente desde Sakai hacia el portal (<https://aotal.github.io/ia-salud-medicina-2026/>) mediante *Afegeix un enllaç web*.
 
 ---
 
@@ -24,12 +26,11 @@ Salida en `/home/agente/mayordomo/entregables/sakai_udl/agentes-grado/`:
 - `01_index.sakai.html`, `02_01-bucle-agentico-percepcion-verificacion.sakai.html`, ...
 - `LEEME_SAKAI.md` con el orden exacto de portada y subpáginas para pegar en **Lliçons**.
 
-### Caso B — Exportar los 5 libros completos y sus 27 prácticas
+### Caso B — Exportar los 5 libros completos
 ```bash
 cd /home/agente/ia-salud-medicina-2026
-./scripts/exportar_sakai_udl.sh --with-practicas
+./scripts/exportar_sakai_udl.sh
 ```
-Generará además `<libro>_practicas/cap*/cuaderno_practica.sakai.html` (con `--no-toc`) y el paquete descargable `<cap>.zip` listo para subir a **Recursos** de Sakai.
 
 ### Caso C — Actualizar únicamente un capítulo recién editado
 ```bash
